@@ -17,7 +17,7 @@ Plain static multi-page site on GitHub Pages — no build step.
 | `work/*.html` | One page per project, each with its own genre aesthetic |
 | `vault.html` | Password-gated area (AES-256, client-side decryption) |
 | `assets/css/core.css` + `assets/js/core.js` | Shared design system & runtime |
-| `ABOUT-FOCUS-FIELD.md` | Step-by-step guide for adding About page skills and hobby bubbles |
+| `ABOUT-FOCUS-FIELD.md` | Step-by-step guide for adding About page skills, hobby bubbles, and work domains |
 | `projects/` | Media (originals + optimized `.webp`/`.mp4` variants) |
 | `tools/` | Media optimizer + vault encryptor (see `tools/README.md`) |
 | `Archive/` | Previous site versions |

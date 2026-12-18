@@ -118,10 +118,17 @@
 
     /* ---------- REVEAL ON SCROLL ---------- */
     function initReveal() {
+        const targets = document.querySelectorAll('.rv, .rv-stagger');
+        if (!targets.length) return;
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            targets.forEach(el => el.classList.add('in'));
+            return;
+        }
+        document.body.classList.add('reveal-ready');
         const obs = new IntersectionObserver(entries => {
             entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); } });
         }, { threshold: 0.08 });
-        document.querySelectorAll('.rv, .rv-stagger').forEach(el => obs.observe(el));
+        targets.forEach(el => obs.observe(el));
     }
 
     /* ---------- TO TOP ---------- */

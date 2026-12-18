@@ -2,9 +2,9 @@
 
 The Focus Field is an interactive SVG in `about.html`. Its data lives in the
 page's final `<script>` block. The canvas uses a `960 × 620` viewBox: Engineering,
-Design, Management and the studio sit on the left; Off the Clock sits on the
-right. The SVG uses a small physics simulation for spacing, with fixed home
-positions for the Off the Clock bubbles.
+Design, Management, and work spanning all three sit on the left; Off the Clock
+sits on the right. The SVG uses a small physics simulation for spacing, with
+fixed home positions for the Off the Clock bubbles.
 
 For the page's other content, see the About section in `MANUAL.md`.
 
@@ -18,10 +18,10 @@ Add one object to the `NODES` array near the bottom of `about.html`:
 
 - Give every node a unique `id`.
 - `z` chooses its current work region: `E`, `D`, `M`, `ED`, `EM`, `DM`, or `C`.
-- `C` is for studio-defining work; add `core: 1` to make that node larger.
+- `C` is for work spanning all three domains; add `core: 1` to make that node larger.
 - Keep the label short enough to sit under a dot.
 - Add the matching skill to the relevant `.vc-*` card in `.venn-cards`; those
-  cards replace the diagram on phones.
+  cards replace the diagram at widths up to 900px.
 
 The physics moves work nodes around their `ZONE` anchor. If a region gets crowded,
 shorten labels, adjust its anchor, or split skills into the correct overlap region.
@@ -50,8 +50,8 @@ Add a node to the Off the Clock group in `NODES`:
   slot inside the right hand ring. The current 3 × 3 layout uses x positions
   `777`, `847`, `917` and y positions `286`, `335`, `384`.
 - `detail` is optional hover text. Keep the visible `label` brief.
-- Add a corresponding `.bubble.mini` to `.offclock-mobile` so phones get the
-  longer description. Keep the chart node and phone list in sync.
+- Add a corresponding `.bubble.mini` to `.offclock-mobile` so smaller screens get the
+  longer description. Keep the chart node and smaller-screen list in sync.
 
 The Off the Clock ring is centered at `(847, 335)` with radius `108`. If you add
 more than nine nodes, redesign the grid and ring together; do not just append
@@ -76,8 +76,8 @@ new field or a working color blend. Update these pieces together:
    The existing pair blends are `ED`, `EM`, `DM`; the three-domain blend is `EDM`.
 5. **Labels and legend:** add the domain name and coordinates to the ghost-title
    list, then add a legend item in the HTML. Update the SVG's accessible label.
-6. **Phone layout:** add a card in `.venn-cards`, its color rule, and the skills
-   that belong in that region.
+6. **Compact layout:** add a card in `.venn-cards`, its color rule, and the skills
+   that belong in that region. Update the helper copy and accessible labels too.
 7. **Layout:** check the `960 × 620` viewBox, field centers, `ZONE` anchors, radar
    center, title positions, labels and links. Keep Off the Clock on the right.
 
@@ -87,9 +87,10 @@ For a domain that should not connect to other work areas, use an empty default
 ## Before saving
 
 - Check the chart in dark and light themes.
-- Check a desktop width and a phone width. The SVG is hidden on phones; review
-  the skill cards and hobby bubbles there.
+- Check a desktop width and a small-screen width. The SVG is hidden at widths up
+  to 900px; review the skill cards and hobby bubbles there.
 - Hover a work node and a hobby node to confirm the right links brighten.
+- Use Tab to enter the map, arrow keys to move between bubbles, and Escape to clear focus.
 - Confirm that labels do not collide and nodes remain inside their fields.
 - Confirm the reduced-motion preference leaves bubbles still.
-- Keep this guide, the source comments and the phone content in sync.
+- Keep this guide, the source comments and the compact-screen content in sync.

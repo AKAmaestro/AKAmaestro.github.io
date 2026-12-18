@@ -480,8 +480,10 @@ a { color: var(--accent); }
 .next-project .np-title::after { content: " →"; color: var(--accent); }
 
 /* ---------- MOTION ---------- */
-.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.rv { opacity: 1; transform: none; }
 .rv.in { opacity: 1; transform: none; }
+body.reveal-ready .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+body.reveal-ready .rv.in { opacity: 1; transform: none; }
 
 #to-top {
     position: fixed; right: 18px; bottom: 18px; z-index: 800;
@@ -511,7 +513,7 @@ a { color: var(--accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .rv { opacity: 1; transform: none; transition: none; }
+    .rv, body.reveal-ready .rv { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
 }
 
@@ -624,19 +626,19 @@ body.light-mode::after { opacity: .04; }
     100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
 }
 
-/* staggered reveal: children cascade in */
-.rv-stagger > * { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
-.rv-stagger.in > * { opacity: 1; transform: none; }
-.rv-stagger.in > *:nth-child(2) { transition-delay: .07s; }
-.rv-stagger.in > *:nth-child(3) { transition-delay: .14s; }
-.rv-stagger.in > *:nth-child(4) { transition-delay: .21s; }
-.rv-stagger.in > *:nth-child(5) { transition-delay: .28s; }
-.rv-stagger.in > *:nth-child(6) { transition-delay: .35s; }
-.rv-stagger.in > *:nth-child(n+7) { transition-delay: .42s; }
+/* staggered reveal: children cascade in after the runtime enables it */
+body.reveal-ready .rv-stagger > * { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+body.reveal-ready .rv-stagger.in > * { opacity: 1; transform: none; }
+body.reveal-ready .rv-stagger.in > *:nth-child(2) { transition-delay: .07s; }
+body.reveal-ready .rv-stagger.in > *:nth-child(3) { transition-delay: .14s; }
+body.reveal-ready .rv-stagger.in > *:nth-child(4) { transition-delay: .21s; }
+body.reveal-ready .rv-stagger.in > *:nth-child(5) { transition-delay: .28s; }
+body.reveal-ready .rv-stagger.in > *:nth-child(6) { transition-delay: .35s; }
+body.reveal-ready .rv-stagger.in > *:nth-child(n+7) { transition-delay: .42s; }
 
 @media (prefers-reduced-motion: reduce) {
     body::after { animation: none; }
-    .rv-stagger > * { opacity: 1; transform: none; transition: none; }
+    .rv-stagger > *, body.reveal-ready .rv-stagger > * { opacity: 1; transform: none; transition: none; }
     .btn::after { display: none; }
     .status-badge .dot { animation: none; }
 }

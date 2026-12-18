@@ -50,6 +50,15 @@
         .bio-grid .prose p strong { color: var(--accent); font-weight: 600; }
         .bio-grid .prose p + p { font-size: clamp(1.02rem, 1.9vw, 1.26rem); color: var(--dim); }
         .bio-grid .prose p + p strong { color: var(--text); }
+        .bio-proof-links {
+            display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 17px;
+            font-family: var(--font-ui); font-size: .9rem;
+        }
+        .bio-proof-links a {
+            color: var(--text); text-decoration-color: color-mix(in srgb, var(--accent) 52%, transparent);
+            text-underline-offset: 4px; transition: color .2s;
+        }
+        .bio-proof-links a:hover { color: var(--accent); }
 
         /* clean floating photo */
         .bio-photo { align-self: center; justify-self: center; max-width: 360px; width: 100%; }
@@ -74,14 +83,15 @@
         }
         .globe-line .spin { display: inline-block; animation: spin 9s linear infinite; font-size: 1.3rem; }
         @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .globe-line .spin { animation: none; } }
 
         /* ---------- FOCUS MAP: E × D × M venn (v3) ----------
-           desktop = true overlap diagram; phones get the same map
+           desktop = true overlap diagram; smaller screens get the same map
            re-rendered as readable region cards (.venn-cards) */
         :root { --vE: #00ff41; --vD: #a78bfa; --vM: #ffc400; --vO: #e5a58d; }
         body.light-mode { --vE: #00922a; --vD: #6d28d9; --vM: #8a6800; --vO: #a94f39; }
 
-        .venn-note { font-family: var(--font-code); font-size: .8rem; color: var(--dim); margin: 4px 0 0; }
+        .venn-note { font-family: var(--font-code); font-size: .88rem; line-height: 1.55; color: var(--dim); margin: 4px 0 0; max-width: 90ch; }
         /* wide ellipse venn — every item is its own chip, regions read as a
            tag-cloud chart instead of paragraph stacks; no dead vertical space */
         .venn {
@@ -159,7 +169,7 @@
         .tag-em { color: color-mix(in srgb, var(--vE) 50%, var(--vM)); }
         .tag-dm { color: color-mix(in srgb, var(--vD) 50%, var(--vM)); }
 
-        /* phone rendering: region cards, one per zone */
+        /* compact rendering: region cards, one per zone */
         .venn-cards { display: none; }
         .vcard {
             border-radius: 16px; padding: 16px 18px; border-left: 3px solid var(--rc, var(--accent));
@@ -181,7 +191,7 @@
             border-radius: 999px; padding: 6px 12px;
             background: color-mix(in srgb, var(--rc, var(--accent)) 13%, transparent);
         }
-        @media (max-width: 720px) {
+        @media (max-width: 900px) {
             .venn { display: none; }
             .field-wrap { display: none; }
             .venn-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
@@ -226,8 +236,8 @@
         .belt-group .chip:hover { background: color-mix(in srgb, var(--tint) 20%, transparent); color: var(--tint); transform: translateY(-2px); }
 
         /* ---------- FOCUS FIELD: one map = euler gradient domains + radar rings
-             + force-directed skill nodes. skills sit where they actually live;
-             the overlaps hold the cross-domain work; the centre is the studio. */
+             + force-directed nodes. Skills, roles and project examples sit in
+             their work areas; the centre holds work spanning all three. */
         .field-wrap {
             position: relative; margin-top: 18px; border: 1px solid var(--line); border-radius: 18px;
             overflow: hidden; background: radial-gradient(130% 120% at 50% 38%, color-mix(in srgb, var(--panel) 72%, transparent), var(--bg));
@@ -255,6 +265,8 @@
         }
         .ff-node.core text { font-family: var(--font-ui); font-weight: 700; font-size: 12.5px; }
         .ff-node.offclock text { font-size: 9.5px; }
+        .ff-node[tabindex]:focus-visible circle { stroke: var(--text); stroke-width: 2.5px; filter: drop-shadow(0 0 4px var(--text)); }
+        .ff-node[tabindex]:focus-visible text { font-weight: 700; }
         .field-wrap.has-focus .ff-node.dim circle, .field-wrap.has-focus .ff-node.dim text { opacity: .13; }
         .field-wrap.has-focus .ff-edge.dim { opacity: .04; }
         .field-wrap.has-focus .ff-edge.lit { stroke-width: 2.4; }
@@ -270,7 +282,7 @@
         .ff-legend i.cross { background: linear-gradient(90deg, var(--vE), var(--vD)); }
         .ff-legend i.core { background: var(--accent); box-shadow: 0 0 4px var(--accent); }
         .ff-legend i.offclock { background: var(--vO); }
-        @media (min-width: 721px) { .offclock-mobile { display: none; } }
+        @media (min-width: 901px) { .offclock-mobile { display: none; } }
     </style>
 </head>
 
@@ -286,19 +298,19 @@
             <a href="blog.html">Blog</a>
             <a href="vault.html" class="vault-link">Vault</a>
             <a href="Ankit%20Resume%20Design%20Copy.pdf" download class="dl">CV ⤓</a>
-            <a href="projects/Ankit%20Kumar%20portfolio%20draft.pdf" download class="dl">PORTFOLIO ⤓</a>
+            <a href="projects/Ankit%20Kumar%20portfolio%20draft.pdf" download class="dl">PORTFOLIO PDF ⤓</a>
         </div>
         <button class="theme-btn" onclick="toggleTheme()"></button>
     </nav>
 
-    <div class="frame">
+    <main class="frame">
         <div class="about-hero">
             <span class="label" style="display:block; margin-bottom:18px;">IDENTITY_FILE // ANKIT KUMAR AGRAWAL (AKA) // ESC RETURNS HOME</span>
             <h1 class="statement rv">I'm a creative technologist and design engineer. I build
                 <em>playful machines</em><span class="statement-support">&mdash; turning ambiguous ideas into felt experiences.</span></h1>
             <div class="btn-row rv" style="margin-top:24px;">
                 <a href="index.html#works" class="btn solid">VIEW SELECTED WORK</a>
-                <a href="Ankit%20Resume%20Design%20Copy.pdf" download class="btn">DOWNLOAD PDF ⤓</a>
+                <a href="Ankit%20Resume%20Design%20Copy.pdf" download class="btn">DOWNLOAD CV (PDF) ⤓</a>
                 <a href="mailto:akamaestro@outlook.com" class="btn">✉ SAY HELLO</a>
             </div>
         </div>
@@ -318,14 +330,20 @@
             </div>
         </div>
 
+        <nav class="bio-proof-links" aria-label="Selected project evidence">
+            <a href="work/amnesea.html">Amnesea Studios — public overview &amp; milestones &rarr;</a>
+            <a href="work/retina-ai.html">Retina AI — public results &amp; publications &rarr;</a>
+        </nav>
+
         <div class="globe-line rv">
             <span class="spin">🌍</span>
             <strong>OPEN TO RELOCATE — ANYWHERE ON EARTH.</strong>
             <span style="color:var(--dim);">I chase cross-cultural experiences; new cities are new design briefs.</span>
         </div>
 
-        <span class="section-h">FOCUS FIELD — SKILLS × DOMAINS, ONE MAP</span>
-        <p class="venn-note rv">Engineering, design and management meet in the work; the centre is the studio. Drag or hover a node to trace its connections. Off the Clock maps the interests that feed the work.</p>
+        <section class="focus-section" aria-labelledby="focusfield-heading">
+        <h2 class="section-h" id="focusfield-heading">FOCUS FIELD — WORK &amp; INTERESTS IN ONE MAP</h2>
+        <p class="venn-note rv" id="focusfield-note">Skills, roles and project examples are grouped by Engineering, Design and Management—not by proficiency. Cross-domain work sits between; work spanning all three is at the centre. Hobbies sit on the right. Their colors and connecting lines show related work areas. Hover, tap or focus a bubble to trace its links; Tab and arrow keys navigate the map.</p>
 
         <!-- ============================================================
              FOCUS FIELD: EDITING QUICK GUIDE
@@ -333,30 +351,32 @@
 
              Quick reference:
              - Work skill: add a unique node to NODES with z:'E', 'D', 'M',
-               'ED', 'EM', 'DM' or 'C'. Sync the matching phone skill card.
+               'ED', 'EM', 'DM' or 'C'. Sync the matching small-screen card.
              - Hobby: add a unique node with z:'O', links to the relevant work
-               domains, and a home:{x,y} position. Add its phone bubble too.
+               domains, and a home:{x,y} position. Add its small-screen bubble too.
              - New work domain: follow the guide; it requires a field color,
-               gradient, zone, links, title, legend and phone card.
+               gradient, zone, links, title, legend and compact card.
              - Keep the O bubbles within the right ring and leave labels room.
              ============================================================ -->
 
         <!-- one unified visual: euler gradient domain fields + radar rings +
-             force-directed skill nodes, merged. desktop only; phones get cards. -->
+             force-directed skill nodes, merged. desktop only; small screens get cards. -->
         <div class="field-wrap rv" id="focusfield">
-            <span class="ff-hint">drag · hover</span>
-            <svg viewBox="0 0 960 620" role="img" aria-label="Engineering, design and management skills grouped on the left around studio work, with off-the-clock interests connected to related work domains on the right"></svg>
+            <span class="ff-hint" aria-hidden="true">hover · focus · drag</span>
+            <svg viewBox="0 0 960 620" role="group" aria-labelledby="focusfield-heading" aria-describedby="focusfield-note">
+                <title>Interactive map of work areas, cross-domain work, and personal interests</title>
+            </svg>
             <div class="ff-legend">
                 <span><i style="background:var(--vE)"></i>Engineering</span>
                 <span><i style="background:var(--vD)"></i>Design</span>
                 <span><i style="background:var(--vM)"></i>Management</span>
                 <span><i class="cross"></i>overlap · cross-domain</span>
-                <span><i class="core"></i>core · the studio</span>
+                <span><i class="core"></i>core · work across all three</span>
                 <span><i class="offclock"></i>Off the Clock</span>
             </div>
         </div>
 
-        <!-- phones read the same map as cards -->
+        <!-- smaller screens read the same map as cards -->
         <div class="venn-cards rv-stagger">
             <div class="vcard vc-e"><div class="vc-head"><b>E</b><i>Engineering</i></div>
                 <div class="vc-items"><span>Python · C++ · SQL</span><span>ML & Deep Learning</span><span>Computer Vision</span><span>Azure Data · ETL</span></div>
@@ -382,7 +402,7 @@
         </div>
 
         <div class="offclock-mobile">
-            <span class="section-h">OFF THE CLOCK - HOBBIES &amp; CURRENTLY</span>
+            <h3 class="section-h">OFF THE CLOCK — HOBBIES &amp; CURRENTLY</h3>
             <div class="bubble-cloud rv-stagger">
                 <span class="bubble mini"><b>&#x1F3C3; Running</b><i>half-marathons most weekends</i></span>
                 <span class="bubble mini"><b>&#x1F4F7; Photography</b><i>usually carrying a camera</i></span>
@@ -396,46 +416,45 @@
             </div>
         </div>
 
-        <span class="section-h">TOOLS &amp; TECHNOLOGIES</span>
+        </section>
+
+        <section class="tools-section" aria-labelledby="tools-heading">
+        <h2 class="section-h" id="tools-heading">SELECTED TOOLS &amp; TECHNOLOGIES</h2>
         <div class="rv">
             <div class="belt-group">
                 <span class="belt-name">Programming</span>
                 <div class="chip-grid">
                     <span class="chip">C</span><span class="chip">C++</span><span class="chip">C#</span>
-                    <span class="chip">Python</span><span class="chip">Solidity</span><span class="chip">T-SQL</span>
-                    <span class="chip">LaTeX</span>
+                    <span class="chip">Python</span><span class="chip">T-SQL</span>
                 </div>
             </div>
             <div class="belt-group">
                 <span class="belt-name">ML + AI</span>
                 <div class="chip-grid">
-                    <span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">PyTorch</span>
-                    <span class="chip">Scikit-Learn</span><span class="chip">OpenCV</span><span class="chip">NumPy</span>
-                    <span class="chip">Pandas</span><span class="chip">SciPy</span><span class="chip">PyAudioAnalysis</span>
-                    <span class="chip">CNN / RNN / DNN</span><span class="chip">Computer Vision</span><span class="chip">NLP</span>
-                    <span class="chip">Transfer Learning</span><span class="chip">Agentic AI Workflows</span><span class="chip">Prompt Engineering</span>
+                    <span class="chip">PyTorch</span><span class="chip">TensorFlow</span>
+                    <span class="chip">Scikit-Learn</span><span class="chip">OpenCV</span>
+                    <span class="chip">Computer Vision</span><span class="chip">NLP</span>
+                    <span class="chip">Transfer Learning</span><span class="chip">Agentic AI Workflows</span>
                 </div>
             </div>
             <div class="belt-group">
-                <span class="belt-name">Design & Creative</span>
+                <span class="belt-name">Design & Interactive</span>
                 <div class="chip-grid">
                     <span class="chip">Figma</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span>
-                    <span class="chip">After Effects</span><span class="chip">Premiere Pro</span><span class="chip">Sketch</span>
-                    <span class="chip">Blender</span><span class="chip">Unity Engine</span><span class="chip">CAD</span>
-                    <span class="chip">Linearity</span>
+                    <span class="chip">After Effects</span><span class="chip">Blender</span>
+                    <span class="chip">Unity Engine</span><span class="chip">CAD</span>
                 </div>
             </div>
             <div class="belt-group">
                 <span class="belt-name">Data & Cloud</span>
                 <div class="chip-grid">
-                    <span class="chip">Microsoft Azure</span><span class="chip">Azure Data Factory</span><span class="chip">Databricks</span>
-                    <span class="chip">Microsoft SSIS</span><span class="chip">SQL Server</span><span class="chip">MySQL</span>
-                    <span class="chip">NoSQL</span><span class="chip">ETL Pipelines</span><span class="chip">Data Warehousing</span>
-                    <span class="chip">BI & Dashboarding</span><span class="chip">Google Cloud</span>
+                    <span class="chip">Microsoft Azure</span><span class="chip">Azure Data Factory</span>
+                    <span class="chip">Databricks</span><span class="chip">SQL Server</span>
+                    <span class="chip">ETL Pipelines</span><span class="chip">BI & Dashboarding</span>
                 </div>
             </div>
             <div class="belt-group">
-                <span class="belt-name">Workflow & Languages</span>
+                <span class="belt-name">Delivery & Languages</span>
                 <div class="chip-grid">
                     <span class="chip">Git</span><span class="chip">JIRA</span><span class="chip">Agile / Scrum</span>
                     <span class="chip">SAFe® 5</span><span class="chip">Project Management</span>
@@ -443,13 +462,14 @@
                 </div>
             </div>
         </div>
+        </section>
 
         <div class="btn-row rv" style="margin-top:40px;">
             <a href="journey.html" class="btn solid">SEE THE FULL JOURNEY &rarr;</a>
             <a href="signals.html" class="btn">AWARDS &amp; PRESS</a>
         </div>
 
-    </div>
+    </main>
 
     <footer class="site-footer">
         <div class="f-brand">
@@ -485,15 +505,15 @@
 
     <script>
     /* ========== FOCUS FIELD — one map: euler gradient domains + radar rings
-       + force-directed skill nodes. Skills settle into their domain; the
-       cross-domain skills settle into the overlaps; the studio sits at the
-       centre. Vanilla SVG, no library. ========== */
+       + force-directed work and hobby nodes. Cross-domain work settles into
+       overlaps; the centre holds work spanning all three areas. Vanilla SVG. ========== */
     (function () {
         const wrap = document.getElementById('focusfield');
         const svg = wrap && wrap.querySelector('svg');
         if (!svg) return;
         const NS = 'http://www.w3.org/2000/svg';
         const W = 960, H = 620;                         // svg coordinate space (all x/y below are in these units)
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         // domain colours — pull from the CSS vars so both themes + the fields,
         // nodes, edges and legend all stay in sync. Edit the vars, not here.
         const dcol = { E: 'var(--vE)', D: 'var(--vD)', M: 'var(--vM)', O: 'var(--vO)' };
@@ -517,11 +537,11 @@
 
         // DATA EDITING: see ABOUT-FOCUS-FIELD.md for the full recipe.
         // Work skill: add a unique node below with z:'E'/'D'/'M' or an overlap;
-        // also update its matching phone card in .venn-cards.
+        // also update its matching small-screen card in .venn-cards.
         // Hobby bubble: add z:'O', links:['D','M'], and home:{x,y}; also add
-        // the longer .bubble.mini entry in .offclock-mobile for phone visitors.
+        // the longer .bubble.mini entry in .offclock-mobile for small screens.
         // New work domain: update CSS colors, dcol, FIELD, ZONE, ZDOM, gradients,
-        // title, legend and mobile card. A NODES entry alone does not add a field.
+        // title, legend and small-screen card. A NODES entry alone does not add a field.
         const NODES = [
             // Engineering (z:'E')
             { id:'py', z:'E', label:'Python' }, { id:'ml', z:'E', label:'ML / DL' },
@@ -557,6 +577,13 @@
         ];
         // dot radius: core biggest, then overlap nodes (2-char zone), then single-domain
         const radOf = n => n.core ? 15 : (n.z.length === 2 ? 11 : 9);
+        const domainNames = { E: 'Engineering', D: 'Design', M: 'Management' };
+        const domainsOf = n => n.links || ZDOM[n.z] || [];
+        const accessibleNodeLabel = n => {
+            const links = domainsOf(n).map(d => domainNames[d]).filter(Boolean);
+            return [n.label, n.detail, links.length ? 'Connected to ' + links.join(' and ') : 'No linked work area']
+                .filter(Boolean).join('. ');
+        };
 
         function mk(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
 
@@ -608,7 +635,11 @@
             edges.push({ n, fx: FIELD[d].x, fy: FIELD[d].y, el });
         }));
         const nodeEls = NODES.map((n, index) => {
-            const g = mk('g', { class: 'ff-node' + (n.core ? ' core' : '') + (n.z === 'O' ? ' offclock' : ''), 'data-id': n.id }, gNodes);
+            const g = mk('g', {
+                class: 'ff-node' + (n.core ? ' core' : '') + (n.z === 'O' ? ' offclock' : ''),
+                'data-id': n.id, role: 'button', tabindex: index === 0 ? '0' : '-1',
+                'aria-label': accessibleNodeLabel(n),
+            }, gNodes);
             const bubble = mk('g', { class: 'ff-bubble' }, g);
             bubble.style.animationDelay = ((index % 11) * -.43) + 's';
             if (n.detail) { const title = mk('title', {}, bubble); title.textContent = n.label + ': ' + n.detail; }
@@ -624,7 +655,7 @@
         });
 
         // ---- force sim ----
-        let alpha = 1, running = true, dragging = null;
+        let alpha = 1, running = false, dragging = null, frameId = null, mapVisible = false, activeNodeId = null;
         function tick() {
             for (let i = 0; i < NODES.length; i++)
                 for (let j = i + 1; j < NODES.length; j++) {
@@ -644,32 +675,91 @@
             edges.forEach(e => { e.el.setAttribute('x1', e.n.x.toFixed(1)); e.el.setAttribute('y1', e.n.y.toFixed(1)); e.el.setAttribute('x2', e.fx); e.el.setAttribute('y2', e.fy); });
             nodeEls.forEach(g => g.setAttribute('transform', 'translate(' + g._n.x.toFixed(1) + ' ' + g._n.y.toFixed(1) + ')'));
         }
+        render();
         function loop() {
-            if (running) { tick(); alpha = Math.max(.02, alpha * .986); if (alpha <= .021 && !dragging) running = false; }
-            render(); requestAnimationFrame(loop);
+            frameId = null;
+            if (!running || reduceMotion) return;
+            tick(); alpha = Math.max(.02, alpha * .986); render();
+            if (alpha <= .021 && !dragging) { running = false; return; }
+            frameId = requestAnimationFrame(loop);
         }
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { running = true; if (alpha < .1) alpha = .5; } }), { threshold: .04 });
-        io.observe(wrap);
-        requestAnimationFrame(loop);
+        function wake() {
+            if (reduceMotion || !mapVisible) return;
+            if (!running) { running = true; alpha = Math.max(alpha, .4); }
+            if (frameId === null) frameId = requestAnimationFrame(loop);
+        }
+        if (reduceMotion) {
+            // Settle the layout before paint so reduced-motion users see the same
+            // spaced map without watching the nodes move into place.
+            running = true;
+            for (let step = 0; step < 320 && alpha > .021; step++) {
+                tick(); alpha = Math.max(.02, alpha * .986);
+            }
+            running = false;
+            render();
+        } else if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => entries.forEach(entry => {
+                if (entry.isIntersecting) { mapVisible = true; wake(); }
+                else mapVisible = false;
+            }), { threshold: .04 });
+            io.observe(wrap);
+        } else {
+            mapVisible = true;
+            wake();
+        }
 
         // ---- hover isolate: trace a skill to the domains it connects to ----
         function focus(id) {
+            activeNodeId = id;
             wrap.classList.add('has-focus');
             nodeEls.forEach(g => g.classList.toggle('dim', g._n.id !== id));
             edges.forEach(e => { const lit = e.n.id === id; e.el.classList.toggle('lit', lit); e.el.classList.toggle('dim', !lit); e.el.setAttribute('stroke-opacity', lit ? (e.n.z === 'O' ? '.72' : '.65') : (e.n.z === 'O' ? '.035' : '.2')); });
         }
-        function unfocus() { wrap.classList.remove('has-focus'); nodeEls.forEach(g => g.classList.remove('dim')); edges.forEach(e => { e.el.classList.remove('lit', 'dim'); e.el.setAttribute('stroke-opacity', e.n.z === 'O' ? '.035' : '.2'); }); }
-        nodeEls.forEach(g => {
+        function unfocus() { activeNodeId = null; wrap.classList.remove('has-focus'); nodeEls.forEach(g => g.classList.remove('dim')); edges.forEach(e => { e.el.classList.remove('lit', 'dim'); e.el.setAttribute('stroke-opacity', e.n.z === 'O' ? '.035' : '.2'); }); }
+        function restoreKeyboardFocusOrClear() {
+            const focused = document.activeElement;
+            if (focused && focused.classList && focused.classList.contains('ff-node')) focus(focused._n.id);
+            else unfocus();
+        }
+        nodeEls.forEach((g, index) => {
             g.addEventListener('mouseenter', () => { if (!dragging) focus(g._n.id); });
-            g.addEventListener('mouseleave', () => { if (!dragging) unfocus(); });
+            g.addEventListener('mouseleave', () => { if (!dragging) restoreKeyboardFocusOrClear(); });
+            g.addEventListener('focus', () => focus(g._n.id));
+            g.addEventListener('click', () => focus(g._n.id));
+            g.addEventListener('blur', ev => {
+                if (!ev.relatedTarget || !ev.relatedTarget.classList || !ev.relatedTarget.classList.contains('ff-node')) {
+                    if (activeNodeId === g._n.id) unfocus();
+                }
+            });
+            g.addEventListener('keydown', ev => {
+                if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); focus(g._n.id); return; }
+                if (ev.key === 'Escape') { ev.preventDefault(); unfocus(); g.blur(); return; }
+                const forward = ev.key === 'ArrowRight' || ev.key === 'ArrowDown';
+                const backward = ev.key === 'ArrowLeft' || ev.key === 'ArrowUp';
+                const targetIndex = ev.key === 'Home' ? 0 : ev.key === 'End' ? nodeEls.length - 1 :
+                    forward ? (index + 1) % nodeEls.length : backward ? (index - 1 + nodeEls.length) % nodeEls.length : -1;
+                if (targetIndex < 0) return;
+                ev.preventDefault();
+                nodeEls.forEach((node, i) => node.setAttribute('tabindex', i === targetIndex ? '0' : '-1'));
+                nodeEls[targetIndex].focus();
+            });
         });
 
         // ---- drag ----
         const toSvg = ev => { const r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) * (W / r.width), (ev.clientY - r.top) * (H / r.height)]; };
         nodeEls.forEach(g => {
-            g.addEventListener('pointerdown', ev => { ev.preventDefault(); dragging = g._n; g.classList.add('dragging'); running = true; alpha = Math.max(alpha, .4); g.setPointerCapture(ev.pointerId); unfocus(); });
-            g.addEventListener('pointermove', ev => { if (dragging !== g._n) return; const [x, y] = toSvg(ev); g._n.x = x; g._n.y = y; });
-            const end = () => { if (dragging === g._n) { dragging = null; g.classList.remove('dragging'); alpha = Math.max(alpha, .25); running = true; } };
+            g.addEventListener('pointerdown', ev => { ev.preventDefault(); dragging = g._n; g.classList.add('dragging'); g.setPointerCapture(ev.pointerId); unfocus(); if (!reduceMotion) wake(); });
+            g.addEventListener('pointermove', ev => {
+                if (dragging !== g._n) return;
+                const [x, y] = toSvg(ev); g._n.x = x; g._n.y = y;
+                render();
+            });
+            const end = () => {
+                if (dragging !== g._n) return;
+                dragging = null; g.classList.remove('dragging');
+                if (reduceMotion) { g._n.vx = g._n.vy = 0; render(); }
+                else { alpha = Math.max(alpha, .25); wake(); }
+            };
             g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
         });
     })();

@@ -78,8 +78,8 @@
         /* ---------- FOCUS MAP: E × D × M venn (v3) ----------
            desktop = true overlap diagram; phones get the same map
            re-rendered as readable region cards (.venn-cards) */
-        :root { --vE: #00ff41; --vD: #a78bfa; --vM: #ffc400; }
-        body.light-mode { --vE: #00922a; --vD: #6d28d9; --vM: #8a6800; }
+        :root { --vE: #00ff41; --vD: #a78bfa; --vM: #ffc400; --vO: #e5a58d; }
+        body.light-mode { --vE: #00922a; --vD: #6d28d9; --vM: #8a6800; --vO: #a94f39; }
 
         .venn-note { font-family: var(--font-code); font-size: .8rem; color: var(--dim); margin: 4px 0 0; }
         /* wide ellipse venn — every item is its own chip, regions read as a
@@ -172,7 +172,6 @@
         .vcard.vc-em { --rc: color-mix(in srgb, var(--vE) 50%, var(--vM)); }
         .vcard.vc-dm { --rc: color-mix(in srgb, var(--vD) 50%, var(--vM)); }
         .vcard.vc-core { --rc: var(--accent); }
-        .vcard.vc-o { --rc: var(--dim); border: 1.5px dashed var(--line); background: transparent; }
         .vcard .vc-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
         .vcard .vc-head b { font-family: var(--font-display); font-style: italic; font-size: 1.45rem; color: var(--rc, var(--accent)); }
         .vcard .vc-head i { font-family: var(--font-code); font-style: normal; font-size: .66rem; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
@@ -240,14 +239,27 @@
         .ff-edge { stroke-width: 1; fill: none; transition: stroke-width .25s, opacity .25s; }
         .ff-node circle { cursor: grab; transition: opacity .25s; }
         .ff-node.dragging circle { cursor: grabbing; }
+        .ff-bubble {
+            transform-box: fill-box; transform-origin: center;
+            animation: ff-orbit 8s ease-in-out infinite;
+        }
+        @keyframes ff-orbit {
+            0%, 100% { transform: translate(0, 0) rotate(0); }
+            25% { transform: translate(2px, -1px) rotate(.45deg); }
+            50% { transform: translate(0, -3px) rotate(0); }
+            75% { transform: translate(-2px, -1px) rotate(-.45deg); }
+        }
         .ff-node text {
             font-family: var(--font-code); font-size: 11px; fill: var(--text); pointer-events: none;
             transition: opacity .25s; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round;
         }
         .ff-node.core text { font-family: var(--font-ui); font-weight: 700; font-size: 12.5px; }
+        .ff-node.offclock text { font-size: 9.5px; }
         .field-wrap.has-focus .ff-node.dim circle, .field-wrap.has-focus .ff-node.dim text { opacity: .13; }
         .field-wrap.has-focus .ff-edge.dim { opacity: .04; }
         .field-wrap.has-focus .ff-edge.lit { stroke-width: 2.4; }
+        .field-wrap.has-focus .ff-bubble { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .ff-bubble { animation: none; } }
         .ff-legend {
             display: flex; flex-wrap: wrap; gap: 12px 18px; padding: 13px 18px; position: relative; z-index: 2;
             font-family: var(--font-code); font-size: .72rem; color: var(--dim);
@@ -257,6 +269,8 @@
         .ff-legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
         .ff-legend i.cross { background: linear-gradient(90deg, var(--vE), var(--vD)); }
         .ff-legend i.core { background: var(--accent); box-shadow: 0 0 4px var(--accent); }
+        .ff-legend i.offclock { background: var(--vO); }
+        @media (min-width: 721px) { .offclock-mobile { display: none; } }
     </style>
 </head>
 
@@ -311,60 +325,34 @@
         </div>
 
         <span class="section-h">FOCUS FIELD — SKILLS × DOMAINS, ONE MAP</span>
-        <p class="venn-note rv">engineering × design × management — every skill sits where it actually lives; the overlaps hold the cross-domain work and the centre is the studio. drag a node · hover to trace what it connects to · the dashed ring is the domain still loading.</p>
+        <p class="venn-note rv">Engineering, design and management meet in the work; the centre is the studio. Drag or hover a node to trace its connections. Off the Clock maps the interests that feed the work.</p>
 
         <!-- ============================================================
-             FOCUS FIELD — HOW TO CUSTOMISE  (read me before editing)
-             ============================================================
-             The whole chart is data-driven from three arrays in the
-             <script> at the BOTTOM of this file. You almost never touch the
-             drawing/physics code — you edit data. Everything auto-lays-out.
+             FOCUS FIELD: EDITING QUICK GUIDE
+             The full step-by-step guide is ABOUT-FOCUS-FIELD.md.
 
-             ---- ADD A SKILL (most common) ----
-             In the NODES array add one line:
-                 { id:'unique-id', z:'E', label:'New Skill' },
-             • id    = any unique string (used internally only)
-             • z     = which ZONE it lives in (see below)
-             • label = the text shown under the dot
-             Size is automatic from the zone. That's it — reload.
-
-             ---- THE ZONES (z:) ----
-             Single-domain (sit inside one field):
-                 'E' Engineering   'D' Design   'M' Management
-             Overlaps (sit in the lens between two fields):
-                 'ED' Eng×Design   'EM' Eng×Mgmt   'DM' Design×Mgmt
-             Core (glows in the centre, the studio):
-                 'C'  — also add  core:1  to the node, e.g.
-                 { id:'x', z:'C', label:'New Studio Thing', core:1 },
-
-             ---- MOVE / RE-BALANCE A REGION ----
-             ZONE[zone] = {x,y} is the point that region's nodes gravitate to
-             (svg coords, canvas is 960×620). Nudge those to shift a cluster.
-             FIELD[E|D|M] = {x,y} are the gradient-circle centres; ZONE anchors
-             should sit roughly inside/between them.
-
-             ---- COLOURS ----
-             Domain colours are the CSS vars --vE / --vD / --vM defined in the
-             <style> :root above (and re-defined for light mode). Change them
-             there and the fields, nodes, edges and legend all follow.
-
-             ---- ADD A WHOLE NEW DOMAIN (the dashed "O" slot) ----
-             Bigger job, touch 5 spots in the script: FIELD (add its circle),
-             ZONE (anchor), ZDOM (which domains a zone links to), dcol (colour),
-             and add its gradient stop + a legend <span> in the markup below.
+             Quick reference:
+             - Work skill: add a unique node to NODES with z:'E', 'D', 'M',
+               'ED', 'EM', 'DM' or 'C'. Sync the matching phone skill card.
+             - Hobby: add a unique node with z:'O', links to the relevant work
+               domains, and a home:{x,y} position. Add its phone bubble too.
+             - New work domain: follow the guide; it requires a field color,
+               gradient, zone, links, title, legend and phone card.
+             - Keep the O bubbles within the right ring and leave labels room.
              ============================================================ -->
 
         <!-- one unified visual: euler gradient domain fields + radar rings +
              force-directed skill nodes, merged. desktop only; phones get cards. -->
         <div class="field-wrap rv" id="focusfield">
             <span class="ff-hint">drag · hover</span>
-            <svg viewBox="0 0 960 620" role="img" aria-label="Focus field — skills plotted across Engineering, Design and Management domains, with cross-domain skills in the overlaps and the studio at the core"></svg>
+            <svg viewBox="0 0 960 620" role="img" aria-label="Engineering, design and management skills grouped on the left around studio work, with off-the-clock interests connected to related work domains on the right"></svg>
             <div class="ff-legend">
                 <span><i style="background:var(--vE)"></i>Engineering</span>
                 <span><i style="background:var(--vD)"></i>Design</span>
                 <span><i style="background:var(--vM)"></i>Management</span>
                 <span><i class="cross"></i>overlap · cross-domain</span>
                 <span><i class="core"></i>core · the studio</span>
+                <span><i class="offclock"></i>Off the Clock</span>
             </div>
         </div>
 
@@ -391,22 +379,21 @@
             <div class="vcard vc-core"><div class="vc-head"><b>★ E×D×M</b><i>the center</i></div>
                 <div class="vc-items"><span>AMNESEA — indie game studio</span><span>eYantra Robotics Team Lead</span></div>
             </div>
-            <div class="vcard vc-o"><div class="vc-head"><b>O</b><i>next domain — loading…</i></div>
-                <div class="vc-items"><span>reserved for the next circle</span></div>
-            </div>
         </div>
 
-        <span class="section-h">OFF THE CLOCK - HOBBIES &amp; CURRENTLY</span>
-        <div class="bubble-cloud rv-stagger">
-            <span class="bubble mini"><b>&#x1F3C3; Running</b><i>half-marathons most weekends</i></span>
-            <span class="bubble mini"><b>&#x1F4F7; Photography</b><i>usually carrying a camera</i></span>
-            <span class="bubble mini"><b>&#x1F3AE; Gaming</b><i>player first, designer second</i></span>
-            <span class="bubble mini"><b>&#x1F3A8; Painting</b></span>
-            <span class="bubble mini"><b>&#x1F5BC; Art &amp; museums</b><i>gallery visits and poster collecting</i></span>
-            <span class="bubble mini"><b>&#x1F30F; Travel</b><i>cultural research disguised as wandering</i></span>
-            <span class="bubble mini"><b>&#x1F39B; Music tech</b><i>automated performance systems</i></span>
-            <span class="bubble mini"><b>&#x26A1; Game jams</b><i>weekend-sized ideas, shipped</i></span>
-            <span class="bubble mini"><b>&#x1F9EA; Currently</b><i>building Amnesea and exploring agentic AI</i></span>
+        <div class="offclock-mobile">
+            <span class="section-h">OFF THE CLOCK - HOBBIES &amp; CURRENTLY</span>
+            <div class="bubble-cloud rv-stagger">
+                <span class="bubble mini"><b>&#x1F3C3; Running</b><i>half-marathons most weekends</i></span>
+                <span class="bubble mini"><b>&#x1F4F7; Photography</b><i>usually carrying a camera</i></span>
+                <span class="bubble mini"><b>&#x1F3AE; Gaming</b><i>player first, designer second</i></span>
+                <span class="bubble mini"><b>&#x1F3A8; Painting</b></span>
+                <span class="bubble mini"><b>&#x1F5BC; Art &amp; museums</b><i>gallery visits and poster collecting</i></span>
+                <span class="bubble mini"><b>&#x1F30F; Travel</b><i>cultural research disguised as wandering</i></span>
+                <span class="bubble mini"><b>&#x1F39B; Music tech</b><i>automated performance systems</i></span>
+                <span class="bubble mini"><b>&#x26A1; Game jams</b><i>weekend-sized ideas, shipped</i></span>
+                <span class="bubble mini"><b>&#x1F9EA; Currently</b><i>building Amnesea and exploring agentic AI</i></span>
+            </div>
         </div>
 
         <span class="section-h">TOOLS &amp; TECHNOLOGIES</span>
@@ -509,26 +496,32 @@
         const W = 960, H = 620;                         // svg coordinate space (all x/y below are in these units)
         // domain colours — pull from the CSS vars so both themes + the fields,
         // nodes, edges and legend all stay in sync. Edit the vars, not here.
-        const dcol = { E: 'var(--vE)', D: 'var(--vD)', M: 'var(--vM)' };
+        const dcol = { E: 'var(--vE)', D: 'var(--vD)', M: 'var(--vM)', O: 'var(--vO)' };
 
         // FIELD = centre of each soft gradient "domain circle" (euler blobs)
-        const FIELD = { E: { x: 335, y: 258 }, D: { x: 625, y: 258 }, M: { x: 480, y: 452 } };
+        const FIELD = { E: { x: 220, y: 258 }, D: { x: 510, y: 258 }, M: { x: 365, y: 452 }, O: { x: 847, y: 335 } };
         const FR = 212;                                 // field radius
         // ZONE = the point each zone's nodes are pulled toward. Single-domain
         // zones sit inside a field; overlap zones (ED/EM/DM) sit in the lens
         // between two fields; C (core) sits dead centre. Nudge these to move a
         // whole cluster.
         const ZONE = {
-            E:  { x: 250, y: 240 }, D: { x: 710, y: 240 }, M: { x: 480, y: 512 },
-            ED: { x: 480, y: 200 }, EM: { x: 352, y: 378 }, DM: { x: 608, y: 378 },
-            C:  { x: 480, y: 332 },
+            E:  { x: 135, y: 240 }, D: { x: 595, y: 240 }, M: { x: 365, y: 512 },
+            ED: { x: 365, y: 200 }, EM: { x: 237, y: 378 }, DM: { x: 493, y: 378 },
+            C:  { x: 365, y: 332 },
+            O:  { x: 847, y: 335 },
         };
         // ZDOM = which domain field(s) each zone links to (draws the edges +
         // decides node colour for overlaps). Don't usually need to touch this.
-        const ZDOM = { E:['E'], D:['D'], M:['M'], ED:['E','D'], EM:['E','M'], DM:['D','M'], C:['E','D','M'] };
+        const ZDOM = { E:['E'], D:['D'], M:['M'], ED:['E','D'], EM:['E','M'], DM:['D','M'], C:['E','D','M'], O:[] };
 
-        // ---- THE DATA: add / edit skills here (see the manual comment in the
-        // markup above). One object per skill: { id, z:zone, label[, core:1] }. ----
+        // DATA EDITING: see ABOUT-FOCUS-FIELD.md for the full recipe.
+        // Work skill: add a unique node below with z:'E'/'D'/'M' or an overlap;
+        // also update its matching phone card in .venn-cards.
+        // Hobby bubble: add z:'O', links:['D','M'], and home:{x,y}; also add
+        // the longer .bubble.mini entry in .offclock-mobile for phone visitors.
+        // New work domain: update CSS colors, dcol, FIELD, ZONE, ZDOM, gradients,
+        // title, legend and mobile card. A NODES entry alone does not add a field.
         const NODES = [
             // Engineering (z:'E')
             { id:'py', z:'E', label:'Python' }, { id:'ml', z:'E', label:'ML / DL' },
@@ -551,6 +544,16 @@
             { id:'artorg', z:'DM', label:'Art-Org Lead' }, { id:'studioops', z:'DM', label:'Studio Ops' },
             // Core — all three (z:'C', core:1 makes it glow bigger at the centre)
             { id:'amnesea', z:'C', label:'AMNESEA', core:1 }, { id:'eyantra', z:'C', label:'eYantra Lead', core:1 },
+            // Off the Clock (z:'O') — personal practices linked to the work they feed
+            { id:'running', z:'O', label:'Running', detail:'Half-marathons most weekends', links:['M'], home:{ x:777, y:286 } },
+            { id:'photography', z:'O', label:'Photography', detail:'Usually carrying a camera', links:['D'], home:{ x:847, y:286 } },
+            { id:'gaming', z:'O', label:'Gaming', detail:'Player first, designer second', links:['E','D'], home:{ x:917, y:286 } },
+            { id:'painting', z:'O', label:'Painting', links:['D'], home:{ x:777, y:335 } },
+            { id:'museums', z:'O', label:'Art & Museums', detail:'Gallery visits and poster collecting', links:['D'], home:{ x:847, y:335 } },
+            { id:'travel', z:'O', label:'Travel', detail:'Cultural research disguised as wandering', links:['D','M'], home:{ x:917, y:335 } },
+            { id:'musictech', z:'O', label:'Music Tech', detail:'Automated performance systems', links:['E','D'], home:{ x:777, y:384 } },
+            { id:'gamejams', z:'O', label:'Game Jams', detail:'Weekend-sized ideas, shipped', links:['E','D','M'], home:{ x:847, y:384 } },
+            { id:'current', z:'O', label:'Now', detail:'Building Amnesea and exploring agentic AI', links:['E','D','M'], home:{ x:917, y:384 } },
         ];
         // dot radius: core biggest, then overlap nodes (2-char zone), then single-domain
         const radOf = n => n.core ? 15 : (n.z.length === 2 ? 11 : 9);
@@ -559,7 +562,7 @@
 
         // ---- defs: field radial gradients, cross-domain linear gradients, blur ----
         const defs = mk('defs');
-        ['E', 'D', 'M'].forEach(k => {
+        ['E', 'D', 'M', 'O'].forEach(k => {
             const g = mk('radialGradient', { id: 'ff-field-' + k, cx: '50%', cy: '50%', r: '50%' }, defs);
             const s0 = mk('stop', { offset: '0%', 'stop-opacity': '.32' }, g); s0.style.stopColor = dcol[k];
             const s1 = mk('stop', { offset: '68%', 'stop-opacity': '.07' }, g); s1.style.stopColor = dcol[k];
@@ -570,6 +573,10 @@
             const s0 = mk('stop', { offset: '0%' }, g); s0.style.stopColor = dcol[a];
             const s1 = mk('stop', { offset: '100%' }, g); s1.style.stopColor = dcol[b];
         });
+        const tri = mk('linearGradient', { id: 'ff-gg-EDM', x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
+        [['0%', 'E'], ['50%', 'D'], ['100%', 'M']].forEach(([offset, key]) => {
+            const stop = mk('stop', { offset }, tri); stop.style.stopColor = dcol[key];
+        });
         const flt = mk('filter', { id: 'ff-soft', x: '-25%', y: '-25%', width: '150%', height: '150%' }, defs);
         mk('feGaussianBlur', { stdDeviation: '5' }, flt);
 
@@ -577,38 +584,42 @@
         const gRings = mk('g'), gFields = mk('g', { filter: 'url(#ff-soft)' }), gGhost = mk('g'), gEdges = mk('g'), gNodes = mk('g');
 
         // radar rings backdrop, centred on the tri-domain centroid
-        const cX = 480, cY = 335;
+        const cX = 365, cY = 335;
         [95, 158, 221, 284].forEach(r => mk('circle', { class: 'ff-ring', cx: cX, cy: cY, r }, gRings));
 
         // euler fields
-        ['E', 'D', 'M'].forEach(k => mk('circle', { cx: FIELD[k].x, cy: FIELD[k].y, r: FR, fill: 'url(#ff-field-' + k + ')' }, gFields));
+        ['E', 'D', 'M', 'O'].forEach(k => mk('circle', { cx: FIELD[k].x, cy: FIELD[k].y, r: k === 'O' ? 108 : FR, fill: 'url(#ff-field-' + k + ')' }, gFields));
 
         // ghost domain TITLES (spelled out, watermarked into each field) —
         // [colour-key, full name, x, y]. Full words instead of single letters
         // so the domains read plainly; sized/faded to sit behind the nodes.
-        [['E', 'Engineering', 262, 168], ['D', 'Design', 706, 168], ['M', 'Management', 480, 592]].forEach(([k, word, x, y]) => {
+        [['E', 'Engineering', 147, 168], ['D', 'Design', 591, 168], ['M', 'Management', 365, 592], ['O', 'Off the Clock', 847, 253]].forEach(([k, word, x, y]) => {
             const t = mk('text', { x, y, 'text-anchor': 'middle', class: 'ff-dlabel', 'font-size': 31, 'fill-opacity': .24 }, gGhost);
             t.style.fill = dcol[k]; t.textContent = word;
         });
-        mk('circle', { cx: 852, cy: 512, r: 40, fill: 'none', stroke: 'var(--line)', 'stroke-width': 2, 'stroke-dasharray': '5 6' }, gGhost);
-        const ot = mk('text', { x: 852, y: 508, 'text-anchor': 'middle', class: 'ff-dlabel', 'font-size': 26, fill: 'var(--dim)' }, gGhost); ot.textContent = 'O';
-        const ol = mk('text', { x: 852, y: 528, 'text-anchor': 'middle', 'font-family': 'var(--font-code)', 'font-size': 8, fill: 'var(--dim)' }, gGhost); ol.textContent = 'next domain';
+        mk('circle', { cx: 847, cy: 335, r: 108, fill: 'none', stroke: 'var(--vO)', 'stroke-opacity': .36, 'stroke-width': 1.5, 'stroke-dasharray': '3 7' }, gGhost);
 
         // ---- nodes + edges to their domain field centres ----
-        NODES.forEach(n => { const a = ZONE[n.z]; n.x = a.x + (Math.random() - .5) * 40; n.y = a.y + (Math.random() - .5) * 40; n.vx = 0; n.vy = 0; });
+        NODES.forEach(n => { const a = n.home || ZONE[n.z]; const spread = n.z === 'O' ? 4 : 40; n.x = a.x + (Math.random() - .5) * spread; n.y = a.y + (Math.random() - .5) * spread; n.vx = 0; n.vy = 0; });
         const edges = [];
-        NODES.forEach(n => ZDOM[n.z].forEach(d => {
+        NODES.forEach(n => (n.links || ZDOM[n.z]).forEach(d => {
             const el = mk('line', { class: 'ff-edge' }, gEdges);
-            el.style.stroke = dcol[d]; el.setAttribute('stroke-opacity', '.2');
+            el.style.stroke = dcol[d]; el.setAttribute('stroke-opacity', n.z === 'O' ? '.035' : '.2');
             edges.push({ n, fx: FIELD[d].x, fy: FIELD[d].y, el });
         }));
-        const nodeEls = NODES.map(n => {
-            const g = mk('g', { class: 'ff-node' + (n.core ? ' core' : ''), 'data-id': n.id }, gNodes);
-            const c = mk('circle', { r: radOf(n) }, g);
+        const nodeEls = NODES.map((n, index) => {
+            const g = mk('g', { class: 'ff-node' + (n.core ? ' core' : '') + (n.z === 'O' ? ' offclock' : ''), 'data-id': n.id }, gNodes);
+            const bubble = mk('g', { class: 'ff-bubble' }, g);
+            bubble.style.animationDelay = ((index % 11) * -.43) + 's';
+            if (n.detail) { const title = mk('title', {}, bubble); title.textContent = n.label + ': ' + n.detail; }
+            const c = mk('circle', { r: radOf(n) }, bubble);
             if (n.z.length === 2) { c.setAttribute('fill', 'url(#ff-gg-' + n.z + ')'); c.style.stroke = 'var(--bg)'; c.style.strokeWidth = '1'; }
             else if (n.core) { c.style.fill = 'var(--accent)'; c.style.stroke = 'var(--text)'; c.style.strokeWidth = '2.5'; c.style.filter = 'drop-shadow(0 0 4px var(--accent))'; }
-            else { c.style.fill = dcol[n.z]; c.style.fillOpacity = '.85'; }
-            const t = mk('text', { 'text-anchor': 'middle', y: radOf(n) + 12 }, g); t.textContent = n.label;
+            else if (n.links && n.links.length > 1) {
+                const blend = ['E','D','M'].filter(d => n.links.includes(d)).join('');
+                c.setAttribute('fill', 'url(#ff-gg-' + blend + ')'); c.style.stroke = 'var(--bg)'; c.style.strokeWidth = '1';
+            } else { c.style.fill = dcol[n.links && n.links.length ? n.links[0] : n.z]; c.style.fillOpacity = '.85'; if (n.z === 'O') { c.style.stroke = 'var(--bg)'; c.style.strokeWidth = '1'; } }
+            const t = mk('text', { 'text-anchor': 'middle', y: radOf(n) + 12 }, bubble); t.textContent = n.label;
             g._n = n; return g;
         });
 
@@ -622,7 +633,7 @@
                     const f = 2050 / d2, fx = f * dx / d, fy = f * dy / d;
                     a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
                 }
-            NODES.forEach(n => { const a = ZONE[n.z]; n.vx += (a.x - n.x) * .032; n.vy += (a.y - n.y) * .032; });
+            NODES.forEach(n => { const a = n.home || ZONE[n.z]; const pull = n.z === 'O' ? .08 : .032; n.vx += (a.x - n.x) * pull; n.vy += (a.y - n.y) * pull; });
             NODES.forEach(n => {
                 if (n === dragging) { n.vx = n.vy = 0; return; }
                 n.vx *= .8; n.vy *= .8; n.x += n.vx * alpha; n.y += n.vy * alpha;
@@ -645,9 +656,9 @@
         function focus(id) {
             wrap.classList.add('has-focus');
             nodeEls.forEach(g => g.classList.toggle('dim', g._n.id !== id));
-            edges.forEach(e => { const lit = e.n.id === id; e.el.classList.toggle('lit', lit); e.el.classList.toggle('dim', !lit); });
+            edges.forEach(e => { const lit = e.n.id === id; e.el.classList.toggle('lit', lit); e.el.classList.toggle('dim', !lit); e.el.setAttribute('stroke-opacity', lit ? (e.n.z === 'O' ? '.72' : '.65') : (e.n.z === 'O' ? '.035' : '.2')); });
         }
-        function unfocus() { wrap.classList.remove('has-focus'); nodeEls.forEach(g => g.classList.remove('dim')); edges.forEach(e => e.el.classList.remove('lit', 'dim')); }
+        function unfocus() { wrap.classList.remove('has-focus'); nodeEls.forEach(g => g.classList.remove('dim')); edges.forEach(e => { e.el.classList.remove('lit', 'dim'); e.el.setAttribute('stroke-opacity', e.n.z === 'O' ? '.035' : '.2'); }); }
         nodeEls.forEach(g => {
             g.addEventListener('mouseenter', () => { if (!dragging) focus(g._n.id); });
             g.addEventListener('mouseleave', () => { if (!dragging) unfocus(); });

@@ -5,7 +5,7 @@ Plain static multi-page site on GitHub Pages — no build step.
 
 > **Editing the site? Read [`MANUAL.md`](MANUAL.md)** — an in-depth, page-by-page
 > guide to changing content, colours, the charts, and everything else. Every
-> editable spot in the source is also flagged with an `EDIT HERE` comment.
+> editable area has source comments; complex edits have focused guides as well.
 
 ## Structure
 
@@ -17,12 +17,15 @@ Plain static multi-page site on GitHub Pages — no build step.
 | `work/*.html` | One page per project, each with its own genre aesthetic |
 | `vault.html` | Password-gated area (AES-256, client-side decryption) |
 | `assets/css/core.css` + `assets/js/core.js` | Shared design system & runtime |
+| `ABOUT-FOCUS-FIELD.md` | Step-by-step guide for adding About page skills and hobby bubbles |
 | `projects/` | Media (originals + optimized `.webp`/`.mp4` variants) |
 | `tools/` | Media optimizer + vault encryptor (see `tools/README.md`) |
 | `Archive/` | Previous site versions |
 
 ## Workflows
 
+- **Edit the About Focus Field:** see [`ABOUT-FOCUS-FIELD.md`](ABOUT-FOCUS-FIELD.md)
+  for adding a skill, hobby bubble, or complete work domain.
 - **Add media:** drop originals into `projects/<name>/`, run
   `tools/.venv/bin/python tools/optimize_media.py --all`, reference the
   generated `.webp`/`.mp4` files (see `tools/README.md`).

@@ -116,8 +116,8 @@ See §2.
 
 ### About — `about.html`
 - **Bio:** the `.bio-grid` prose (Fraunces editorial voice) + the cut-out photo.
-- **Focus Field** (the big skills chart): **fully documented by a `HOW TO CUSTOMISE` comment block right above the `<div id="focusfield">`** and inline comments on the data. In short — it's one unified visual (gradient E/D/M domain fields + radar rings + force-directed skill nodes). **To add a skill, append one line to the `NODES` array** in the script at the bottom: `{ id:'unique', z:'ED', label:'New Skill' }`. Zones: `E`/`D`/`M` (single), `ED`/`EM`/`DM` (overlaps), `C` (core, add `core:1`). Domain colours are the `--vE/--vD/--vM` vars in the page `<style>`. Phones show the `.venn-cards` region cards instead (edit those too if you change the data, so mobile matches).
-- **Off the clock / Toolbelt:** edit the `.bubble-cloud` and toolbelt groups inline in `about.html`; contact routes remain in the hero and footer.
+- **Focus Field:** for adding work skills, hobby bubbles, or a complete work domain, follow [ABOUT-FOCUS-FIELD.md](ABOUT-FOCUS-FIELD.md). The SVG data is in the final script block of `about.html`; phone skill cards and hobby descriptions stay in the HTML.
+- **Off the clock / Toolbelt:** hobby data lives in the Focus Field `NODES` array; the longer phone descriptions are in `.offclock-mobile` and tool technologies are in the toolbelt groups in `about.html`. Contact routes remain in the hero and footer.
 
 ### Journey — `journey.html` (vertical) and `journey-h.html` (horizontal)
 Two views of the **same career**; keep them in sync when you add an entry.

@@ -117,7 +117,7 @@ See §2.
 ### About — `about.html`
 - **Bio:** the `.bio-grid` prose (Fraunces editorial voice) + the cut-out photo.
 - **Focus Field** (the big skills chart): **fully documented by a `HOW TO CUSTOMISE` comment block right above the `<div id="focusfield">`** and inline comments on the data. In short — it's one unified visual (gradient E/D/M domain fields + radar rings + force-directed skill nodes). **To add a skill, append one line to the `NODES` array** in the script at the bottom: `{ id:'unique', z:'ED', label:'New Skill' }`. Zones: `E`/`D`/`M` (single), `ED`/`EM`/`DM` (overlaps), `C` (core, add `core:1`). Domain colours are the `--vE/--vD/--vM` vars in the page `<style>`. Phones show the `.venn-cards` region cards instead (edit those too if you change the data, so mobile matches).
-- **Off the clock / Toolbelt / Coordinates:** plain HTML chip lists — edit inline.
+- **Off the clock / Toolbelt:** edit the `.bubble-cloud` and toolbelt groups inline in `about.html`; contact routes remain in the hero and footer.
 
 ### Journey — `journey.html` (vertical) and `journey-h.html` (horizontal)
 Two views of the **same career**; keep them in sync when you add an entry.

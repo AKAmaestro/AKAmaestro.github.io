@@ -347,6 +347,11 @@
 
     /* ---------- SITE-WIDE VAULT ACCESS ---------- */
     const VAULT_ROOT = location.pathname.includes('/work/') ? '../' : '';
+    // TEMPORARY Revamp 3.0 work mode: reveal case-study sections while editing.
+    // Their HTML is already served in plaintext; this only removes the visual gate.
+    // The encrypted Vault page still requires its key. Set this to false to
+    // restore the case-study gate before merging or deploying the branch.
+    const TEMPORARY_CASE_STUDY_OPEN = true;
     const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
     async function vaultDerive(pw, salt, iterations) {
@@ -417,6 +422,10 @@
     };
 
     function initVaultTab() {
+        if (TEMPORARY_CASE_STUDY_OPEN) {
+            document.body.classList.add('vault-open');
+            return;
+        }
         if (vaultGranted()) document.body.classList.add('vault-open');
         if (document.getElementById('unlock-form')) return; // vault page has its own gate
         const tab = document.createElement('button');

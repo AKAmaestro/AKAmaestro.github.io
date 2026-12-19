@@ -117,7 +117,7 @@ See §2.
 ### About — `about.html`
 - **Bio:** the `.bio-grid` prose (Fraunces editorial voice) + the cut-out photo.
 - **Focus Field:** one data set in the final script block of `about.html` feeds the interactive map, phone-sized cards, and grouped list. Add tools, work examples, and interests there; follow [ABOUT-FOCUS-FIELD.md](ABOUT-FOCUS-FIELD.md) for the data shape, category hubs, and adding a new domain.
-- **Visual / Grouped list switch:** `GROUPS` defines tool subsections and their reserved map areas; the `items` data includes tools, work examples, and Off the Clock interests. Keep each area clear of neighboring clusters and use factual detail only. Each bubble connects to its named group; its label sits below the dot. Drag and release to send it back to its home position. The phone cards and grouped list are generated from the same data, so don't duplicate their content in HTML.
+- **Visual / Grouped list switch:** `GROUPS` defines the colored tool subsections and their parent fields; work hubs bridge one or more fields, and each Off the Clock interest links to the fields in its `links` array. Keep map areas clear of neighboring clusters and use factual detail only. Bubbles connect to their named group; dashed web lines join groups to Engineering, Design, or Management. Drag and release to send a bubble back to its home position. The phone cards and grouped list use the same data, so don't duplicate their content in HTML.
 - **Downloads and contact:** CV/portfolio download links are in the shared navigation and About hero; contact routes remain in the hero and footer.
 
 ### Journey — `journey.html` (vertical) and `journey-h.html` (horizontal)

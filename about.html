@@ -87,7 +87,7 @@
 
         /* ---------- FOCUS FIELD: shared map, mobile map, and list ---------- */
         :root {
-            --vE: #00ff41; --vD: #a78bfa; --vM: #ffc400; --vO: #e5a58d;
+            --vE: #00ff41; --vD: #a78bfa; --vM: #ff9d3d; --vO: #e5a58d;
             --ff-programming: #56d978; --ff-ml-ai: #50c7e5; --ff-data-cloud: #55a8d0;
             --ff-design-creative: #b78afb; --ff-workflow-languages: #e8bd57;
             --ff-cross-ed: #55cdb6; --ff-cross-em: #a2ca63; --ff-cross-dm: #db8fb6;
@@ -97,7 +97,7 @@
             --ff-music-tech: #50cba9; --ff-game-jams: #ed9864; --ff-currently: #86d77b;
         }
         body.light-mode {
-            --vE: #00922a; --vD: #6d28d9; --vM: #8a6800; --vO: #a94f39;
+            --vE: #00922a; --vD: #6d28d9; --vM: #a95708; --vO: #a94f39;
             --ff-programming: #17883b; --ff-ml-ai: #087f98; --ff-data-cloud: #286b9d;
             --ff-design-creative: #713bbd; --ff-workflow-languages: #8b650b;
             --ff-cross-ed: #087f77; --ff-cross-em: #557f27; --ff-cross-dm: #a34877;
@@ -123,14 +123,19 @@
         .ff-ring { fill: none; stroke: var(--line-dim); stroke-width: 1; }
         .ff-dlabel { font-family: var(--font-display); font-style: italic; font-weight: 600; }
         .ff-subtitle { font: italic 600 21px var(--font-display); letter-spacing: .15px; }
-        .ff-domain-label { font-family: var(--font-display); font-style: italic; font-weight: 600; letter-spacing: -1.5px; opacity: .15; }
+        .ff-domain-label { font-family: var(--font-display); font-style: italic; font-weight: 600; letter-spacing: -1.5px; opacity: .2; }
+        .ff-domain-label.related { opacity: .36; }
+        .ff-subtitle.related { filter: brightness(1.35); }
         .ff-hub { pointer-events: none; }
         .ff-hub-halo { fill: var(--node-color); opacity: .18; transition: opacity .2s; }
         .ff-hub-dot { fill: var(--node-color); stroke: color-mix(in srgb, var(--node-color) 70%, var(--text)); stroke-width: 1.5; }
         .ff-hub.related .ff-hub-halo { opacity: .42; }
         .ff-hub.related .ff-hub-dot { filter: brightness(1.25); }
         .ff-edge { fill: none; stroke-width: 1.4; opacity: .16; transition: stroke-width .2s, opacity .2s; }
-        .ff-edge.lit { opacity: .98; stroke-width: 3; filter: drop-shadow(0 0 2px currentColor); }
+        .ff-edge.item-edge { opacity: .12; }
+        .ff-edge.hierarchy { opacity: .2; stroke-width: 1.3; stroke-dasharray: 5 9; }
+        .ff-edge.interest-edge { opacity: .11; stroke-width: 1.2; stroke-dasharray: 2 7; }
+        .ff-edge.lit { opacity: .98; stroke-width: 3; stroke-dasharray: none; filter: drop-shadow(0 0 2px currentColor); }
         .ff-node { cursor: grab; touch-action: none; }
         .ff-node .ff-halo, .ff-node .ff-dot { transition: opacity .25s, filter .25s, r .25s; }
         .ff-node .ff-halo { fill: var(--node-color); opacity: .12; }
@@ -279,7 +284,7 @@
 
         <section class="focus-section" aria-labelledby="focusfield-heading">
             <h2 class="section-h" id="focusfield-heading">FOCUS FIELD — WORK &amp; INTERESTS IN ONE MAP</h2>
-            <p class="venn-note rv" id="focusfield-note">Engineering, Design, and Management are the major fields; smaller headings name the practices within them. Each bubble connects to its group. Hover or focus to trace a connection; drag and release to watch a bubble return home. The map shows categories, not proficiency or a project’s exact technology stack. On a phone, Visual becomes grouped cards; Grouped list is a compact scan.</p>
+            <p class="venn-note rv" id="focusfield-note">Engineering, Design, and Management are the major fields. Glows mark practices and overlaps; solid lines link bubbles to groups, dashed lines link groups to their parent fields, and dotted lines connect interests to related fields. Hover or focus to trace a path; drag and release to send a bubble home. Categories show relationships, not proficiency or exact project stacks. On a phone, Visual becomes grouped cards.</p>
 
             <!-- EDITING: work, tool, and hobby entries use one source of truth:
                  the items array in this page's final script. See ABOUT-FOCUS-FIELD.md. -->
@@ -554,13 +559,6 @@
             return element;
         }
         const defs = mk('defs');
-        ['E','D','M','O'].forEach(key => {
-            const gradient = mk('radialGradient', { id: 'ff-field-' + key, cx: '50%', cy: '50%', r: '50%' }, defs);
-            [[0, '.16'], [68, '.035'], [100, '0']].forEach(([offset, opacity]) => {
-                const stop = mk('stop', { offset: offset + '%', 'stop-opacity': opacity }, gradient);
-                stop.style.stopColor = dcol[key];
-            });
-        });
         [['ED','E','D'], ['EM','E','M'], ['DM','D','M']].forEach(([id, a, b]) => {
             const gradient = mk('linearGradient', { id: 'ff-gg-' + id, x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
             const first = mk('stop', { offset: '0%' }, gradient); first.style.stopColor = dcol[a];
@@ -588,11 +586,39 @@
         const headings = mk('g', { 'aria-hidden': 'true' });
         const headingObstacles = [];
         const headingAnchors = new Map();
+        const headingLabels = new Map();
         const nodesLayer = mk('g');
         [150, 260, 370, 480].forEach(radius => mk('circle', { class: 'ff-ring', cx: 850, cy: 770, r: radius }, rings));
-        [['E', 435, 650, 400], ['D', 1160, 650, 400], ['M', 850, 1120, 430], ['O', 1645, 760, 235]].forEach(([key, x, y, radius]) => {
-            mk('circle', { cx: x, cy: y, r: radius, fill: 'url(#ff-field-' + key + ')' }, fields);
+        function addGlow(id, x, y, rx, ry, color, centerOpacity, middleOpacity) {
+            const gradient = mk('radialGradient', {
+                id: 'ff-glow-' + id, gradientUnits: 'userSpaceOnUse',
+                cx: x, cy: y, r: Math.max(rx, ry)
+            }, defs);
+            [[0, centerOpacity], [62, middleOpacity], [100, '0']].forEach(([offset, opacity]) => {
+                const stop = mk('stop', { offset: offset + '%', 'stop-opacity': opacity }, gradient);
+                stop.style.stopColor = color;
+            });
+            mk('ellipse', { cx: x, cy: y, rx, ry, fill: 'url(#ff-glow-' + id + ')' }, fields);
+        }
+        [
+            { key: 'E', id: 'engineering', x: 390, y: 205, rx: 625, ry: 735 },
+            { key: 'D', id: 'design', x: 1240, y: 205, rx: 625, ry: 735 },
+            { key: 'M', id: 'management', x: 850, y: 1640, rx: 700, ry: 850 },
+            { key: 'O', id: 'off-clock', x: 1645, y: 1080, rx: 315, ry: 365 }
+        ].forEach(field => addGlow(field.id, field.x, field.y, field.rx, field.ry, dcol[field.key], '.18', '.055'));
+        GROUPS.forEach(group => {
+            const rx = Math.max(145, (group.maxX - group.minX) * .49);
+            const ry = Math.max(125, (group.maxY - group.minY) * .53);
+            addGlow('practice-' + group.id, group.x, group.y, rx, ry, paletteColor(group.palette), '.115', '.035');
         });
+        [
+            { id: 'design-practice', x: 1310, y: 710, rx: 250, ry: 195, palette: 'design-practice' },
+            { id: 'people', x: 830, y: 1415, rx: 220, ry: 135, palette: 'people' },
+            { id: 'cross-ed', x: 850, y: 480, rx: 285, ry: 175, palette: 'cross-ed' },
+            { id: 'cross-em', x: 770, y: 925, rx: 310, ry: 190, palette: 'cross-em' },
+            { id: 'cross-dm', x: 1100, y: 925, rx: 290, ry: 190, palette: 'cross-dm' },
+            { id: 'core', x: 850, y: 690, rx: 245, ry: 175, palette: 'core' }
+        ].forEach(zone => addGlow('intersection-' + zone.id, zone.x, zone.y, zone.rx, zone.ry, paletteColor(zone.palette), '.135', '.04'));
         function addHub(id, x, y, color) {
             const hub = mk('g', { class: 'ff-hub', 'data-id': id }, headings);
             hub.style.setProperty('--node-color', color);
@@ -605,16 +631,20 @@
             const fill = paletteVars[key] ? paletteColor(key) : (dcol[key] || 'var(--accent)');
             const label = mk('text', { x, y, 'text-anchor': 'middle', class: className || 'ff-dlabel', 'font-size': size, fill }, headings);
             label.textContent = text;
+            if (anchorId) headingLabels.set('hub-' + anchorId, label);
             if (className === 'ff-subtitle') {
                 const textWidth = text.length * size * .62;
                 const hubId = 'hub-' + anchorId;
                 addHub(hubId, x - textWidth / 2 - 13, y - size * .34, fill);
                 headingObstacles.push({ x, y: y - size * .34, w: textWidth + 56, h: size * 2.3 });
-            } else if (anchorId) addHub('hub-' + anchorId, x - 265, y - 16, fill);
+            } else if (anchorId) {
+                const textWidth = text.length * size * .62;
+                addHub('hub-' + anchorId, x - textWidth / 2 - 13, y - size * .34, fill);
+            }
         }
-        heading('Engineering', 390, 205, 'E', 100, 'ff-domain-label');
-        heading('Design', 1240, 205, 'D', 100, 'ff-domain-label');
-        heading('Management', 850, 1640, 'M', 92, 'ff-domain-label');
+        heading('Engineering', 390, 205, 'E', 100, 'ff-domain-label', 'engineering');
+        heading('Design', 1240, 205, 'D', 100, 'ff-domain-label', 'design');
+        heading('Management', 850, 1640, 'M', 92, 'ff-domain-label', 'management');
         heading('Off the Clock', 1645, 1080, 'O', 76, 'ff-domain-label', 'off-clock');
         GROUPS.forEach(group => heading(group.name, group.x, group.headingY, group.palette, 19, 'ff-subtitle', group.id));
         heading('Design practice', 1310, 650, 'design-practice', 19, 'ff-subtitle', 'design-practice');
@@ -635,6 +665,34 @@
             'Design × Management': 'cross-dm',
             'Work across all three': 'core'
         };
+        const workHubDomains = {
+            'design-practice': ['D'], 'people': ['M'],
+            'cross-ed': ['E', 'D'], 'cross-em': ['E', 'M'],
+            'cross-dm': ['D', 'M'], 'core': ['E', 'D', 'M']
+        };
+        const domainHubIds = { E: 'hub-engineering', D: 'hub-design', M: 'hub-management' };
+        const domainHubs = Object.fromEntries(Object.entries(domainHubIds).map(([key, id]) => [key, headingAnchors.get(id)]));
+        function dotPosition(mark) {
+            return { x: mark.x + (mark.dotOffsetX || 0), y: mark.y + (mark.dotOffsetY || 0) };
+        }
+        function addConnection(source, target, color, type, item, sourceHubId) {
+            const start = dotPosition(source), end = dotPosition(target);
+            const line = mk('line', {
+                class: 'ff-edge ' + type, x1: start.x, y1: start.y, x2: end.x, y2: end.y
+            }, edgesLayer);
+            line.style.stroke = color; line.style.color = color;
+            const edge = { source, target, item: item || null, type, sourceHubId: sourceHubId || '', el: line };
+            edges.push(edge);
+            return edge;
+        }
+        GROUPS.forEach(group => {
+            const hub = headingAnchors.get('hub-' + group.id);
+            addConnection(hub, domainHubs[group.domain], paletteColor(group.palette), 'hierarchy', null, hub.id);
+        });
+        Object.entries(workHubDomains).forEach(([hubName, domainKeys]) => {
+            const hub = headingAnchors.get('hub-' + hubName);
+            domainKeys.forEach(key => addConnection(hub, domainHubs[key], hub.color, 'hierarchy', null, hub.id));
+        });
         function hubFor(item) {
             if (item.kind === 'hobby') return headingAnchors.get('hub-off-clock');
             if (item.kind === 'tool') return headingAnchors.get('hub-' + item.groupId);
@@ -646,13 +704,10 @@
             item.homeX = item.x; item.homeY = item.y; item.vx = 0; item.vy = 0;
             const hub = hubFor(item);
             if (!hub) { console.warn('Focus Field item has no group hub:', item.id, item.group); return; }
-            const line = mk('line', {
-                class: 'ff-edge', x1: item.x, y1: item.y + item.dotOffsetY,
-                x2: hub.x, y2: hub.y
-            }, edgesLayer);
-            line.style.stroke = paletteColor(item.palette);
-            line.style.color = paletteColor(item.palette);
-            edges.push({ item, hub, el: line });
+            addConnection(item, hub, paletteColor(item.palette), 'item-edge', item);
+            if (item.kind === 'hobby') (item.links || []).forEach(key => {
+                if (domainHubs[key]) addConnection(item, domainHubs[key], paletteColor(item.palette), 'interest-edge', item);
+            });
 
             const category = item.kind === 'hobby' ? 'Off the Clock' : item.group;
             const context = item.detail || category;
@@ -695,23 +750,31 @@
             const item = items.find(entry => entry.id === id); if (!item) return;
             wrap.classList.add('has-focus');
             nodeEls.forEach((element, nodeId) => { element.classList.toggle('dim', nodeId !== id); element.classList.toggle('active', nodeId === id); });
-            headingAnchors.forEach(hub => hub.el.classList.toggle('related', hub.id === 'hub-' + (item.kind === 'hobby' ? 'off-clock' : item.kind === 'tool' ? item.groupId : workHubIds[item.group])));
+            const categoryHub = hubFor(item);
+            const relatedDomains = item.kind === 'tool' ? [item.domain] : item.kind === 'work' ? workHubDomains[workHubIds[item.group]] : (item.links || []);
+            const relatedHubIds = new Set([categoryHub.id, ...relatedDomains.map(key => domainHubIds[key])]);
+            headingAnchors.forEach(hub => hub.el.classList.toggle('related', relatedHubIds.has(hub.id)));
+            headingLabels.forEach((label, hubId) => label.classList.toggle('related', relatedHubIds.has(hubId)));
             edges.forEach(edge => {
-                const lit = edge.item.id === id; edge.el.classList.toggle('lit', lit); edge.el.classList.toggle('dim', !lit);
+                const lit = (edge.type === 'item-edge' && edge.item.id === id) ||
+                    (edge.type === 'hierarchy' && edge.sourceHubId === categoryHub.id) ||
+                    (edge.type === 'interest-edge' && edge.item.id === id);
+                edge.el.classList.toggle('lit', lit); edge.el.classList.toggle('dim', !lit);
                 edge.el.setAttribute('stroke-opacity', lit ? '1' : '0');
             });
         }
         function clearFocus() {
             wrap.classList.remove('has-focus'); nodeEls.forEach(element => element.classList.remove('dim', 'active'));
             headingAnchors.forEach(hub => hub.el.classList.remove('related'));
+            headingLabels.forEach(label => label.classList.remove('related'));
             edges.forEach(edge => { edge.el.classList.remove('lit', 'dim'); edge.el.removeAttribute('stroke-opacity'); });
         }
         function renderPositions() {
             nodeEls.forEach(element => element.setAttribute('transform', 'translate(' + element._item.x.toFixed(1) + ' ' + element._item.y.toFixed(1) + ')'));
             edges.forEach(edge => {
-                edge.el.setAttribute('x1', (edge.item.x + edge.item.dotOffsetX).toFixed(1));
-                edge.el.setAttribute('y1', (edge.item.y + edge.item.dotOffsetY).toFixed(1));
-                edge.el.setAttribute('x2', edge.hub.x.toFixed(1)); edge.el.setAttribute('y2', edge.hub.y.toFixed(1));
+                const start = dotPosition(edge.source), end = dotPosition(edge.target);
+                edge.el.setAttribute('x1', start.x.toFixed(1)); edge.el.setAttribute('y1', start.y.toFixed(1));
+                edge.el.setAttribute('x2', end.x.toFixed(1)); edge.el.setAttribute('y2', end.y.toFixed(1));
             });
         }
         function physics(phase, drift) {

@@ -116,8 +116,9 @@ See §2.
 
 ### About — `about.html`
 - **Bio:** the `.bio-grid` prose (Fraunces editorial voice) + the cut-out photo.
-- **Focus Field:** for adding work skills, hobby bubbles, or a complete work domain, follow [ABOUT-FOCUS-FIELD.md](ABOUT-FOCUS-FIELD.md). The SVG data is in the final script block of `about.html`; smaller-screen skill cards and hobby descriptions stay in the HTML.
-- **Off the clock / Toolbelt:** hobby data lives in the Focus Field `NODES` array; longer descriptions for smaller screens are in `.offclock-mobile` and selected technologies are in the toolbelt groups in `about.html`. Contact routes remain in the hero and footer.
+- **Focus Field:** one data set in the final script block of `about.html` feeds the map, phone-sized cards, selector, and categorized list. Add tools, work examples, and hobbies there; follow [ABOUT-FOCUS-FIELD.md](ABOUT-FOCUS-FIELD.md) for the data shape and adding a new domain.
+- **Map / List switch:** `GROUPS` defines tool subsections and their reserved map areas; the `items` data includes tools, work examples, and Off the Clock interests. Keep each area clear of neighboring clusters and use factual detail only. Every bubble has an outside label; drag and release to send it back to its home position. The mobile map cards and list are generated from that data, so don't duplicate their content in HTML.
+- **Downloads and contact:** CV/portfolio download links are in the shared navigation and About hero; contact routes remain in the hero and footer.
 
 ### Journey — `journey.html` (vertical) and `journey-h.html` (horizontal)
 Two views of the **same career**; keep them in sync when you add an entry.

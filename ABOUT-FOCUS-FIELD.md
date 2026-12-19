@@ -1,96 +1,122 @@
-# About page: Focus Field editing guide
+# About page: Focus Field guide
 
-The Focus Field is an interactive SVG in `about.html`. Its data lives in the
-page's final `<script>` block. The canvas uses a `960 × 620` viewBox: Engineering,
-Design, Management, and work spanning all three sit on the left; Off the Clock
-sits on the right. The SVG uses a small physics simulation for spacing, with
-fixed home positions for the Off the Clock bubbles.
+The Focus Field combines project examples, tools, practices, and interests in a
+single chart, with a switch to a categorized list. **The final script in
+`about.html` is the source of truth.** It builds the SVG, mobile cards, selector,
+and list from the same `items` array and `GROUPS` configuration.
 
-For the page's other content, see the About section in `MANUAL.md`.
+The chart uses a 1900 × 1550 SVG viewBox. Large, shaded Engineering, Design,
+Management, and Off the Clock labels sit behind the map. Each tool subsection
+has its own color; overlaps blend field colors, and interests use a varied warm
+palette inside the right-hand ring. The chart uses small gradient bubbles with
+thin, outside labels. Tool bubbles start in seeded, irregular clusters; the
+settling pass clears labels before the slow float starts. Dragging temporarily
+moves a bubble; on release, it eases back to its starting position. Motion stops
+for reduced-motion preferences.
 
-## Add a work skill
+## Add a tool
 
-Add one object to the `NODES` array near the bottom of `about.html`:
+Add a label to the matching `addToolGroup(...)` call near the top of the final
+script in `about.html`:
 
 ```js
-{ id: 'kinetic-sculpture', z: 'ED', label: 'Kinetic Sculpture' },
+addToolGroup('ml-ai', ['TensorFlow', 'Keras', 'A new tool']);
 ```
 
-- Give every node a unique `id`.
-- `z` chooses its current work region: `E`, `D`, `M`, `ED`, `EM`, `DM`, or `C`.
-- `C` is for work spanning all three domains; add `core: 1` to make that node larger.
-- Keep the label short enough to sit under a dot.
-- Add the matching skill to the relevant `.vc-*` card in `.venn-cards`; those
-  cards replace the diagram at widths up to 900px.
+Current group IDs and broad domains:
 
-The physics moves work nodes around their `ZONE` anchor. If a region gets crowded,
-shorten labels, adjust its anchor, or split skills into the correct overlap region.
+- `programming` — Engineering
+- `ml-ai` — Engineering
+- `data-cloud` — Engineering
+- `design-creative` — Design
+- `workflow-languages` — Management
+
+A tool appears once in the map, selector, mobile cards, and list. Keep its name
+consistent with the CV and work pages. If it already exists as a separate skill
+bubble, remove that duplicate instead of adding another copy.
+
+## Add a tool subsection
+
+Add one configuration to `GROUPS` with a unique `id`, visible `name`, parent
+`domain` (`E`, `D`, or `M`), heading center (`x`, `y`), heading baseline
+(`headingY`), a reserved rectangle (`minX`, `maxX`, `minY`, `maxY`), and a small
+`seed`. Then call `addToolGroup` using that ID and the subsection's labels. The
+seed creates a repeatable loose scatter inside the reserved rectangle; it keeps
+adjacent clusters from forming matching rows. Bubble size follows the visible
+name, and the settling pass separates the labels. Keep each rectangle clear of
+other groups and work examples. The list, phone cards, and selector are built
+from `GROUPS` automatically.
+
+## Add a work example or practice
+
+Use the `addWork(...)` helper in the same script:
+
+```js
+addWork('kinetic-sculpture', 'ED', 'Engineering × Design',
+    'Kinetic Sculpture', 565, 430, 'Optional short context');
+```
+
+- Give each bubble a unique `id`.
+- `z` is `E`, `D`, `M`, `ED`, `EM`, `DM`, or `C` for a broad field, overlap,
+  or work spanning all three.
+- `group` is the short subsection heading used in the categorized list.
+- `label` is always visible beside the bubble. `detail` is optional and appears
+  in the native tooltip, selector, and text list.
+- `x` and `y` are the bubble's initial center in the 1900 × 1550 viewBox. Keep it
+  near the relevant work area. A dragged bubble eases back to this home position.
+- `core: true` makes an all-three example slightly taller and gives it the
+  three-domain gradient.
+
+Work examples link to their field anchors using `ZDOM`. For a new overlap code,
+add the corresponding link set and SVG gradient too.
 
 ## Add an Off the Clock bubble
 
-Add a node to the Off the Clock group in `NODES`:
+Add an object to the hobby array in the same script:
 
 ```js
-{
-    id: 'climbing',
-    z: 'O',
-    label: 'Climbing',
-    detail: 'What the visitor sees on hover',
-    links: ['E', 'M'],
-    home: { x: 777, y: 286 },
-},
+{ id: 'climbing', label: 'Climbing', group: 'Off the Clock', z: 'O',
+  detail: 'A short personal note', links: ['M'], x: 1540, y: 650 },
 ```
 
-- `z: 'O'` places the node in the Off the Clock field.
-- `links` names the work domains that the hobby relates to. It controls the
-  connecting lines and the bubble color: one link uses that domain's color, two
-  links use its blend, and three links use the Engineering/Design/Management blend.
-  Only add links that make sense for the person; an empty list is valid.
-- `home` is the bubble's target point in SVG coordinates. Place it in an open
-  slot inside the right hand ring. The current 3 × 3 layout uses x positions
-  `777`, `847`, `917` and y positions `286`, `335`, `384`.
-- `detail` is optional hover text. Keep the visible `label` brief.
-- Add a corresponding `.bubble.mini` to `.offclock-mobile` so smaller screens get the
-  longer description. Keep the chart node and smaller-screen list in sync.
+- Keep hobby IDs unique and use only relevant `E`, `D`, and/or `M` values in
+  `links`. An empty array is fine.
+- The `x` and `y` values should start inside the Off the Clock ring at roughly
+  `(1645, 760)`, radius `235`. The physics leaves labels room; avoid placing a
+  long label on top of the heading or outside the ring.
+- Details are optional. The visible bubble name should be concise; longer context
+  goes in `detail`.
+- If the collection grows beyond the ring, expand the chart `viewBox`, ring,
+  and field together. The list and mobile cards update from the same data.
 
-The Off the Clock ring is centered at `(847, 335)` with radius `108`. If you add
-more than nine nodes, redesign the grid and ring together; do not just append
-another node to the current coordinates. The small orbit animation is shared by
-all nodes, staggered automatically, and disabled for users who request reduced
-motion.
+## Remove repeated items
 
-## Add a new work domain
+Before adding a bubble, check its label and concept against the tool groups,
+work examples, and interests. A tool and the professional practice that uses it
+can both appear when they describe different things (for example, After Effects
+and Motion Design). Keep one bubble when the wording refers to the same thing.
+The map and List views are alternate views of the same data, not separate copies.
 
-A new work domain touches several places. Adding a node by itself will not add a
-new field or a working color blend. Update these pieces together:
+## Add a broad domain
 
-1. **Colors:** add `--vX` in the page's `:root` and `body.light-mode` rules, then
-   add `X` to `dcol` in the script. Check that the light and dark colors remain
-   distinguishable from the existing domains.
-2. **Field:** add its center to `FIELD`; add `X` to the radial-gradient setup and
-   the field-circle drawing loop. Set an appropriate field radius.
-3. **Work region:** add a node anchor to `ZONE` and its default link list to
-   `ZDOM`. Add `X` to the `z` documentation and the skill-node color handling.
-4. **Blends:** add each overlap gradient the new domain needs to the linear
-   gradient definitions and ensure the node zone uses the matching gradient id.
-   The existing pair blends are `ED`, `EM`, `DM`; the three-domain blend is `EDM`.
-5. **Labels and legend:** add the domain name and coordinates to the ghost-title
-   list, then add a legend item in the HTML. Update the SVG's accessible label.
-6. **Compact layout:** add a card in `.venn-cards`, its color rule, and the skills
-   that belong in that region. Update the helper copy and accessible labels too.
-7. **Layout:** check the `960 × 620` viewBox, field centers, `ZONE` anchors, radar
-   center, title positions, labels and links. Keep Off the Clock on the right.
+A new broad domain needs coordinated changes to both presentation and grouping:
 
-For a domain that should not connect to other work areas, use an empty default
-`ZDOM` list. For hobbies, use `links` on each `O` node instead.
+1. Add dark and light theme colors to `:root` and `body.light-mode`.
+2. Add the name and color key to `domainNames`, `dcol`, and `FIELD`.
+3. Add its field circle, heading, legend entry, overlap gradients, and `ZDOM`
+   relationships.
+4. Add its visual color treatment in `itemColor` and the bubble drawing code.
+5. Include it in the `renderTextAlternatives()` domain iteration and selector
+   grouping; style the phone and list cards.
+6. Add at least one `GROUPS` subsection or work-example group for it.
+7. Review label spacing, ring positions, both themes, and reduced-motion behavior.
 
-## Before saving
+## Interaction and accessibility checks
 
-- Check the chart in dark and light themes.
-- Check a desktop width and a small-screen width. The SVG is hidden at widths up
-  to 900px; review the skill cards and hobby bubbles there.
-- Hover a work node and a hobby node to confirm the right links brighten.
-- Use Tab to enter the map, arrow keys to move between bubbles, and Escape to clear focus.
-- Confirm that labels do not collide and nodes remain inside their fields.
-- Confirm the reduced-motion preference leaves bubbles still.
-- Keep this guide, the source comments and the compact-screen content in sync.
+- Map/List controls are native buttons with `aria-pressed` state.
+- A native select lists all tools, work examples, and hobbies for keyboard
+  selection and highlighting. Keep it generated from the same `items` data.
+- The SVG has a short accessible name; List view provides the complete readable
+  alternative. Color and movement are not the only ways to identify an item.
+- Check drag, hover, selection, clearing, long labels, phone cards, light and
+  dark themes, and `prefers-reduced-motion` after substantial edits.

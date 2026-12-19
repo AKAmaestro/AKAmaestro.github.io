@@ -127,8 +127,10 @@
         .ff-domain-label.related { opacity: .36; }
         .ff-subtitle.related { filter: brightness(1.35); }
         .ff-hub { pointer-events: none; }
-        .ff-hub-halo { fill: var(--node-color); opacity: .18; transition: opacity .2s; }
+        .ff-hub-halo { fill: var(--node-color); opacity: .16; transition: opacity .2s; }
         .ff-hub-dot { fill: var(--node-color); stroke: color-mix(in srgb, var(--node-color) 70%, var(--text)); stroke-width: 1.5; }
+        .ff-hub.domain-hub .ff-hub-dot { stroke-width: 2.4; }
+        .ff-hub.domain-hub .ff-hub-halo { opacity: .12; }
         .ff-hub.related .ff-hub-halo { opacity: .42; }
         .ff-hub.related .ff-hub-dot { filter: brightness(1.25); }
         .ff-edge { fill: none; stroke-width: 1.4; opacity: .16; transition: stroke-width .2s, opacity .2s; }
@@ -284,7 +286,7 @@
 
         <section class="focus-section" aria-labelledby="focusfield-heading">
             <h2 class="section-h" id="focusfield-heading">FOCUS FIELD — WORK &amp; INTERESTS IN ONE MAP</h2>
-            <p class="venn-note rv" id="focusfield-note">Engineering, Design, and Management are the major fields. Glows mark practices and overlaps; solid lines link bubbles to groups, dashed lines link groups to their parent fields, and dotted lines connect interests to related fields. Hover or focus to trace a path; drag and release to send a bubble home. Categories show relationships, not proficiency or exact project stacks. On a phone, Visual becomes grouped cards.</p>
+            <p class="venn-note rv" id="focusfield-note">Engineering, Design, and Management are the major fields. Practice hubs sit at the centre of their clusters; overlap hubs sit between the fields they connect. Bubbles fan around each hub, and Off the Clock interests lean toward the fields linked to them. Hover or focus to trace a path; drag and release to send a bubble home. Categories show relationships, not proficiency or exact project stacks. On a phone, Visual becomes grouped cards.</p>
 
             <!-- EDITING: work, tool, and hobby entries use one source of truth:
                  the items array in this page's final script. See ABOUT-FOCUS-FIELD.md. -->
@@ -375,6 +377,12 @@
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const dcol = { E: 'var(--vE)', D: 'var(--vD)', M: 'var(--vM)', O: 'var(--vO)' };
         const domainNames = { E: 'Engineering', D: 'Design', M: 'Management' };
+        // These are the parent-field hubs used by connections and weighted layouts.
+        // The large editorial field names remain on the colored field washes.
+        const DOMAIN_CENTERS = {
+            E: { x: 470, y: 820 }, D: { x: 1290, y: 585 },
+            M: { x: 1010, y: 1120 }, O: { x: 1645, y: 760 }
+        };
         const paletteVars = {
             programming: '--ff-programming', 'ml-ai': '--ff-ml-ai', 'data-cloud': '--ff-data-cloud',
             'design-creative': '--ff-design-creative', 'workflow-languages': '--ff-workflow-languages',
@@ -385,29 +393,86 @@
             'music-tech': '--ff-music-tech', 'game-jams': '--ff-game-jams', currently: '--ff-currently'
         };
         const paletteColor = key => 'var(' + (paletteVars[key] || paletteVars.core) + ')';
+        const WORK_HUB_IDS = {
+            'Design practice': 'design-practice', 'People & Facilitation': 'people',
+            'Engineering × Design': 'cross-ed', 'Engineering × Management': 'cross-em',
+            'Design × Management': 'cross-dm', 'Work across all three': 'core'
+        };
+        const WORK_HUB_PALETTES = {
+            'Design practice': 'design-practice', 'People & Facilitation': 'people',
+            'Engineering × Design': 'cross-ed', 'Engineering × Management': 'cross-em',
+            'Design × Management': 'cross-dm', 'Work across all three': 'core'
+        };
+        const WORK_HUB_LAYOUT = {
+            'Design practice': { domains: ['D'], offset: { x: 20, y: 125 }, rx: 265, ry: 185, glowRx: 250, glowRy: 195, seed: .2 },
+            'People & Facilitation': { domains: ['M'], offset: { x: -180, y: 295 }, rx: 230, ry: 145, glowRx: 220, glowRy: 135, seed: .8 },
+            'Engineering × Design': { domains: ['E', 'D'], offset: { x: -25, y: -225 }, rx: 300, ry: 195, glowRx: 285, glowRy: 175, seed: 1.4 },
+            'Engineering × Management': { domains: ['E', 'M'], offset: { x: 40, y: -50 }, rx: 325, ry: 205, glowRx: 310, glowRy: 190, seed: 2.1 },
+            'Design × Management': { domains: ['D', 'M'], offset: { x: -60, y: 62 }, rx: 310, ry: 205, glowRx: 290, glowRy: 190, seed: 2.8 },
+            'Work across all three': { domains: ['E', 'D', 'M'], offset: { x: -75, y: -158 }, rx: 270, ry: 190, glowRx: 245, glowRy: 175, seed: 3.5 }
+        };
+        // Group offsets are measured from their parent field hub; bounds are
+        // local to the group hub and leave room for bubbles to fan around it.
         const GROUPS = [
-            { id: 'programming', name: 'Programming', domain: 'E', palette: 'programming', x: 220, y: 375, headingY: 285, minX: 30, maxX: 410, minY: 320, maxY: 510, seed: .1 },
-            { id: 'ml-ai', name: 'ML + AI', domain: 'E', palette: 'ml-ai', x: 365, y: 680, headingY: 495, minX: 25, maxX: 690, minY: 525, maxY: 870, seed: 1.3 },
-            { id: 'data-cloud', name: 'Data & Cloud', domain: 'E', palette: 'data-cloud', x: 340, y: 1120, headingY: 900, minX: 25, maxX: 650, minY: 930, maxY: 1320, seed: 2.5 },
-            { id: 'design-creative', name: 'Design & Creative', domain: 'D', palette: 'design-creative', x: 1260, y: 415, headingY: 265, minX: 1010, maxX: 1500, minY: 300, maxY: 615, seed: .6 },
-            { id: 'workflow-languages', name: 'Workflow & Languages', domain: 'M', palette: 'workflow-languages', x: 900, y: 1190, headingY: 1035, minX: 680, maxX: 1250, minY: 1070, maxY: 1330, seed: 2.1 },
+            { id: 'programming', name: 'Programming', domain: 'E', palette: 'programming', offset: { x: -220, y: -410 }, bounds: { left: -225, right: 320, top: -155, bottom: 155 }, seed: .1 },
+            { id: 'ml-ai', name: 'ML + AI', domain: 'E', palette: 'ml-ai', offset: { x: -160, y: -120 }, bounds: { left: -285, right: 390, top: -200, bottom: 200 }, seed: 1.3 },
+            { id: 'data-cloud', name: 'Data & Cloud', domain: 'E', palette: 'data-cloud', offset: { x: -150, y: 300 }, bounds: { left: -295, right: 380, top: -225, bottom: 240 }, seed: 2.5 },
+            { id: 'design-creative', name: 'Design & Creative', domain: 'D', palette: 'design-creative', offset: { x: 0, y: -165 }, bounds: { left: -320, right: 260, top: -165, bottom: 245 }, seed: .6 },
+            { id: 'workflow-languages', name: 'Workflow & Languages', domain: 'M', palette: 'workflow-languages', offset: { x: -110, y: 80 }, bounds: { left: -260, right: 380, top: -235, bottom: 210 }, seed: 2.1 },
         ];
+        GROUPS.forEach(group => {
+            const field = DOMAIN_CENTERS[group.domain];
+            group.x = field.x + group.offset.x;
+            group.y = field.y + group.offset.y;
+            group.headingY = group.y + 38;
+        });
         const items = [];
         function seededRandom(seed) {
             let state = (Math.floor(seed * 10000) + 0x51f15e) >>> 0;
             return function () { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296; };
         }
+        // Relative weights shape placement only; every key in `keys` still gets a link.
+        function weightedDomainCenter(keys, weights) {
+            const validKeys = (keys || []).filter(key => DOMAIN_CENTERS[key]);
+            if (!validKeys.length) return { ...DOMAIN_CENTERS.O };
+            let scores = validKeys.map(key => {
+                if (!weights || !Object.prototype.hasOwnProperty.call(weights, key)) return 1;
+                const score = Number(weights[key]);
+                return Number.isFinite(score) ? Math.max(0, score) : 0;
+            });
+            let total = scores.reduce((sum, score) => sum + score, 0);
+            if (total === 0) { scores = validKeys.map(() => 1); total = validKeys.length; }
+            return validKeys.reduce((center, key, index) => ({
+                x: center.x + DOMAIN_CENTERS[key].x * scores[index] / total,
+                y: center.y + DOMAIN_CENTERS[key].y * scores[index] / total
+            }), { x: 0, y: 0 });
+        }
+        function workHubCenter(groupName) {
+            const layout = WORK_HUB_LAYOUT[groupName];
+            if (!layout) throw new Error('Add a Focus Field layout for work group: ' + groupName);
+            // An art-directed offset separates nearby overlaps while the
+            // weighted midpoint anchors the hub to the fields it connects.
+            const center = weightedDomainCenter(layout.domains, layout.weights);
+            return { x: center.x + layout.offset.x, y: center.y + layout.offset.y };
+        }
         function addToolGroup(groupId, labels) {
             const group = GROUPS.find(item => item.id === groupId);
             const random = seededRandom(group.seed);
-            const placed = [];
-            labels.forEach(label => {
+            const placed = [
+                { x: group.x, y: group.y, w: 42, h: 42 },
+                { x: group.x, y: group.headingY - 7, w: group.name.length * 19 * .62 + 56, h: 44 }
+            ];
+            labels.forEach((label, index) => {
                 const width = Math.min(330, Math.max(64, label.length * 10.8 + 26));
-                const box = { w: width, h: 64 };
+                const box = { w: width, h: 76 };
+                const rx = Math.max(0, Math.min(-group.bounds.left - box.w / 2 - 12, group.bounds.right - box.w / 2 - 12));
+                const ry = Math.max(0, Math.min(-group.bounds.top - box.h / 2 - 12, group.bounds.bottom - box.h / 2 - 12));
                 let best = null, bestClearance = -Infinity;
-                for (let attempt = 0; attempt < 3200; attempt++) {
-                    const x = group.minX + box.w / 2 + 14 + random() * (group.maxX - group.minX - box.w - 28);
-                    const y = group.minY + box.h / 2 + 14 + random() * (group.maxY - group.minY - box.h - 28);
+                for (let attempt = 0; attempt < 3600; attempt++) {
+                    const angle = group.seed * 1.4 + index * 2.399963 + (random() - .5) * .9;
+                    const radius = .34 + Math.sqrt(random()) * .62;
+                    const x = group.x + Math.cos(angle) * rx * radius;
+                    const y = group.y + Math.sin(angle) * ry * radius;
                     let clearance = Infinity;
                     placed.forEach(other => {
                         const dx = Math.abs(x - other.x), dy = Math.abs(y - other.y);
@@ -418,9 +483,9 @@
                     if (clearance > bestClearance) { bestClearance = clearance; best = { x, y }; }
                 }
                 const item = {
-                    id: 'tool-' + groupId + '-' + (placed.length + 1) + '-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+                    id: 'tool-' + groupId + '-' + (index + 1) + '-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
                     kind: 'tool', z: group.domain, domain: group.domain, group: group.name, groupId, palette: group.palette, label,
-                    x: best.x, y: best.y, w: width, h: 64, seed: random() * Math.PI * 2,
+                    x: best.x, y: best.y, w: width, h: 76, seed: random() * Math.PI * 2,
                 };
                 placed.push(item); items.push(item);
             });
@@ -432,41 +497,99 @@
         addToolGroup('workflow-languages', ['Git', 'JIRA', 'Agile / Scrum', 'SAFe® 5', 'Project Management', 'English (fluent)', 'Hindi (native)']);
 
         // Work examples stay distinct from software and methods in the tool groups.
-        function addWork(id, z, group, label, x, y, detail, core) {
+        function addWork(id, z, group, label, detail, core) {
             const width = Math.min(330, Math.max(76, label.length * 10.8 + 26));
-            const groupPalette = { 'Design practice': 'design-practice', 'People & Facilitation': 'people', 'Engineering × Design': 'cross-ed', 'Engineering × Management': 'cross-em', 'Design × Management': 'cross-dm', 'Work across all three': 'core' };
-            items.push({ id, kind: 'work', z, group, palette: groupPalette[group] || 'core', label, detail, core: !!core, x, y, w: width, h: 64, seed: items.length * 1.7 });
+            items.push({ id, kind: 'work', z, group, palette: WORK_HUB_PALETTES[group] || 'core', label, detail, core: !!core, x: 0, y: 0, w: width, h: 76, seed: items.length * 1.7 });
         }
-        addWork('motion-design', 'D', 'Design practice', 'Motion Design', 1280, 705);
-        addWork('stage-art', 'D', 'Design practice', 'Poster · Stage Art', 1350, 785);
-        addWork('toastmasters', 'M', 'People & Facilitation', 'Toastmasters', 705, 1420);
-        addWork('mentorship', 'M', 'People & Facilitation', 'Mentorship', 955, 1420);
-        addWork('robotics', 'ED', 'Engineering × Design', 'Robotics', 735, 475);
-        addWork('game-design', 'ED', 'Engineering × Design', 'Game Design', 850, 450);
-        addWork('creative-tech', 'ED', 'Engineering × Design', 'Creative Tech', 960, 485);
-        addWork('interactive-systems', 'ED', 'Engineering × Design', 'Interactive Systems', 850, 545);
-        addWork('data-platform-lead', 'EM', 'Engineering × Management', 'Data-Platform Lead', 720, 945);
-        addWork('data-accuracy', 'EM', 'Engineering × Management', 'Data Accuracy', 810, 1005);
-        addWork('gtm', 'DM', 'Design × Management', 'GTM Strategy', 1000, 945);
-        addWork('anaadyanta', 'DM', 'Design × Management', 'Anaadyanta', 1090, 1005);
-        addWork('art-org-lead', 'DM', 'Design × Management', 'Art-Org Lead', 1185, 945);
-        addWork('studio-ops', 'DM', 'Design × Management', 'Studio Ops', 1280, 1005);
-        addWork('amnesea', 'C', 'Work across all three', 'AMNESEA', 850, 675, 'Indie game studio', true);
-        addWork('eyantra', 'C', 'Work across all three', 'eYantra Lead', 850, 750, 'Robotics team lead', true);
+        addWork('motion-design', 'D', 'Design practice', 'Motion Design');
+        addWork('stage-art', 'D', 'Design practice', 'Poster · Stage Art');
+        addWork('toastmasters', 'M', 'People & Facilitation', 'Toastmasters');
+        addWork('mentorship', 'M', 'People & Facilitation', 'Mentorship');
+        addWork('robotics', 'ED', 'Engineering × Design', 'Robotics');
+        addWork('game-design', 'ED', 'Engineering × Design', 'Game Design');
+        addWork('creative-tech', 'ED', 'Engineering × Design', 'Creative Tech');
+        addWork('interactive-systems', 'ED', 'Engineering × Design', 'Interactive Systems');
+        addWork('data-platform-lead', 'EM', 'Engineering × Management', 'Data-Platform Lead');
+        addWork('data-accuracy', 'EM', 'Engineering × Management', 'Data Accuracy');
+        addWork('gtm', 'DM', 'Design × Management', 'GTM Strategy');
+        addWork('anaadyanta', 'DM', 'Design × Management', 'Anaadyanta');
+        addWork('art-org-lead', 'DM', 'Design × Management', 'Art-Org Lead');
+        addWork('studio-ops', 'DM', 'Design × Management', 'Studio Ops');
+        addWork('amnesea', 'C', 'Work across all three', 'AMNESEA', 'Indie game studio', true);
+        addWork('eyantra', 'C', 'Work across all three', 'eYantra Lead', 'Robotics team lead', true);
+        function placeWorkBubbles() {
+            const byGroup = new Map();
+            items.filter(item => item.kind === 'work').forEach(item => {
+                if (!byGroup.has(item.group)) byGroup.set(item.group, []);
+                byGroup.get(item.group).push(item);
+            });
+            byGroup.forEach((groupItems, groupName) => {
+                const layout = WORK_HUB_LAYOUT[groupName];
+                const center = workHubCenter(groupName);
+                const random = seededRandom(layout.seed);
+                const placed = [
+                    { x: center.x, y: center.y, w: 42, h: 42 },
+                    { x: center.x, y: center.y + 31, w: groupName.length * 19 * .62 + 56, h: 44 }
+                ];
+                groupItems.forEach((item, index) => {
+                    const rx = Math.max(0, layout.rx - item.w / 2 - 14);
+                    const ry = Math.max(0, layout.ry - item.h / 2 - 14);
+                    let best = null, bestClearance = -Infinity;
+                    for (let attempt = 0; attempt < 3200; attempt++) {
+                        const angle = layout.seed + index * 2.399963 + (random() - .5) * 1.25;
+                        const radius = .35 + Math.sqrt(random()) * .62;
+                        const x = center.x + Math.cos(angle) * rx * radius;
+                        const y = center.y + Math.sin(angle) * ry * radius;
+                        let clearance = Infinity;
+                        placed.forEach(other => {
+                            const dx = Math.abs(x - other.x), dy = Math.abs(y - other.y);
+                            clearance = Math.min(clearance, Math.max(dx / ((item.w + other.w) / 2 + 22), dy / ((item.h + other.h) / 2 + 20)));
+                        });
+                        if (!placed.length || clearance >= 1) { best = { x, y }; break; }
+                        if (clearance > bestClearance) { bestClearance = clearance; best = { x, y }; }
+                    }
+                    item.x = best.x; item.y = best.y;
+                    placed.push({ x: item.x, y: item.y, w: item.w, h: item.h });
+                });
+            });
+        }
+        placeWorkBubbles();
 
         // Photography appears once, as an interest. After Effects is a tool;
         // Motion Design is the practice. The same distinction avoids repeat bubbles.
         [
-            { id: 'running', label: 'Running', palette: 'running', detail: 'Runs a half-marathon most weekends', links: ['M'], x: 1515, y: 610 },
-            { id: 'photography', label: 'Photography', palette: 'photography', detail: 'Usually carrying a camera', links: ['D'], x: 1645, y: 575 },
-            { id: 'gaming', label: 'Gaming', palette: 'gaming', detail: 'Player first, designer second', links: ['E','D'], x: 1780, y: 635 },
-            { id: 'painting', label: 'Painting', palette: 'painting', links: ['D'], x: 1790, y: 790 },
-            { id: 'museums', label: 'Art & Museums', palette: 'museums', detail: 'Gallery visits and poster collecting', links: ['D'], x: 1680, y: 935 },
-            { id: 'travel', label: 'Travel', palette: 'travel', detail: 'Cultural research disguised as wandering', links: ['D','M'], x: 1515, y: 925 },
-            { id: 'music-tech', label: 'Music Tech', palette: 'music-tech', detail: 'Automated performance systems', links: ['E','D'], x: 1505, y: 760 },
-            { id: 'game-jams', label: 'Game Jams', palette: 'game-jams', detail: 'Weekend-sized ideas, shipped', links: ['E','D','M'], x: 1515, y: 700 },
-            { id: 'currently', label: 'Currently', palette: 'currently', detail: 'Building Amnesea and exploring agentic AI', links: ['E','D','M'], x: 1645, y: 760 },
-        ].forEach(item => items.push({ ...item, kind: 'hobby', z: 'O', group: 'Off the Clock', w: Math.max(84, item.label.length * 10.8 + 26), h: 64, seed: items.length * 1.2 }));
+            { id: 'running', label: 'Running', palette: 'running', detail: 'Runs a half-marathon most weekends', links: ['M'] },
+            { id: 'photography', label: 'Photography', palette: 'photography', detail: 'Usually carrying a camera', links: ['D'] },
+            { id: 'gaming', label: 'Gaming', palette: 'gaming', detail: 'Player first, designer second', links: ['E','D'] },
+            { id: 'painting', label: 'Painting', palette: 'painting', links: ['D'] },
+            { id: 'museums', label: 'Art & Museums', palette: 'museums', detail: 'Gallery visits and poster collecting', links: ['D'] },
+            { id: 'travel', label: 'Travel', palette: 'travel', detail: 'Cultural research disguised as wandering', links: ['D','M'] },
+            { id: 'music-tech', label: 'Music Tech', palette: 'music-tech', detail: 'Automated performance systems', links: ['E','D'] },
+            { id: 'game-jams', label: 'Game Jams', palette: 'game-jams', detail: 'Weekend-sized ideas, shipped', links: ['E','D','M'] },
+            { id: 'currently', label: 'Currently', palette: 'currently', detail: 'Building Amnesea and exploring agentic AI', links: ['E','D','M'] },
+        ].forEach(item => items.push({ ...item, kind: 'hobby', z: 'O', group: 'Off the Clock', x: DOMAIN_CENTERS.O.x, y: DOMAIN_CENTERS.O.y, w: Math.max(84, item.label.length * 10.8 + 26), h: 76, seed: items.length * 1.2 }));
+        function placeOffClockBubbles() {
+            const interests = items.filter(item => item.kind === 'hobby');
+            const byFields = new Map();
+            interests.forEach(item => {
+                const key = (item.links || []).slice().sort().join('');
+                if (!byFields.has(key)) byFields.set(key, []);
+                byFields.get(key).push(item);
+            });
+            const random = seededRandom(8.41);
+            byFields.forEach(groupItems => {
+                groupItems.forEach((item, index) => {
+                    const target = weightedDomainCenter(item.links, item.weights);
+                    const angleToFields = Math.atan2(target.y - DOMAIN_CENTERS.O.y, target.x - DOMAIN_CENTERS.O.x);
+                    const fan = groupItems.length > 1 ? (index / (groupItems.length - 1) - .5) * Math.min(1.35, .38 + groupItems.length * .2) : 0;
+                    const angle = angleToFields + fan + (random() - .5) * .16;
+                    const radius = 125 + random() * 78;
+                    item.x = DOMAIN_CENTERS.O.x + Math.cos(angle) * radius;
+                    item.y = DOMAIN_CENTERS.O.y + Math.sin(angle) * radius;
+                });
+            });
+        }
+        placeOffClockBubbles();
 
         function hexBlend(key) {
             if (key === 'C') return 'color-mix(in srgb, color-mix(in srgb, var(--vE) 50%, var(--vD)) 50%, var(--vM))';
@@ -607,27 +730,28 @@
             { key: 'O', id: 'off-clock', x: 1645, y: 1080, rx: 315, ry: 365 }
         ].forEach(field => addGlow(field.id, field.x, field.y, field.rx, field.ry, dcol[field.key], '.18', '.055'));
         GROUPS.forEach(group => {
-            const rx = Math.max(145, (group.maxX - group.minX) * .49);
-            const ry = Math.max(125, (group.maxY - group.minY) * .53);
+            const rx = Math.max(145, (group.bounds.right - group.bounds.left) * .49);
+            const ry = Math.max(125, (group.bounds.bottom - group.bounds.top) * .53);
             addGlow('practice-' + group.id, group.x, group.y, rx, ry, paletteColor(group.palette), '.115', '.035');
         });
-        [
-            { id: 'design-practice', x: 1310, y: 710, rx: 250, ry: 195, palette: 'design-practice' },
-            { id: 'people', x: 830, y: 1415, rx: 220, ry: 135, palette: 'people' },
-            { id: 'cross-ed', x: 850, y: 480, rx: 285, ry: 175, palette: 'cross-ed' },
-            { id: 'cross-em', x: 770, y: 925, rx: 310, ry: 190, palette: 'cross-em' },
-            { id: 'cross-dm', x: 1100, y: 925, rx: 290, ry: 190, palette: 'cross-dm' },
-            { id: 'core', x: 850, y: 690, rx: 245, ry: 175, palette: 'core' }
-        ].forEach(zone => addGlow('intersection-' + zone.id, zone.x, zone.y, zone.rx, zone.ry, paletteColor(zone.palette), '.135', '.04'));
-        function addHub(id, x, y, color) {
-            const hub = mk('g', { class: 'ff-hub', 'data-id': id }, headings);
+        Object.entries(WORK_HUB_LAYOUT).forEach(([groupName, layout]) => {
+            const hubId = WORK_HUB_IDS[groupName];
+            const center = workHubCenter(groupName);
+            addGlow('intersection-' + hubId, center.x, center.y, layout.glowRx, layout.glowRy, paletteColor(WORK_HUB_PALETTES[groupName]), '.135', '.04');
+        });
+        function addHub(id, x, y, color, scope) {
+            const isDomain = scope === 'domain';
+            const radius = isDomain ? 18 : 11;
+            const haloRadius = isDomain ? 34 : 21;
+            const hub = mk('g', { class: 'ff-hub ' + (isDomain ? 'domain-hub' : 'group-hub'), 'data-id': id }, headings);
             hub.style.setProperty('--node-color', color);
-            mk('circle', { class: 'ff-hub-halo', cx: x, cy: y, r: 13 }, hub);
-            mk('circle', { class: 'ff-hub-dot', cx: x, cy: y, r: 8 }, hub);
-            mk('circle', { cx: x - 2, cy: y - 2, r: 2.2, fill: 'white', 'fill-opacity': '.4' }, hub);
-            headingAnchors.set(id, { id, x, y, dotOffsetX: 0, dotOffsetY: 0, kind: 'hub', color, el: hub });
+            mk('circle', { class: 'ff-hub-halo', cx: x, cy: y, r: haloRadius }, hub);
+            mk('circle', { class: 'ff-hub-dot', cx: x, cy: y, r: radius }, hub);
+            mk('circle', { cx: x - radius * .25, cy: y - radius * .25, r: radius * .28, fill: 'white', 'fill-opacity': '.4' }, hub);
+            headingAnchors.set(id, { id, x, y, dotOffsetX: 0, dotOffsetY: 0, kind: 'hub', scope, color, el: hub });
+            headingObstacles.push({ x, y, w: haloRadius * 2, h: haloRadius * 2 });
         }
-        function heading(text, x, y, key, size, className, anchorId) {
+        function heading(text, x, y, key, size, className, anchorId, hubPosition) {
             const fill = paletteVars[key] ? paletteColor(key) : (dcol[key] || 'var(--accent)');
             const label = mk('text', { x, y, 'text-anchor': 'middle', class: className || 'ff-dlabel', 'font-size': size, fill }, headings);
             label.textContent = text;
@@ -635,41 +759,29 @@
             if (className === 'ff-subtitle') {
                 const textWidth = text.length * size * .62;
                 const hubId = 'hub-' + anchorId;
-                addHub(hubId, x - textWidth / 2 - 13, y - size * .34, fill);
+                if (hubPosition) addHub(hubId, hubPosition.x, hubPosition.y, fill, 'group');
+                else addHub(hubId, x - textWidth / 2 - 13, y - size * .34, fill, 'group');
                 headingObstacles.push({ x, y: y - size * .34, w: textWidth + 56, h: size * 2.3 });
             } else if (anchorId) {
-                const textWidth = text.length * size * .62;
-                addHub('hub-' + anchorId, x - textWidth / 2 - 13, y - size * .34, fill);
+                const point = hubPosition || { x: x - text.length * size * .31 - 13, y: y - size * .34 };
+                addHub('hub-' + anchorId, point.x, point.y, fill, point.scope || 'domain');
             }
         }
-        heading('Engineering', 390, 205, 'E', 100, 'ff-domain-label', 'engineering');
-        heading('Design', 1240, 205, 'D', 100, 'ff-domain-label', 'design');
-        heading('Management', 850, 1640, 'M', 92, 'ff-domain-label', 'management');
-        heading('Off the Clock', 1645, 1080, 'O', 76, 'ff-domain-label', 'off-clock');
-        GROUPS.forEach(group => heading(group.name, group.x, group.headingY, group.palette, 19, 'ff-subtitle', group.id));
-        heading('Design practice', 1310, 650, 'design-practice', 19, 'ff-subtitle', 'design-practice');
-        heading('People & Facilitation', 830, 1370, 'people', 19, 'ff-subtitle', 'people');
-        heading('Engineering × Design', 850, 405, 'cross-ed', 19, 'ff-subtitle', 'cross-ed');
-        heading('Engineering × Management', 770, 865, 'cross-em', 19, 'ff-subtitle', 'cross-em');
-        heading('Design × Management', 1100, 865, 'cross-dm', 19, 'ff-subtitle', 'cross-dm');
-        heading('Work across all three', 850, 620, 'core', 19, 'ff-subtitle', 'core');
-        mk('circle', { cx: 1645, cy: 760, r: 250, fill: 'none', stroke: dcol.O, 'stroke-opacity': '.28', 'stroke-width': 1.5, 'stroke-dasharray': '3 8' }, headings);
+        heading('Engineering', 390, 205, 'E', 100, 'ff-domain-label', 'engineering', { ...DOMAIN_CENTERS.E, scope: 'domain' });
+        heading('Design', 1240, 205, 'D', 100, 'ff-domain-label', 'design', { ...DOMAIN_CENTERS.D, scope: 'domain' });
+        heading('Management', 850, 1640, 'M', 92, 'ff-domain-label', 'management', { ...DOMAIN_CENTERS.M, scope: 'domain' });
+        heading('Off the Clock', 1645, 1080, 'O', 76, 'ff-domain-label', 'off-clock', { ...DOMAIN_CENTERS.O, scope: 'domain' });
+        GROUPS.forEach(group => heading(group.name, group.x, group.headingY, group.palette, 19, 'ff-subtitle', group.id, { x: group.x, y: group.y }));
+        Object.entries(WORK_HUB_IDS).forEach(([groupName, hubId]) => {
+            const center = workHubCenter(groupName);
+            heading(groupName, center.x, center.y + 38, WORK_HUB_PALETTES[groupName], 19, 'ff-subtitle', hubId, center);
+        });
+        mk('circle', { cx: DOMAIN_CENTERS.O.x, cy: DOMAIN_CENTERS.O.y, r: 250, fill: 'none', stroke: dcol.O, 'stroke-opacity': '.28', 'stroke-width': 1.5, 'stroke-dasharray': '3 8' }, headings);
 
         const nodeEls = new Map();
         const edges = [];
-        const workHubIds = {
-            'Design practice': 'design-practice',
-            'People & Facilitation': 'people',
-            'Engineering × Design': 'cross-ed',
-            'Engineering × Management': 'cross-em',
-            'Design × Management': 'cross-dm',
-            'Work across all three': 'core'
-        };
-        const workHubDomains = {
-            'design-practice': ['D'], 'people': ['M'],
-            'cross-ed': ['E', 'D'], 'cross-em': ['E', 'M'],
-            'cross-dm': ['D', 'M'], 'core': ['E', 'D', 'M']
-        };
+        const workHubIds = WORK_HUB_IDS;
+        const workHubDomains = Object.fromEntries(Object.entries(WORK_HUB_LAYOUT).map(([groupName, layout]) => [WORK_HUB_IDS[groupName], layout.domains]));
         const domainHubIds = { E: 'hub-engineering', D: 'hub-design', M: 'hub-management' };
         const domainHubs = Object.fromEntries(Object.entries(domainHubIds).map(([key, id]) => [key, headingAnchors.get(id)]));
         function dotPosition(mark) {

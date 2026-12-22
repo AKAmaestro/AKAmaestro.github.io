@@ -767,10 +767,10 @@
                 addHub('hub-' + anchorId, point.x, point.y, fill, point.scope || 'domain');
             }
         }
-        heading('Engineering', 390, 205, 'E', 100, 'ff-domain-label', 'engineering', { ...DOMAIN_CENTERS.E, scope: 'domain' });
-        heading('Design', 1240, 205, 'D', 100, 'ff-domain-label', 'design', { ...DOMAIN_CENTERS.D, scope: 'domain' });
-        heading('Management', 850, 1640, 'M', 92, 'ff-domain-label', 'management', { ...DOMAIN_CENTERS.M, scope: 'domain' });
-        heading('Off the Clock', 1645, 1080, 'O', 76, 'ff-domain-label', 'off-clock', { ...DOMAIN_CENTERS.O, scope: 'domain' });
+        heading('Engineering', DOMAIN_CENTERS.E.x, DOMAIN_CENTERS.E.y - 56, 'E', 100, 'ff-domain-label', 'engineering', { ...DOMAIN_CENTERS.E, scope: 'domain' });
+        heading('Design', DOMAIN_CENTERS.D.x, DOMAIN_CENTERS.D.y - 56, 'D', 100, 'ff-domain-label', 'design', { ...DOMAIN_CENTERS.D, scope: 'domain' });
+        heading('Management', DOMAIN_CENTERS.M.x, DOMAIN_CENTERS.M.y - 51, 'M', 92, 'ff-domain-label', 'management', { ...DOMAIN_CENTERS.M, scope: 'domain' });
+        heading('Off the Clock', DOMAIN_CENTERS.O.x, DOMAIN_CENTERS.O.y - 42, 'O', 76, 'ff-domain-label', 'off-clock', { ...DOMAIN_CENTERS.O, scope: 'domain' });
         GROUPS.forEach(group => heading(group.name, group.x, group.headingY, group.palette, 19, 'ff-subtitle', group.id, { x: group.x, y: group.y }));
         Object.entries(WORK_HUB_IDS).forEach(([groupName, hubId]) => {
             const center = workHubCenter(groupName);

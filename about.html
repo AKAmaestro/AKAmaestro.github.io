@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About — AKAmaestro</title>
-    <meta name="description" content="Ankit Kumar Agrawal (AKA) — creative technologist and design engineer building interactive systems at the intersection of engineering and human experience.">
+    <meta name="description" content="Ankit Kumar Agrawal is a creative technologist and design engineer working across AI, robotics, interactive design, and installation art.">
     <script type="text/javascript">
         (function (c, l, a, r, i, t, y) {
             c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -36,7 +36,11 @@
         .statement em {
             font-style: italic; font-weight: 400; color: var(--accent);
         }
-        .bio-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; margin-top: 22px; }
+        .statement-support {
+            display: block; margin-top: .12em; color: var(--dim);
+            font-size: .62em; font-weight: 400; line-height: 1.25; letter-spacing: 0;
+        }
+        .bio-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; margin-top: 22px; }
         @media (max-width: 800px) { .bio-grid { grid-template-columns: 1fr; } }
         /* editorial voice for the bio copy — Fraunces lead, not generic sans */
         .bio-grid .prose p {
@@ -46,9 +50,18 @@
         .bio-grid .prose p strong { color: var(--accent); font-weight: 600; }
         .bio-grid .prose p + p { font-size: clamp(1.02rem, 1.9vw, 1.26rem); color: var(--dim); }
         .bio-grid .prose p + p strong { color: var(--text); }
+        .bio-proof-links {
+            display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 17px;
+            font-family: var(--font-ui); font-size: .9rem;
+        }
+        .bio-proof-links a {
+            color: var(--text); text-decoration-color: color-mix(in srgb, var(--accent) 52%, transparent);
+            text-underline-offset: 4px; transition: color .2s;
+        }
+        .bio-proof-links a:hover { color: var(--accent); }
 
         /* clean floating photo */
-        .bio-photo { align-self: center; justify-self: center; max-width: 300px; width: 100%; }
+        .bio-photo { align-self: center; justify-self: center; max-width: 360px; width: 100%; }
         .bio-photo img {
             width: 100%; border: none; background:
                 radial-gradient(ellipse at 50% 88%, rgba(var(--accent-rgb), .22), transparent 62%);
@@ -70,202 +83,149 @@
         }
         .globe-line .spin { display: inline-block; animation: spin 9s linear infinite; font-size: 1.3rem; }
         @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .globe-line .spin { animation: none; } }
 
-        /* ---------- FOCUS MAP: E × D × M venn (v3) ----------
-           desktop = true overlap diagram; phones get the same map
-           re-rendered as readable region cards (.venn-cards) */
-        :root { --vE: #00ff41; --vD: #a78bfa; --vM: #ffc400; }
-        body.light-mode { --vE: #00922a; --vD: #6d28d9; --vM: #8a6800; }
-
-        .venn-note { font-family: var(--font-code); font-size: .8rem; color: var(--dim); margin: 4px 0 0; }
-        /* wide ellipse venn — every item is its own chip, regions read as a
-           tag-cloud chart instead of paragraph stacks; no dead vertical space */
-        .venn {
-            position: relative; max-width: 1060px; aspect-ratio: 1.5;
-            margin: 26px auto 8px;
+        /* ---------- FOCUS FIELD: shared map, mobile map, and list ---------- */
+        :root {
+            --vE: #00ff41; --vD: #a78bfa; --vM: #ff9d3d; --vO: #e5a58d;
+            --ff-programming: #56d978; --ff-ml-ai: #50c7e5; --ff-data-cloud: #55a8d0;
+            --ff-design-creative: #b78afb; --ff-workflow-languages: #e8bd57;
+            --ff-cross-ed: #55cdb6; --ff-cross-em: #a2ca63; --ff-cross-dm: #db8fb6;
+            --ff-design-practice: #cc89ec; --ff-people: #e7b15a; --ff-core: #78dda0;
+            --ff-running: #e6b649; --ff-photography: #e58aaa; --ff-gaming: #53c5c1;
+            --ff-painting: #b88be8; --ff-museums: #da9270; --ff-travel: #52b8cc;
+            --ff-music-tech: #50cba9; --ff-game-jams: #ed9864; --ff-currently: #86d77b;
         }
-        .v-circle {
-            position: absolute; width: 62%; height: 80%; border-radius: 50%;
-            border: 2px solid; transition: .3s;
+        body.light-mode {
+            --vE: #00922a; --vD: #6d28d9; --vM: #a95708; --vO: #a94f39;
+            --ff-programming: #17883b; --ff-ml-ai: #087f98; --ff-data-cloud: #286b9d;
+            --ff-design-creative: #713bbd; --ff-workflow-languages: #8b650b;
+            --ff-cross-ed: #087f77; --ff-cross-em: #557f27; --ff-cross-dm: #a34877;
+            --ff-design-practice: #793b9b; --ff-people: #95620b; --ff-core: #328452;
+            --ff-running: #926000; --ff-photography: #9c3d63; --ff-gaming: #087873;
+            --ff-painting: #693b9d; --ff-museums: #995130; --ff-travel: #076f84;
+            --ff-music-tech: #0a7559; --ff-game-jams: #a44c23; --ff-currently: #397632;
         }
-        .v-circle:hover { box-shadow: 0 0 54px rgba(var(--accent-rgb), .16); }
-        .v-eng { top: 0; left: 0; border-color: var(--vE); background: color-mix(in srgb, var(--vE) 6%, transparent); }
-        .v-des { top: 0; right: 0; border-color: var(--vD); background: color-mix(in srgb, var(--vD) 7%, transparent); }
-        .v-mgt { bottom: 0; left: 19%; border-color: var(--vM); background: color-mix(in srgb, var(--vM) 6%, transparent); }
-        /* ghost letter anchors */
-        .v-circle::before {
-            content: attr(data-l); position: absolute;
-            font-family: var(--font-display); font-style: italic; font-weight: 600;
-            font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; opacity: .15;
-        }
-        .v-eng::before { top: 12%; left: 12%; color: var(--vE); }
-        .v-des::before { top: 12%; right: 12%; color: var(--vD); }
-        .v-mgt::before { bottom: 9%; left: 50%; transform: translateX(-50%); color: var(--vM); }
-        /* future-domain slot */
-        .v-ghost {
-            position: absolute; right: 0; bottom: 0; width: 13%; aspect-ratio: 1;
-            border: 2px dashed var(--line); border-radius: 50%;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-            color: var(--dim); font-family: var(--font-display); font-style: italic; font-size: 1.5rem;
-            transition: .3s;
-        }
-        .v-ghost:hover { border-color: var(--accent); color: var(--accent); }
-        .v-ghost span { font-family: var(--font-code); font-style: normal; font-size: .5rem; letter-spacing: .5px; text-align: center; max-width: 88%; line-height: 1.5; }
-        /* region zones: chip clouds */
-        .vz {
-            position: absolute; display: flex; flex-wrap: wrap; gap: 7px 6px;
-            justify-content: center; align-content: center; pointer-events: none;
-        }
-        .vz .vz-tag {
-            width: 100%; text-align: center; margin-bottom: 4px;
-            font-family: var(--font-display); font-style: italic; font-weight: 600;
-            font-size: clamp(.95rem, 1.9vw, 1.3rem); letter-spacing: .4px;
-        }
-        .vz .t {
-            font-family: var(--font-code); font-size: clamp(.62rem, 1.25vw, .84rem);
-            color: var(--text); line-height: 1.25; white-space: nowrap;
-            background: color-mix(in srgb, var(--zc, var(--accent)) 16%, transparent);
-            border-radius: 999px; padding: 6px 13px;
-        }
-        .vz .t:nth-child(odd) { transform: rotate(-1.5deg); }
-        .vz .t:nth-child(3n) { transform: rotate(1.6deg); }
-        /* each zone box now claims a min-height reaching toward its actual
-           lens's vertical extent — before this, width was set but height
-           was left to auto-size to content, so short chip lists sat in a
-           short box near the top offset and the rest of the region (which
-           genuinely had nothing positioned in it, not just misaligned
-           content) read as empty. min-height (not height) so a zone can
-           still grow past it if it ever holds more chips than fit. */
-        .vz-e   { --zc: var(--vE); left: 1%;  top: 9%; width: 30%; min-height: 62%; }
-        .vz-d   { --zc: var(--vD); right: 1%; top: 9%; width: 30%; min-height: 62%; }
-        .vz-m   { --zc: var(--vM); left: 50%; transform: translateX(-50%); bottom: 6%; width: 42%; min-height: 46%; }
-        .vz-ed  { --zc: color-mix(in srgb, var(--vE) 50%, var(--vD)); left: 50%; transform: translateX(-50%); top: 3%; width: 25%; min-height: 26%; }
-        .vz-em  { --zc: color-mix(in srgb, var(--vE) 50%, var(--vM)); left: 16%; top: 46%; width: 28%; min-height: 32%; }
-        .vz-dm  { --zc: color-mix(in srgb, var(--vD) 50%, var(--vM)); right: 16%; top: 46%; width: 28%; min-height: 32%; }
-        .vz-core {
-            --zc: var(--accent);
-            left: 50%; transform: translateX(-50%); top: 33%; width: 27%;
-            border-radius: 16px; padding: 13px 11px;
-            background: color-mix(in srgb, var(--accent) 10%, var(--bg));
-            box-shadow: 0 14px 36px rgba(0, 0, 0, .35);
-        }
-        .vz-core .vz-tag { color: var(--accent); }
-        .tag-e { color: var(--vE); } .tag-d { color: var(--vD); } .tag-m { color: var(--vM); }
-        .tag-ed { color: color-mix(in srgb, var(--vE) 50%, var(--vD)); }
-        .tag-em { color: color-mix(in srgb, var(--vE) 50%, var(--vM)); }
-        .tag-dm { color: color-mix(in srgb, var(--vD) 50%, var(--vM)); }
-
-        /* phone rendering: region cards, one per zone */
-        .venn-cards { display: none; }
-        .vcard {
-            border-radius: 16px; padding: 16px 18px; border-left: 3px solid var(--rc, var(--accent));
-            background: linear-gradient(150deg,
-                color-mix(in srgb, var(--rc, var(--accent)) 15%, transparent),
-                color-mix(in srgb, var(--rc, var(--accent)) 4%, transparent) 55%, var(--panel));
-        }
-        .vcard.vc-e { --rc: var(--vE); } .vcard.vc-d { --rc: var(--vD); } .vcard.vc-m { --rc: var(--vM); }
-        .vcard.vc-ed { --rc: color-mix(in srgb, var(--vE) 50%, var(--vD)); }
-        .vcard.vc-em { --rc: color-mix(in srgb, var(--vE) 50%, var(--vM)); }
-        .vcard.vc-dm { --rc: color-mix(in srgb, var(--vD) 50%, var(--vM)); }
-        .vcard.vc-core { --rc: var(--accent); }
-        .vcard.vc-o { --rc: var(--dim); border: 1.5px dashed var(--line); background: transparent; }
-        .vcard .vc-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
-        .vcard .vc-head b { font-family: var(--font-display); font-style: italic; font-size: 1.45rem; color: var(--rc, var(--accent)); }
-        .vcard .vc-head i { font-family: var(--font-code); font-style: normal; font-size: .66rem; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
-        .vcard .vc-items { display: flex; flex-wrap: wrap; gap: 7px; }
-        .vcard .vc-items span {
-            font-family: var(--font-ui); font-weight: 600; font-size: .82rem; color: var(--text);
-            border-radius: 999px; padding: 6px 12px;
-            background: color-mix(in srgb, var(--rc, var(--accent)) 13%, transparent);
-        }
-        @media (max-width: 720px) {
-            .venn { display: none; }
-            .field-wrap { display: none; }
-            .venn-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
-        }
-
-        /* focus areas & passions: bubble clouds */
-        .bubble-cloud { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
-        .bubble {
-            display: inline-flex; flex-direction: column; gap: 4px;
-            padding: 18px 26px; border-radius: 26px;
-            background: color-mix(in srgb, var(--text) 6%, var(--panel));
-            box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
-            transition: .3s; cursor: default;
-        }
-        .bubble:hover {
-            transform: translateY(-4px) rotate(-.5deg);
-            box-shadow: 0 14px 34px rgba(var(--accent-rgb), .18);
-            background: color-mix(in srgb, var(--panel) 88%, var(--accent));
-        }
-        .bubble b { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, 2.4vw, 1.5rem); }
-        .bubble i { font-family: var(--font-code); font-style: normal; font-size: .8rem; color: var(--dim); letter-spacing: .5px; }
-        .bubble.mini { padding: 12px 20px; border-radius: 999px; flex-direction: row; align-items: center; gap: 10px; }
-        .bubble.mini b { font-size: 1.05rem; }
-
-        /* coordinates + connect: rounded bubble links */
-        .coords { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-        .coord {
-            display: inline-flex; flex-direction: column; gap: 3px;
-            padding: 14px 22px; border-radius: 20px;
-            background: color-mix(in srgb, var(--text) 6%, var(--panel));
-            box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
-            text-decoration: none; color: var(--text); transition: .3s;
-        }
-        a.coord:hover {
-            transform: translateY(-3px);
-            background: color-mix(in srgb, var(--accent) 10%, var(--panel));
-            box-shadow: 0 12px 28px rgba(var(--accent-rgb), .18);
-        }
-        .coord .c-value { font-size: 1.05rem; font-weight: 700; word-break: break-word; }
-
-        /* toolbelt: tinted chip clusters */
-        .belt-group { margin-top: 24px; --tint: var(--accent); --tint-rgb: var(--accent-rgb); }
-        .belt-group:nth-of-type(2) { --tint: #6ecbff; --tint-rgb: 110, 203, 255; }
-        .belt-group:nth-of-type(3) { --tint: #ff5f6d; --tint-rgb: 255, 95, 109; }
-        .belt-group:nth-of-type(4) { --tint: #ffc400; --tint-rgb: 255, 196, 0; }
-        .belt-group:nth-of-type(5) { --tint: #a78bfa; --tint-rgb: 167, 139, 250; }
-        .belt-group .belt-name {
-            font-family: var(--font-code); font-size: .82rem; color: var(--tint);
-            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block;
-        }
-        .belt-group .chip {
-            background: color-mix(in srgb, var(--tint) 11%, transparent);
-            color: var(--text); font-size: .86rem; padding: 8px 15px;
-        }
-        .belt-group .chip:hover { background: color-mix(in srgb, var(--tint) 20%, transparent); color: var(--tint); transform: translateY(-2px); }
-
-        /* ---------- FOCUS FIELD: one map = euler gradient domains + radar rings
-             + force-directed skill nodes. skills sit where they actually live;
-             the overlaps hold the cross-domain work; the centre is the studio. */
+        .venn-note { max-width: 96ch; margin: 4px 0 0; color: var(--dim); font: .88rem/1.55 var(--font-code); }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        .ff-view-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
+        .ff-view-switch .btn { min-height: 44px; }
+        .ff-view-switch .btn[aria-pressed="true"] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+        .ff-map-panel[hidden], .ff-list-view[hidden] { display: none !important; }
+        .ff-map-panel { min-width: 0; }
         .field-wrap {
-            position: relative; margin-top: 18px; border: 1px solid var(--line); border-radius: 18px;
-            overflow: hidden; background: radial-gradient(130% 120% at 50% 38%, color-mix(in srgb, var(--panel) 72%, transparent), var(--bg));
+            position: relative; max-width: 1400px; margin: 18px auto 0; overflow: hidden;
+            border: 1px solid var(--line); border-radius: 18px;
+            background: radial-gradient(130% 120% at 50% 38%, color-mix(in srgb, var(--panel) 72%, transparent), var(--bg));
         }
-        .field-wrap svg { display: block; width: 100%; height: auto; touch-action: none; }
-        .ff-hint { position: absolute; top: 12px; right: 15px; z-index: 3; font-family: var(--font-code); font-size: .68rem; color: var(--dim); pointer-events: none; }
+        .field-wrap svg { display: block; width: 100%; height: auto; aspect-ratio: 19 / 17; touch-action: none; }
+        .ff-hint { position: absolute; top: 12px; right: 15px; z-index: 3; color: var(--dim); font: .68rem var(--font-code); pointer-events: none; }
         .ff-ring { fill: none; stroke: var(--line-dim); stroke-width: 1; }
         .ff-dlabel { font-family: var(--font-display); font-style: italic; font-weight: 600; }
-        .ff-edge { stroke-width: 1; fill: none; transition: stroke-width .25s, opacity .25s; }
-        .ff-node circle { cursor: grab; transition: opacity .25s; }
-        .ff-node.dragging circle { cursor: grabbing; }
-        .ff-node text {
-            font-family: var(--font-code); font-size: 11px; fill: var(--text); pointer-events: none;
-            transition: opacity .25s; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round;
+        .ff-subtitle { font: italic 600 21px var(--font-display); letter-spacing: .15px; }
+        .ff-domain-label { font-family: var(--font-display); font-style: italic; font-weight: 600; letter-spacing: -1.5px; opacity: .2; }
+        .ff-domain-label.related { opacity: .36; }
+        .ff-subtitle.related { filter: brightness(1.35); }
+        .ff-hub { pointer-events: none; }
+        .ff-hub-halo { fill: var(--node-color); opacity: .16; transition: opacity .2s; }
+        .ff-hub-dot { fill: var(--node-color); stroke: color-mix(in srgb, var(--node-color) 70%, var(--text)); stroke-width: 1.5; }
+        .ff-hub.domain-hub .ff-hub-dot { stroke-width: 2.4; }
+        .ff-hub.domain-hub .ff-hub-halo { opacity: .12; }
+        .ff-hub.related .ff-hub-halo { opacity: .42; }
+        .ff-hub.related .ff-hub-dot { filter: brightness(1.25); }
+        .ff-edge { fill: none; stroke-width: 1.4; opacity: .16; transition: stroke-width .2s, opacity .2s; }
+        .ff-edge.item-edge { opacity: .12; }
+        .ff-edge.hierarchy { opacity: .2; stroke-width: 1.3; stroke-dasharray: 5 9; }
+        .ff-edge.interest-edge { opacity: .11; stroke-width: 1.2; stroke-dasharray: 2 7; }
+        .ff-edge.lit { opacity: .98; stroke-width: 3; stroke-dasharray: none; filter: drop-shadow(0 0 2px currentColor); }
+        .ff-node { cursor: grab; touch-action: none; }
+        .ff-node .ff-halo, .ff-node .ff-dot { transition: opacity .25s, filter .25s, r .25s; }
+        .ff-node .ff-halo { fill: var(--node-color); opacity: .12; }
+        .ff-node .ff-dot { fill: var(--node-color); stroke: var(--node-color); stroke-width: 1.5; }
+        .ff-node.dragging { cursor: grabbing; }
+        .ff-node.dragging .ff-dot { filter: brightness(1.18); }
+        .ff-node:hover .ff-halo, .ff-node.active .ff-halo { opacity: .4; }
+        .ff-node:hover .ff-dot, .ff-node.active .ff-dot { filter: brightness(1.18); }
+        .ff-node:focus-visible .ff-dot { stroke: var(--text); stroke-width: 3.2; }
+        .ff-node:focus-visible .ff-label { text-decoration: underline; text-decoration-color: var(--node-color); text-underline-offset: 4px; }
+        .ff-node .ff-label {
+            fill: color-mix(in srgb, var(--node-color) 24%, var(--text));
+            font: 400 18px var(--font-ui); letter-spacing: .08px; pointer-events: visiblePainted;
         }
-        .ff-node.core text { font-family: var(--font-ui); font-weight: 700; font-size: 12.5px; }
-        .field-wrap.has-focus .ff-node.dim circle, .field-wrap.has-focus .ff-node.dim text { opacity: .13; }
-        .field-wrap.has-focus .ff-edge.dim { opacity: .04; }
-        .field-wrap.has-focus .ff-edge.lit { stroke-width: 2.4; }
+        .ff-node.core .ff-label { font-family: var(--font-ui); font-weight: 600; }
+        .ff-bubble { transform-box: fill-box; transform-origin: center; animation: ff-float 11s ease-in-out infinite; }
+        @keyframes ff-float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(2px, -4px); }
+            50% { transform: translate(-1px, -5px); }
+            75% { transform: translate(-2px, -2px); }
+        }
+        .field-wrap.has-focus .ff-node.dim .ff-dot, .field-wrap.has-focus .ff-node.dim .ff-halo, .field-wrap.has-focus .ff-node.dim .ff-label { opacity: .24; }
+        .field-wrap.has-focus .ff-edge.dim { opacity: 0; }
+        .field-wrap.has-focus .ff-edge.lit { stroke-width: 3; }
+        .field-wrap.has-focus .ff-bubble { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .ff-bubble { animation: none; } }
         .ff-legend {
-            display: flex; flex-wrap: wrap; gap: 12px 18px; padding: 13px 18px; position: relative; z-index: 2;
-            font-family: var(--font-code); font-size: .72rem; color: var(--dim);
-            border-top: 1px solid var(--line-dim); background: color-mix(in srgb, var(--bg) 55%, transparent);
+            position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px 17px;
+            padding: 12px 16px; border-top: 1px solid var(--line-dim);
+            background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--dim); font: .72rem var(--font-code);
         }
         .ff-legend span { display: inline-flex; align-items: center; gap: 7px; }
-        .ff-legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+        .ff-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
         .ff-legend i.cross { background: linear-gradient(90deg, var(--vE), var(--vD)); }
-        .ff-legend i.core { background: var(--accent); box-shadow: 0 0 9px var(--accent); }
+        .ff-legend i.core { background: linear-gradient(90deg, var(--vE), var(--vD), var(--vM)); }
+        .ff-legend i.offclock { background: var(--vO); }
+        .ff-legend i.subgroups { background: linear-gradient(120deg, var(--ff-programming), var(--ff-ml-ai), var(--ff-data-cloud), var(--ff-design-creative), var(--ff-workflow-languages), var(--ff-running), var(--ff-photography)); }
+        .ff-mobile-map { display: none; }
+        .ff-map-card, .ff-list-domain, .ff-list-cross, .ff-list-offclock {
+            --domain-color: var(--accent); min-width: 0; border: 1px solid color-mix(in srgb, var(--domain-color) 24%, var(--line));
+            background: linear-gradient(150deg, color-mix(in srgb, var(--domain-color) 9%, transparent), var(--panel) 68%);
+            border-radius: 13px; padding: 15px;
+        }
+        .ff-map-card { margin-top: 12px; border-left: 3px solid var(--domain-color); }
+        .ff-list-domain, .ff-list-cross, .ff-list-offclock { border-top: 2px solid var(--domain-color); }
+        .ff-map-card.domain-e, .ff-list-domain.domain-e { --domain-color: var(--vE); }
+        .ff-map-card.domain-d, .ff-list-domain.domain-d { --domain-color: var(--vD); }
+        .ff-map-card.domain-m, .ff-list-domain.domain-m { --domain-color: var(--vM); }
+        .ff-map-card.cross, .ff-list-cross { --domain-color: var(--accent); }
+        .ff-map-card.offclock, .ff-list-offclock { --domain-color: var(--vO); }
+        .ff-map-card h3, .ff-list-domain h3, .ff-list-cross h3, .ff-list-offclock h3 {
+            margin-bottom: 12px; color: var(--domain-color); font: italic 600 1.35rem var(--font-display);
+        }
+        .ff-mobile-subgroup, .ff-list-subgroup { margin-top: 14px; }
+        .ff-mobile-subgroup h4, .ff-list-subgroup h4 {
+            margin-bottom: 8px; color: var(--domain-color); font: 500 .74rem var(--font-code);
+            letter-spacing: .06em; text-transform: uppercase;
+        }
+        .ff-bubble-cloud, .ff-list-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+        .ff-mobile-bubble, .ff-list-chip {
+            display: inline-flex; align-items: baseline; gap: 7px; max-width: 100%; padding: 7px 10px;
+            border: 1px solid color-mix(in srgb, var(--tag-color, var(--accent)) 26%, var(--line-dim));
+            border-radius: 999px; color: var(--text);
+            background: color-mix(in srgb, var(--tag-color, var(--accent)) 10%, var(--panel)); text-align: left;
+        }
+        .ff-mobile-bubble.tool { font: 500 .78rem var(--font-code); }
+        .ff-mobile-bubble.work { font: 500 .88rem var(--font-display); }
+        .ff-mobile-bubble.with-detail, .ff-list-chip.with-detail { flex-direction: column; align-items: flex-start; gap: 2px; }
+        .ff-list-chip { position: relative; border: 0; border-radius: 0; padding: 3px 0; background: transparent; font: 500 .82rem var(--font-ui); }
+        .ff-list-chip::before { content: ''; width: 7px; height: 7px; flex: 0 0 7px; margin-right: 2px; border-radius: 50%; background: var(--tag-color, var(--accent)); }
+        .ff-mobile-bubble small, .ff-list-chip small { color: var(--dim); font: 400 .74rem var(--font-body); }
+        .ff-list-view { margin-top: 18px; }
+        .ff-list-domains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .ff-list-cross, .ff-list-offclock { margin-top: 14px; }
+        .ff-list-cross-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .ff-list-cross .ff-list-subgroup { --domain-color: var(--accent); padding-top: 10px; border-top: 1px solid var(--line-dim); }
+        @media (max-width: 900px) {
+            .field-wrap { display: none; }
+            .ff-mobile-map:not([hidden]) { display: block; }
+            .ff-list-domains { grid-template-columns: 1fr; }
+            .ff-list-cross-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .ff-view-switch .btn { flex: 1 1 130px; }
+            .ff-list-cross-groups { grid-template-columns: 1fr; }
+            .ff-list-offclock .ff-list-chip { min-width: 100%; }
+        }
     </style>
 </head>
 
@@ -281,30 +241,30 @@
             <a href="blog.html">Blog</a>
             <a href="vault.html" class="vault-link">Vault</a>
             <a href="Ankit%20Resume%20Design%20Copy.pdf" download class="dl">CV ⤓</a>
-            <a href="projects/Ankit%20Kumar%20portfolio%20draft.pdf" download class="dl">PORTFOLIO ⤓</a>
+            <a href="projects/Ankit%20Kumar%20portfolio%20draft.pdf" download class="dl">PORTFOLIO PDF ⤓</a>
         </div>
         <button class="theme-btn" onclick="toggleTheme()"></button>
     </nav>
 
-    <div class="frame">
+    <main class="frame">
         <div class="about-hero">
             <span class="label" style="display:block; margin-bottom:18px;">IDENTITY_FILE // ANKIT KUMAR AGRAWAL (AKA) // ESC RETURNS HOME</span>
-            <h1 class="statement rv">I build <em>playful machines</em> with an engineer's rigor and an
-                <em>artist's mischief</em>.</h1>
+            <h1 class="statement rv">I'm a creative technologist and design engineer. I build
+                <em>playful machines</em><span class="statement-support">&mdash; turning ambiguous ideas into felt experiences.</span></h1>
             <div class="btn-row rv" style="margin-top:24px;">
-                <a href="resume.html" class="btn solid">RESUME / CV</a>
-                <a href="Ankit%20Resume%20Design%20Copy.pdf" download class="btn">DOWNLOAD PDF ⤓</a>
+                <a href="index.html#works" class="btn solid">VIEW SELECTED WORK</a>
+                <a href="Ankit%20Resume%20Design%20Copy.pdf" download class="btn">DOWNLOAD CV (PDF) ⤓</a>
                 <a href="mailto:akamaestro@outlook.com" class="btn">✉ SAY HELLO</a>
             </div>
         </div>
 
         <div class="bio-grid">
             <div class="prose rv">
-                <p>My practice spans AI, robotics, interactive design, and large-scale installation art — I turn
-                    ambiguous ideas into shipped, felt experiences, and I've <strong>led cross-functional teams</strong>
-                    from a 250+ person festival crew to matrixed engineering pods.</p>
-                <p>I bootstrapped <strong>Amnesea Studios</strong> into an Xbox accelerator and publishing agreements
-                    with Microsoft Xbox and Sony PlayStation — 5,000+ players, IGN and Times of India coverage.</p>
+                <p>I work across AI, robotics, interactive design, and large-scale installation art. I've
+                    <strong>led cross-functional teams</strong> from a 250+ person festival crew to matrixed engineering teams.</p>
+                <p>I bootstrapped <strong>Amnesea Studios</strong>, earning a place in an Xbox accelerator and publishing
+                    agreements with Microsoft Xbox and Sony PlayStation. The studio's games reached 5,000+ players and
+                    drew coverage from IGN and The Times of India.</p>
             </div>
 
             <div class="bio-photo rv">
@@ -313,173 +273,61 @@
             </div>
         </div>
 
+        <nav class="bio-proof-links" aria-label="Selected project evidence">
+            <a href="work/amnesea.html">Amnesea Studios — public overview &amp; milestones &rarr;</a>
+            <a href="work/retina-ai.html">Retina AI — public results &amp; publications &rarr;</a>
+        </nav>
+
         <div class="globe-line rv">
             <span class="spin">🌍</span>
             <strong>OPEN TO RELOCATE — ANYWHERE ON EARTH.</strong>
             <span style="color:var(--dim);">I chase cross-cultural experiences; new cities are new design briefs.</span>
         </div>
 
-        <span class="section-h">FOCUS FIELD — SKILLS × DOMAINS, ONE MAP</span>
-        <p class="venn-note rv">engineering × design × management — every skill sits where it actually lives; the overlaps hold the cross-domain work and the centre is the studio. drag a node · hover to trace what it connects to · the dashed ring is the domain still loading.</p>
+        <section class="focus-section" aria-labelledby="focusfield-heading">
+            <h2 class="section-h" id="focusfield-heading">FOCUS FIELD — WORK &amp; INTERESTS IN ONE MAP</h2>
+            <p class="venn-note rv" id="focusfield-note">Engineering, Design, and Management are the major fields. Practice hubs sit at the centre of their clusters; overlap hubs sit between the fields they connect. Bubbles fan around each hub, and Off the Clock interests lean toward the fields linked to them. Hover or focus to trace a path; drag and release to send a bubble home. Categories show relationships, not proficiency or exact project stacks. On a phone, Visual becomes grouped cards.</p>
 
-        <!-- ============================================================
-             FOCUS FIELD — HOW TO CUSTOMISE  (read me before editing)
-             ============================================================
-             The whole chart is data-driven from three arrays in the
-             <script> at the BOTTOM of this file. You almost never touch the
-             drawing/physics code — you edit data. Everything auto-lays-out.
-
-             ---- ADD A SKILL (most common) ----
-             In the NODES array add one line:
-                 { id:'unique-id', z:'E', label:'New Skill' },
-             • id    = any unique string (used internally only)
-             • z     = which ZONE it lives in (see below)
-             • label = the text shown under the dot
-             Size is automatic from the zone. That's it — reload.
-
-             ---- THE ZONES (z:) ----
-             Single-domain (sit inside one field):
-                 'E' Engineering   'D' Design   'M' Management
-             Overlaps (sit in the lens between two fields):
-                 'ED' Eng×Design   'EM' Eng×Mgmt   'DM' Design×Mgmt
-             Core (glows in the centre, the studio):
-                 'C'  — also add  core:1  to the node, e.g.
-                 { id:'x', z:'C', label:'New Studio Thing', core:1 },
-
-             ---- MOVE / RE-BALANCE A REGION ----
-             ZONE[zone] = {x,y} is the point that region's nodes gravitate to
-             (svg coords, canvas is 960×620). Nudge those to shift a cluster.
-             FIELD[E|D|M] = {x,y} are the gradient-circle centres; ZONE anchors
-             should sit roughly inside/between them.
-
-             ---- COLOURS ----
-             Domain colours are the CSS vars --vE / --vD / --vM defined in the
-             <style> :root above (and re-defined for light mode). Change them
-             there and the fields, nodes, edges and legend all follow.
-
-             ---- ADD A WHOLE NEW DOMAIN (the dashed "O" slot) ----
-             Bigger job, touch 5 spots in the script: FIELD (add its circle),
-             ZONE (anchor), ZDOM (which domains a zone links to), dcol (colour),
-             and add its gradient stop + a legend <span> in the markup below.
-             ============================================================ -->
-
-        <!-- one unified visual: euler gradient domain fields + radar rings +
-             force-directed skill nodes, merged. desktop only; phones get cards. -->
-        <div class="field-wrap rv" id="focusfield">
-            <span class="ff-hint">drag · hover</span>
-            <svg viewBox="0 0 960 620" role="img" aria-label="Focus field — skills plotted across Engineering, Design and Management domains, with cross-domain skills in the overlaps and the studio at the core"></svg>
-            <div class="ff-legend">
-                <span><i style="background:var(--vE)"></i>Engineering</span>
-                <span><i style="background:var(--vD)"></i>Design</span>
-                <span><i style="background:var(--vM)"></i>Management</span>
-                <span><i class="cross"></i>overlap · cross-domain</span>
-                <span><i class="core"></i>core · the studio</span>
+            <!-- EDITING: work, tool, and hobby entries use one source of truth:
+                 the items array in this page's final script. See ABOUT-FOCUS-FIELD.md. -->
+            <div class="ff-view-switch" role="group" aria-label="Choose how to view the Focus Field">
+                <button class="btn solid" type="button" id="ff-map-button" aria-pressed="true" aria-controls="ff-map-panel">Visual</button>
+                <button class="btn" type="button" id="ff-list-button" aria-pressed="false" aria-controls="ff-list-panel">Grouped list</button>
             </div>
-        </div>
 
-        <!-- phones read the same map as cards -->
-        <div class="venn-cards rv-stagger">
-            <div class="vcard vc-e"><div class="vc-head"><b>E</b><i>Engineering</i></div>
-                <div class="vc-items"><span>Python · C++ · SQL</span><span>ML & Deep Learning</span><span>Computer Vision</span><span>Azure Data · ETL</span></div>
-            </div>
-            <div class="vcard vc-d"><div class="vc-head"><b>D</b><i>Design</i></div>
-                <div class="vc-items"><span>Figma · Blender</span><span>Illustration · Motion</span><span>Photography</span><span>Poster & Stage Art</span></div>
-            </div>
-            <div class="vcard vc-m"><div class="vc-head"><b>M</b><i>Management</i></div>
-                <div class="vc-items"><span>Agile · Scrum · SAFe® 5</span><span>JIRA</span><span>Toastmasters</span><span>Mentorship</span></div>
-            </div>
-            <div class="vcard vc-ed"><div class="vc-head"><b>E×D</b><i>build × craft</i></div>
-                <div class="vc-items"><span>Robotics</span><span>Game Design</span><span>Creative Tech</span><span>Interactive Systems</span></div>
-            </div>
-            <div class="vcard vc-em"><div class="vc-head"><b>E×M</b><i>build × lead</i></div>
-                <div class="vc-items"><span>Data-Platform Leadership</span><span>Data-Accuracy Programs</span></div>
-            </div>
-            <div class="vcard vc-dm"><div class="vc-head"><b>D×M</b><i>craft × lead</i></div>
-                <div class="vc-items"><span>GTM Strategy</span><span>Anaadyanta — Stage Art</span><span>Art & Student-Org Lead</span><span>Studio-Craft Ops</span></div>
-            </div>
-            <div class="vcard vc-core"><div class="vc-head"><b>★ E×D×M</b><i>the center</i></div>
-                <div class="vc-items"><span>AMNESEA — indie game studio</span><span>eYantra Robotics Team Lead</span></div>
-            </div>
-            <div class="vcard vc-o"><div class="vc-head"><b>O</b><i>next domain — loading…</i></div>
-                <div class="vc-items"><span>reserved for the next circle</span></div>
-            </div>
-        </div>
-
-        <span class="section-h">OFF THE CLOCK — PASSIONS & CURRENTLY</span>
-        <div class="bubble-cloud rv-stagger">
-            <span class="bubble mini"><b>📷 Photography</b><i>always carrying a camera</i></span>
-            <span class="bubble mini"><b>🎮 Gaming</b><i>player first, designer second</i></span>
-            <span class="bubble mini"><b>🖼 Art & museums</b><i>gallery-lurker, poster collector</i></span>
-            <span class="bubble mini"><b>🌏 Travel</b><i>cultural research disguised as wandering</i></span>
-            <span class="bubble mini"><b>🎛 Music tech</b><i>automated performance systems</i></span>
-            <span class="bubble mini"><b>⚡ Game jams</b><i>weekend-sized ideas, shipped</i></span>
-            <span class="bubble mini"><b>🧪 Currently</b><i>building Amnesea · exploring agentic AI · grad school '26 prep</i></span>
-        </div>
-
-        <span class="section-h">TOOLBELT — I'VE SHIPPED ACROSS ALL OF THESE</span>
-        <div class="rv">
-            <div class="belt-group">
-                <span class="belt-name">Programming</span>
-                <div class="chip-grid">
-                    <span class="chip">C</span><span class="chip">C++</span><span class="chip">C#</span>
-                    <span class="chip">Python</span><span class="chip">Solidity</span><span class="chip">T-SQL</span>
-                    <span class="chip">LaTeX</span>
+            <div class="ff-map-panel" id="ff-map-panel">
+                <div class="field-wrap rv" id="focusfield">
+                    <span class="ff-hint" aria-hidden="true">Hover or focus to trace · drag and release to send it home</span>
+                    <svg viewBox="0 0 1900 1700" role="group" aria-labelledby="focusfield-svg-title" aria-describedby="focusfield-note">
+                        <title id="focusfield-svg-title">Map of Ankit’s work, tools, and interests</title>
+                    </svg>
+                    <div class="ff-legend" aria-label="Map color key">
+                        <span><i style="background:var(--vE)"></i>Engineering</span>
+                        <span><i style="background:var(--vD)"></i>Design</span>
+                        <span><i style="background:var(--vM)"></i>Management</span>
+                        <span><i class="subgroups"></i>Color names a practice or interest</span>
+                        <span><i class="cross"></i>Cross-domain work</span>
+                        <span><i class="core"></i>Work across all three</span>
+                        <span><i class="offclock"></i>Off the Clock</span>
+                    </div>
                 </div>
+                <div class="ff-mobile-map" id="ff-mobile-map" role="group" aria-label="Focus Field map, grouped by domain"></div>
             </div>
-            <div class="belt-group">
-                <span class="belt-name">ML + AI</span>
-                <div class="chip-grid">
-                    <span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">PyTorch</span>
-                    <span class="chip">Scikit-Learn</span><span class="chip">OpenCV</span><span class="chip">NumPy</span>
-                    <span class="chip">Pandas</span><span class="chip">SciPy</span><span class="chip">PyAudioAnalysis</span>
-                    <span class="chip">CNN / RNN / DNN</span><span class="chip">Computer Vision</span><span class="chip">NLP</span>
-                    <span class="chip">Transfer Learning</span><span class="chip">Agentic AI Workflows</span><span class="chip">Prompt Engineering</span>
-                </div>
-            </div>
-            <div class="belt-group">
-                <span class="belt-name">Design & Creative</span>
-                <div class="chip-grid">
-                    <span class="chip">Figma</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span>
-                    <span class="chip">After Effects</span><span class="chip">Premiere Pro</span><span class="chip">Sketch</span>
-                    <span class="chip">Blender</span><span class="chip">Unity Engine</span><span class="chip">CAD</span>
-                    <span class="chip">Linearity</span>
-                </div>
-            </div>
-            <div class="belt-group">
-                <span class="belt-name">Data & Cloud</span>
-                <div class="chip-grid">
-                    <span class="chip">Microsoft Azure</span><span class="chip">Azure Data Factory</span><span class="chip">Databricks</span>
-                    <span class="chip">Microsoft SSIS</span><span class="chip">SQL Server</span><span class="chip">MySQL</span>
-                    <span class="chip">NoSQL</span><span class="chip">ETL Pipelines</span><span class="chip">Data Warehousing</span>
-                    <span class="chip">BI & Dashboarding</span><span class="chip">Google Cloud</span>
-                </div>
-            </div>
-            <div class="belt-group">
-                <span class="belt-name">Workflow & Languages</span>
-                <div class="chip-grid">
-                    <span class="chip">Git</span><span class="chip">JIRA</span><span class="chip">Agile / Scrum</span>
-                    <span class="chip">SAFe® 5</span><span class="chip">Project Management</span>
-                    <span class="chip">English (fluent)</span><span class="chip">Hindi (native)</span>
-                </div>
-            </div>
-        </div>
 
-        <span class="section-h">COORDINATES & CONNECT</span>
-        <div class="coords rv-stagger">
-            <a class="coord" href="mailto:akamaestro@outlook.com"><span class="label">Email</span><span class="c-value">akamaestro@outlook.com</span></a>
-            <a class="coord" href="https://www.linkedin.com/in/akamaestro" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="c-value">/in/akamaestro</span></a>
-            <a class="coord" href="https://github.com/AKAmaestro" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="c-value">@AKAmaestro</span></a>
-            <a class="coord" href="https://www.instagram.com/ankit_tikna_" target="_blank" rel="noopener"><span class="label">Instagram</span><span class="c-value">@ankit_tikna_</span></a>
-            <a class="coord" href="https://www.behance.net/akamaestro" target="_blank" rel="noopener"><span class="label">Behance</span><span class="c-value">/akamaestro</span></a>
-            <a class="coord" href="https://amnesea.com" target="_blank" rel="noopener"><span class="label">Studio</span><span class="c-value">amnesea.com</span></a>
-            <a class="coord" href="https://akamaestro.itch.io" target="_blank" rel="noopener"><span class="label">Playables</span><span class="c-value">akamaestro.itch.io</span></a>
-        </div>
+            <div class="ff-list-view" id="ff-list-panel" hidden aria-labelledby="ff-list-heading">
+                <h3 id="ff-list-heading" class="sr-only">Focus Field, grouped list</h3>
+                <div class="ff-list-domains" id="ff-list-domains"></div>
+                <section class="ff-list-cross" id="ff-list-cross" aria-label="Cross-domain work"></section>
+                <section class="ff-list-offclock" id="ff-list-offclock" aria-label="Off the Clock"></section>
+            </div>
+        </section>
 
         <div class="btn-row rv" style="margin-top:40px;">
-            <a href="journey.html" class="btn solid">SEE THE FULL JOURNEY →</a>
-            <a href="signals.html" class="btn">AWARDS & PRESS</a>
+            <a href="journey.html" class="btn solid">SEE THE FULL JOURNEY &rarr;</a>
+            <a href="signals.html" class="btn">AWARDS &amp; PRESS</a>
         </div>
-    </div>
+
+    </main>
 
     <footer class="site-footer">
         <div class="f-brand">
@@ -494,7 +342,6 @@
                 <a href="https://www.linkedin.com/in/akamaestro" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
                 <a href="https://github.com/AKAmaestro" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.21.7.82.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
                 <a href="https://www.instagram.com/ankit_tikna_" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.4" fill="currentColor" stroke="none"/></svg></a>
-                <a href="https://www.behance.net/akamaestro" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.481 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg></a>
                 <a href="https://akamaestro.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><svg viewBox="0 0 24 24"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.19c0 1.507 1.407 2.834 2.687 2.834 1.542 0 2.82-1.264 2.82-2.784 0 1.52 1.24 2.784 2.782 2.784 1.542 0 2.712-1.264 2.712-2.784 0 1.52 1.32 2.784 2.86 2.784h.028c1.542 0 2.86-1.264 2.86-2.784 0 1.52 1.17 2.784 2.712 2.784 1.542 0 2.782-1.264 2.782-2.784 0 1.52 1.278 2.784 2.82 2.784 1.28 0 2.687-1.327 2.687-2.834V4.95c-.02-.622-2.08-2.99-3.13-3.612C18.72 1.24 15.622 1.05 12 1.05c-3.622 0-6.72.19-8.87.288zm6.256 6.729c.526.827 1.396 1.385 2.395 1.385.999 0 1.87-.558 2.396-1.385.526.827 1.396 1.385 2.395 1.385a2.84 2.84 0 0 0 1.759-.607l-.002 6.542v2.606a.921.921 0 0 1-.922.921H5.474a.921.921 0 0 1-.922-.921v-2.606l-.002-6.542a2.84 2.84 0 0 0 1.76.607c.998 0 1.868-.558 2.394-1.385zm2.61 2.677c-.61.006-1.805.017-2.81.017-.49 0-.757.292-.809.557l-.552 3.328c-.111.673.371 1.295 1.066 1.295.561 0 1.044-.408 1.12-.957l.164-1.187s.097-.534 1.052-.534c.955 0 1.052.534 1.052.534l.164 1.187c.076.549.559.957 1.12.957.695 0 1.177-.622 1.066-1.295l-.552-3.328c-.052-.265-.319-.557-.809-.557z"/></svg></a>
             </div>
         </div>
@@ -513,172 +360,683 @@
     </footer>
 
     <script src="assets/js/core.js"></script>
+
     <script>
-    /* ========== FOCUS FIELD — one map: euler gradient domains + radar rings
-       + force-directed skill nodes. Skills settle into their domain; the
-       cross-domain skills settle into the overlaps; the studio sits at the
-       centre. Vanilla SVG, no library. ========== */
+    /*
+     * FOCUS FIELD EDITING — full examples and new-domain checklist:
+     * ABOUT-FOCUS-FIELD.md
+     * Add tools, work, and interests in the data helpers below. Every bubble
+     * links to its named subsection hub; see ABOUT-FOCUS-FIELD.md for new groups.
+     */
     (function () {
         const wrap = document.getElementById('focusfield');
         const svg = wrap && wrap.querySelector('svg');
-        if (!svg) return;
+        if (!wrap || !svg) return;
         const NS = 'http://www.w3.org/2000/svg';
-        const W = 960, H = 620;                         // svg coordinate space (all x/y below are in these units)
-        // domain colours — pull from the CSS vars so both themes + the fields,
-        // nodes, edges and legend all stay in sync. Edit the vars, not here.
-        const dcol = { E: 'var(--vE)', D: 'var(--vD)', M: 'var(--vM)' };
-
-        // FIELD = centre of each soft gradient "domain circle" (euler blobs)
-        const FIELD = { E: { x: 335, y: 258 }, D: { x: 625, y: 258 }, M: { x: 480, y: 452 } };
-        const FR = 212;                                 // field radius
-        // ZONE = the point each zone's nodes are pulled toward. Single-domain
-        // zones sit inside a field; overlap zones (ED/EM/DM) sit in the lens
-        // between two fields; C (core) sits dead centre. Nudge these to move a
-        // whole cluster.
-        const ZONE = {
-            E:  { x: 250, y: 240 }, D: { x: 710, y: 240 }, M: { x: 480, y: 512 },
-            ED: { x: 480, y: 200 }, EM: { x: 352, y: 378 }, DM: { x: 608, y: 378 },
-            C:  { x: 480, y: 332 },
+        const W = 1900, H = 1700;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const dcol = { E: 'var(--vE)', D: 'var(--vD)', M: 'var(--vM)', O: 'var(--vO)' };
+        const domainNames = { E: 'Engineering', D: 'Design', M: 'Management' };
+        // These are the parent-field hubs used by connections and weighted layouts.
+        // The large editorial field names remain on the colored field washes.
+        const DOMAIN_CENTERS = {
+            E: { x: 470, y: 820 }, D: { x: 1290, y: 585 },
+            M: { x: 1010, y: 1120 }, O: { x: 1645, y: 760 }
         };
-        // ZDOM = which domain field(s) each zone links to (draws the edges +
-        // decides node colour for overlaps). Don't usually need to touch this.
-        const ZDOM = { E:['E'], D:['D'], M:['M'], ED:['E','D'], EM:['E','M'], DM:['D','M'], C:['E','D','M'] };
-
-        // ---- THE DATA: add / edit skills here (see the manual comment in the
-        // markup above). One object per skill: { id, z:zone, label[, core:1] }. ----
-        const NODES = [
-            // Engineering (z:'E')
-            { id:'py', z:'E', label:'Python' }, { id:'ml', z:'E', label:'ML / DL' },
-            { id:'cv', z:'E', label:'Computer Vision' }, { id:'cloud', z:'E', label:'Azure · ETL' },
-            { id:'cpp', z:'E', label:'C / C++' },
-            // Design (z:'D')
-            { id:'figma', z:'D', label:'Figma' }, { id:'blender', z:'D', label:'Blender · 3D' },
-            { id:'motion', z:'D', label:'Motion · AE' }, { id:'photo', z:'D', label:'Photography' },
-            { id:'stage', z:'D', label:'Poster · Stage Art' },
-            // Management (z:'M')
-            { id:'agile', z:'M', label:'Agile · SAFe' }, { id:'jira', z:'M', label:'JIRA' },
-            { id:'speak', z:'M', label:'Toastmasters' }, { id:'mentor', z:'M', label:'Mentorship' },
-            // Engineering × Design overlap (z:'ED')
-            { id:'robotics', z:'ED', label:'Robotics' }, { id:'gamedes', z:'ED', label:'Game Design' },
-            { id:'ctech', z:'ED', label:'Creative Tech' }, { id:'interact', z:'ED', label:'Interactive Sys' },
-            // Engineering × Management overlap (z:'EM')
-            { id:'dataplat', z:'EM', label:'Data-Platform Lead' }, { id:'dataacc', z:'EM', label:'Data Accuracy' },
-            // Design × Management overlap (z:'DM')
-            { id:'gtm', z:'DM', label:'GTM' }, { id:'anaad', z:'DM', label:'Anaadyanta' },
-            { id:'artorg', z:'DM', label:'Art-Org Lead' }, { id:'studioops', z:'DM', label:'Studio Ops' },
-            // Core — all three (z:'C', core:1 makes it glow bigger at the centre)
-            { id:'amnesea', z:'C', label:'AMNESEA', core:1 }, { id:'eyantra', z:'C', label:'eYantra Lead', core:1 },
+        const paletteVars = {
+            programming: '--ff-programming', 'ml-ai': '--ff-ml-ai', 'data-cloud': '--ff-data-cloud',
+            'design-creative': '--ff-design-creative', 'workflow-languages': '--ff-workflow-languages',
+            'cross-ed': '--ff-cross-ed', 'cross-em': '--ff-cross-em', 'cross-dm': '--ff-cross-dm',
+            'design-practice': '--ff-design-practice', people: '--ff-people', core: '--ff-core',
+            running: '--ff-running', photography: '--ff-photography', gaming: '--ff-gaming',
+            painting: '--ff-painting', museums: '--ff-museums', travel: '--ff-travel',
+            'music-tech': '--ff-music-tech', 'game-jams': '--ff-game-jams', currently: '--ff-currently'
+        };
+        const paletteColor = key => 'var(' + (paletteVars[key] || paletteVars.core) + ')';
+        const WORK_HUB_IDS = {
+            'Design practice': 'design-practice', 'People & Facilitation': 'people',
+            'Engineering × Design': 'cross-ed', 'Engineering × Management': 'cross-em',
+            'Design × Management': 'cross-dm', 'Work across all three': 'core'
+        };
+        const WORK_HUB_PALETTES = {
+            'Design practice': 'design-practice', 'People & Facilitation': 'people',
+            'Engineering × Design': 'cross-ed', 'Engineering × Management': 'cross-em',
+            'Design × Management': 'cross-dm', 'Work across all three': 'core'
+        };
+        const WORK_HUB_LAYOUT = {
+            'Design practice': { domains: ['D'], offset: { x: 20, y: 125 }, rx: 265, ry: 185, glowRx: 250, glowRy: 195, seed: .2 },
+            'People & Facilitation': { domains: ['M'], offset: { x: -180, y: 295 }, rx: 230, ry: 145, glowRx: 220, glowRy: 135, seed: .8 },
+            'Engineering × Design': { domains: ['E', 'D'], offset: { x: -25, y: -225 }, rx: 300, ry: 195, glowRx: 285, glowRy: 175, seed: 1.4 },
+            'Engineering × Management': { domains: ['E', 'M'], offset: { x: 40, y: -50 }, rx: 325, ry: 205, glowRx: 310, glowRy: 190, seed: 2.1 },
+            'Design × Management': { domains: ['D', 'M'], offset: { x: -60, y: 62 }, rx: 310, ry: 205, glowRx: 290, glowRy: 190, seed: 2.8 },
+            'Work across all three': { domains: ['E', 'D', 'M'], offset: { x: -75, y: -158 }, rx: 270, ry: 190, glowRx: 245, glowRy: 175, seed: 3.5 }
+        };
+        // Group offsets are measured from their parent field hub; bounds are
+        // local to the group hub and leave room for bubbles to fan around it.
+        const GROUPS = [
+            { id: 'programming', name: 'Programming', domain: 'E', palette: 'programming', offset: { x: -220, y: -410 }, bounds: { left: -225, right: 320, top: -155, bottom: 155 }, seed: .1 },
+            { id: 'ml-ai', name: 'ML + AI', domain: 'E', palette: 'ml-ai', offset: { x: -160, y: -120 }, bounds: { left: -285, right: 390, top: -200, bottom: 200 }, seed: 1.3 },
+            { id: 'data-cloud', name: 'Data & Cloud', domain: 'E', palette: 'data-cloud', offset: { x: -150, y: 300 }, bounds: { left: -295, right: 380, top: -225, bottom: 240 }, seed: 2.5 },
+            { id: 'design-creative', name: 'Design & Creative', domain: 'D', palette: 'design-creative', offset: { x: 0, y: -165 }, bounds: { left: -320, right: 260, top: -165, bottom: 245 }, seed: .6 },
+            { id: 'workflow-languages', name: 'Workflow & Languages', domain: 'M', palette: 'workflow-languages', offset: { x: -110, y: 80 }, bounds: { left: -260, right: 380, top: -235, bottom: 210 }, seed: 2.1 },
         ];
-        // dot radius: core biggest, then overlap nodes (2-char zone), then single-domain
-        const radOf = n => n.core ? 15 : (n.z.length === 2 ? 11 : 9);
-
-        function mk(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
-
-        // ---- defs: field radial gradients, cross-domain linear gradients, blur ----
-        const defs = mk('defs');
-        ['E', 'D', 'M'].forEach(k => {
-            const g = mk('radialGradient', { id: 'ff-field-' + k, cx: '50%', cy: '50%', r: '50%' }, defs);
-            const s0 = mk('stop', { offset: '0%', 'stop-opacity': '.5' }, g); s0.style.stopColor = dcol[k];
-            const s1 = mk('stop', { offset: '68%', 'stop-opacity': '.13' }, g); s1.style.stopColor = dcol[k];
-            const s2 = mk('stop', { offset: '100%', 'stop-opacity': '0' }, g); s2.style.stopColor = dcol[k];
+        GROUPS.forEach(group => {
+            const field = DOMAIN_CENTERS[group.domain];
+            group.x = field.x + group.offset.x;
+            group.y = field.y + group.offset.y;
+            group.headingY = group.y + 38;
         });
-        [['ED', 'E', 'D'], ['EM', 'E', 'M'], ['DM', 'D', 'M']].forEach(([id, a, b]) => {
-            const g = mk('linearGradient', { id: 'ff-gg-' + id, x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
-            const s0 = mk('stop', { offset: '0%' }, g); s0.style.stopColor = dcol[a];
-            const s1 = mk('stop', { offset: '100%' }, g); s1.style.stopColor = dcol[b];
-        });
-        const flt = mk('filter', { id: 'ff-soft', x: '-25%', y: '-25%', width: '150%', height: '150%' }, defs);
-        mk('feGaussianBlur', { stdDeviation: '7' }, flt);
-
-        // ---- layers (back to front) ----
-        const gRings = mk('g'), gFields = mk('g', { filter: 'url(#ff-soft)' }), gGhost = mk('g'), gEdges = mk('g'), gNodes = mk('g');
-
-        // radar rings backdrop, centred on the tri-domain centroid
-        const cX = 480, cY = 335;
-        [95, 158, 221, 284].forEach(r => mk('circle', { class: 'ff-ring', cx: cX, cy: cY, r }, gRings));
-
-        // euler fields
-        ['E', 'D', 'M'].forEach(k => mk('circle', { cx: FIELD[k].x, cy: FIELD[k].y, r: FR, fill: 'url(#ff-field-' + k + ')' }, gFields));
-
-        // ghost domain TITLES (spelled out, watermarked into each field) —
-        // [colour-key, full name, x, y]. Full words instead of single letters
-        // so the domains read plainly; sized/faded to sit behind the nodes.
-        [['E', 'Engineering', 262, 168], ['D', 'Design', 706, 168], ['M', 'Management', 480, 592]].forEach(([k, word, x, y]) => {
-            const t = mk('text', { x, y, 'text-anchor': 'middle', class: 'ff-dlabel', 'font-size': 31, 'fill-opacity': .24 }, gGhost);
-            t.style.fill = dcol[k]; t.textContent = word;
-        });
-        mk('circle', { cx: 852, cy: 512, r: 40, fill: 'none', stroke: 'var(--line)', 'stroke-width': 2, 'stroke-dasharray': '5 6' }, gGhost);
-        const ot = mk('text', { x: 852, y: 508, 'text-anchor': 'middle', class: 'ff-dlabel', 'font-size': 26, fill: 'var(--dim)' }, gGhost); ot.textContent = 'O';
-        const ol = mk('text', { x: 852, y: 528, 'text-anchor': 'middle', 'font-family': 'var(--font-code)', 'font-size': 8, fill: 'var(--dim)' }, gGhost); ol.textContent = 'next domain';
-
-        // ---- nodes + edges to their domain field centres ----
-        NODES.forEach(n => { const a = ZONE[n.z]; n.x = a.x + (Math.random() - .5) * 40; n.y = a.y + (Math.random() - .5) * 40; n.vx = 0; n.vy = 0; });
-        const edges = [];
-        NODES.forEach(n => ZDOM[n.z].forEach(d => {
-            const el = mk('line', { class: 'ff-edge' }, gEdges);
-            el.style.stroke = dcol[d]; el.setAttribute('stroke-opacity', '.2');
-            edges.push({ n, fx: FIELD[d].x, fy: FIELD[d].y, el });
-        }));
-        const nodeEls = NODES.map(n => {
-            const g = mk('g', { class: 'ff-node' + (n.core ? ' core' : ''), 'data-id': n.id }, gNodes);
-            const c = mk('circle', { r: radOf(n) }, g);
-            if (n.z.length === 2) { c.setAttribute('fill', 'url(#ff-gg-' + n.z + ')'); c.style.stroke = 'var(--bg)'; c.style.strokeWidth = '1'; }
-            else if (n.core) { c.style.fill = 'var(--accent)'; c.style.stroke = 'var(--text)'; c.style.strokeWidth = '2.5'; c.style.filter = 'drop-shadow(0 0 7px var(--accent))'; }
-            else { c.style.fill = dcol[n.z]; c.style.fillOpacity = '.85'; }
-            const t = mk('text', { 'text-anchor': 'middle', y: radOf(n) + 12 }, g); t.textContent = n.label;
-            g._n = n; return g;
-        });
-
-        // ---- force sim ----
-        let alpha = 1, running = true, dragging = null;
-        function tick() {
-            for (let i = 0; i < NODES.length; i++)
-                for (let j = i + 1; j < NODES.length; j++) {
-                    const a = NODES[i], b = NODES[j];
-                    let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy || .01, d = Math.sqrt(d2);
-                    const f = 2050 / d2, fx = f * dx / d, fy = f * dy / d;
-                    a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
+        const items = [];
+        function seededRandom(seed) {
+            let state = (Math.floor(seed * 10000) + 0x51f15e) >>> 0;
+            return function () { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296; };
+        }
+        // Relative weights shape placement only; every key in `keys` still gets a link.
+        function weightedDomainCenter(keys, weights) {
+            const validKeys = (keys || []).filter(key => DOMAIN_CENTERS[key]);
+            if (!validKeys.length) return { ...DOMAIN_CENTERS.O };
+            let scores = validKeys.map(key => {
+                if (!weights || !Object.prototype.hasOwnProperty.call(weights, key)) return 1;
+                const score = Number(weights[key]);
+                return Number.isFinite(score) ? Math.max(0, score) : 0;
+            });
+            let total = scores.reduce((sum, score) => sum + score, 0);
+            if (total === 0) { scores = validKeys.map(() => 1); total = validKeys.length; }
+            return validKeys.reduce((center, key, index) => ({
+                x: center.x + DOMAIN_CENTERS[key].x * scores[index] / total,
+                y: center.y + DOMAIN_CENTERS[key].y * scores[index] / total
+            }), { x: 0, y: 0 });
+        }
+        function workHubCenter(groupName) {
+            const layout = WORK_HUB_LAYOUT[groupName];
+            if (!layout) throw new Error('Add a Focus Field layout for work group: ' + groupName);
+            // An art-directed offset separates nearby overlaps while the
+            // weighted midpoint anchors the hub to the fields it connects.
+            const center = weightedDomainCenter(layout.domains, layout.weights);
+            return { x: center.x + layout.offset.x, y: center.y + layout.offset.y };
+        }
+        function addToolGroup(groupId, labels) {
+            const group = GROUPS.find(item => item.id === groupId);
+            const random = seededRandom(group.seed);
+            const placed = [
+                { x: group.x, y: group.y, w: 42, h: 42 },
+                { x: group.x, y: group.headingY - 7, w: group.name.length * 19 * .62 + 56, h: 44 }
+            ];
+            labels.forEach((label, index) => {
+                const width = Math.min(330, Math.max(64, label.length * 10.8 + 26));
+                const box = { w: width, h: 76 };
+                const rx = Math.max(0, Math.min(-group.bounds.left - box.w / 2 - 12, group.bounds.right - box.w / 2 - 12));
+                const ry = Math.max(0, Math.min(-group.bounds.top - box.h / 2 - 12, group.bounds.bottom - box.h / 2 - 12));
+                let best = null, bestClearance = -Infinity;
+                for (let attempt = 0; attempt < 3600; attempt++) {
+                    const angle = group.seed * 1.4 + index * 2.399963 + (random() - .5) * .9;
+                    const radius = .34 + Math.sqrt(random()) * .62;
+                    const x = group.x + Math.cos(angle) * rx * radius;
+                    const y = group.y + Math.sin(angle) * ry * radius;
+                    let clearance = Infinity;
+                    placed.forEach(other => {
+                        const dx = Math.abs(x - other.x), dy = Math.abs(y - other.y);
+                        const xRoom = (box.w + other.w) / 2 + 22, yRoom = (box.h + other.h) / 2 + 20;
+                        clearance = Math.min(clearance, Math.max(dx / xRoom, dy / yRoom));
+                    });
+                    if (!placed.length || clearance >= 1) { best = { x, y }; break; }
+                    if (clearance > bestClearance) { bestClearance = clearance; best = { x, y }; }
                 }
-            NODES.forEach(n => { const a = ZONE[n.z]; n.vx += (a.x - n.x) * .032; n.vy += (a.y - n.y) * .032; });
-            NODES.forEach(n => {
-                if (n === dragging) { n.vx = n.vy = 0; return; }
-                n.vx *= .8; n.vy *= .8; n.x += n.vx * alpha; n.y += n.vy * alpha;
-                const r = radOf(n) + 8; n.x = Math.max(r, Math.min(W - r, n.x)); n.y = Math.max(r, Math.min(H - 26, n.y));
+                const item = {
+                    id: 'tool-' + groupId + '-' + (index + 1) + '-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+                    kind: 'tool', z: group.domain, domain: group.domain, group: group.name, groupId, palette: group.palette, label,
+                    x: best.x, y: best.y, w: width, h: 76, seed: random() * Math.PI * 2,
+                };
+                placed.push(item); items.push(item);
             });
         }
-        function render() {
-            edges.forEach(e => { e.el.setAttribute('x1', e.n.x.toFixed(1)); e.el.setAttribute('y1', e.n.y.toFixed(1)); e.el.setAttribute('x2', e.fx); e.el.setAttribute('y2', e.fy); });
-            nodeEls.forEach(g => g.setAttribute('transform', 'translate(' + g._n.x.toFixed(1) + ' ' + g._n.y.toFixed(1) + ')'));
-        }
-        function loop() {
-            if (running) { tick(); alpha = Math.max(.02, alpha * .986); if (alpha <= .021 && !dragging) running = false; }
-            render(); requestAnimationFrame(loop);
-        }
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { running = true; if (alpha < .1) alpha = .5; } }), { threshold: .04 });
-        io.observe(wrap);
-        requestAnimationFrame(loop);
+        addToolGroup('programming', ['C', 'C++', 'C#', 'Python', 'Solidity', 'T-SQL', 'LaTeX']);
+        addToolGroup('ml-ai', ['TensorFlow', 'Keras', 'PyTorch', 'Scikit-Learn', 'OpenCV', 'NumPy', 'Pandas', 'SciPy', 'PyAudioAnalysis', 'CNN / RNN / DNN', 'Computer Vision', 'NLP', 'Transfer Learning', 'Agentic AI Workflows', 'Prompt Engineering']);
+        addToolGroup('design-creative', ['Figma', 'Photoshop', 'Illustrator', 'After Effects', 'Premiere Pro', 'Sketch', 'Blender', 'Unity Engine', 'CAD', 'Linearity']);
+        addToolGroup('data-cloud', ['Microsoft Azure', 'Azure Data Factory', 'Databricks', 'Microsoft SSIS', 'SQL Server', 'MySQL', 'NoSQL', 'ETL Pipelines', 'Data Warehousing', 'BI & Dashboarding', 'Google Cloud']);
+        addToolGroup('workflow-languages', ['Git', 'JIRA', 'Agile / Scrum', 'SAFe® 5', 'Project Management', 'English (fluent)', 'Hindi (native)']);
 
-        // ---- hover isolate: trace a skill to the domains it connects to ----
-        function focus(id) {
+        // Work examples stay distinct from software and methods in the tool groups.
+        function addWork(id, z, group, label, detail, core) {
+            const width = Math.min(330, Math.max(76, label.length * 10.8 + 26));
+            items.push({ id, kind: 'work', z, group, palette: WORK_HUB_PALETTES[group] || 'core', label, detail, core: !!core, x: 0, y: 0, w: width, h: 76, seed: items.length * 1.7 });
+        }
+        addWork('motion-design', 'D', 'Design practice', 'Motion Design');
+        addWork('stage-art', 'D', 'Design practice', 'Poster · Stage Art');
+        addWork('toastmasters', 'M', 'People & Facilitation', 'Toastmasters');
+        addWork('mentorship', 'M', 'People & Facilitation', 'Mentorship');
+        addWork('robotics', 'ED', 'Engineering × Design', 'Robotics');
+        addWork('game-design', 'ED', 'Engineering × Design', 'Game Design');
+        addWork('creative-tech', 'ED', 'Engineering × Design', 'Creative Tech');
+        addWork('interactive-systems', 'ED', 'Engineering × Design', 'Interactive Systems');
+        addWork('data-platform-lead', 'EM', 'Engineering × Management', 'Data-Platform Lead');
+        addWork('data-accuracy', 'EM', 'Engineering × Management', 'Data Accuracy');
+        addWork('gtm', 'DM', 'Design × Management', 'GTM Strategy');
+        addWork('anaadyanta', 'DM', 'Design × Management', 'Anaadyanta');
+        addWork('art-org-lead', 'DM', 'Design × Management', 'Art-Org Lead');
+        addWork('studio-ops', 'DM', 'Design × Management', 'Studio Ops');
+        addWork('amnesea', 'C', 'Work across all three', 'AMNESEA', 'Indie game studio', true);
+        addWork('eyantra', 'C', 'Work across all three', 'eYantra Lead', 'Robotics team lead', true);
+        function placeWorkBubbles() {
+            const byGroup = new Map();
+            items.filter(item => item.kind === 'work').forEach(item => {
+                if (!byGroup.has(item.group)) byGroup.set(item.group, []);
+                byGroup.get(item.group).push(item);
+            });
+            byGroup.forEach((groupItems, groupName) => {
+                const layout = WORK_HUB_LAYOUT[groupName];
+                const center = workHubCenter(groupName);
+                const random = seededRandom(layout.seed);
+                const placed = [
+                    { x: center.x, y: center.y, w: 42, h: 42 },
+                    { x: center.x, y: center.y + 31, w: groupName.length * 19 * .62 + 56, h: 44 }
+                ];
+                groupItems.forEach((item, index) => {
+                    const rx = Math.max(0, layout.rx - item.w / 2 - 14);
+                    const ry = Math.max(0, layout.ry - item.h / 2 - 14);
+                    let best = null, bestClearance = -Infinity;
+                    for (let attempt = 0; attempt < 3200; attempt++) {
+                        const angle = layout.seed + index * 2.399963 + (random() - .5) * 1.25;
+                        const radius = .35 + Math.sqrt(random()) * .62;
+                        const x = center.x + Math.cos(angle) * rx * radius;
+                        const y = center.y + Math.sin(angle) * ry * radius;
+                        let clearance = Infinity;
+                        placed.forEach(other => {
+                            const dx = Math.abs(x - other.x), dy = Math.abs(y - other.y);
+                            clearance = Math.min(clearance, Math.max(dx / ((item.w + other.w) / 2 + 22), dy / ((item.h + other.h) / 2 + 20)));
+                        });
+                        if (!placed.length || clearance >= 1) { best = { x, y }; break; }
+                        if (clearance > bestClearance) { bestClearance = clearance; best = { x, y }; }
+                    }
+                    item.x = best.x; item.y = best.y;
+                    placed.push({ x: item.x, y: item.y, w: item.w, h: item.h });
+                });
+            });
+        }
+        placeWorkBubbles();
+
+        // Photography appears once, as an interest. After Effects is a tool;
+        // Motion Design is the practice. The same distinction avoids repeat bubbles.
+        [
+            { id: 'running', label: 'Running', palette: 'running', detail: 'Runs a half-marathon most weekends', links: ['M'] },
+            { id: 'photography', label: 'Photography', palette: 'photography', detail: 'Usually carrying a camera', links: ['D'] },
+            { id: 'gaming', label: 'Gaming', palette: 'gaming', detail: 'Player first, designer second', links: ['E','D'] },
+            { id: 'painting', label: 'Painting', palette: 'painting', links: ['D'] },
+            { id: 'museums', label: 'Art & Museums', palette: 'museums', detail: 'Gallery visits and poster collecting', links: ['D'] },
+            { id: 'travel', label: 'Travel', palette: 'travel', detail: 'Cultural research disguised as wandering', links: ['D','M'] },
+            { id: 'music-tech', label: 'Music Tech', palette: 'music-tech', detail: 'Automated performance systems', links: ['E','D'] },
+            { id: 'game-jams', label: 'Game Jams', palette: 'game-jams', detail: 'Weekend-sized ideas, shipped', links: ['E','D','M'] },
+            { id: 'currently', label: 'Currently', palette: 'currently', detail: 'Building Amnesea and exploring agentic AI', links: ['E','D','M'] },
+        ].forEach(item => items.push({ ...item, kind: 'hobby', z: 'O', group: 'Off the Clock', x: DOMAIN_CENTERS.O.x, y: DOMAIN_CENTERS.O.y, w: Math.max(84, item.label.length * 10.8 + 26), h: 76, seed: items.length * 1.2 }));
+        function placeOffClockBubbles() {
+            const interests = items.filter(item => item.kind === 'hobby');
+            const byFields = new Map();
+            interests.forEach(item => {
+                const key = (item.links || []).slice().sort().join('');
+                if (!byFields.has(key)) byFields.set(key, []);
+                byFields.get(key).push(item);
+            });
+            const random = seededRandom(8.41);
+            byFields.forEach(groupItems => {
+                groupItems.forEach((item, index) => {
+                    const target = weightedDomainCenter(item.links, item.weights);
+                    const angleToFields = Math.atan2(target.y - DOMAIN_CENTERS.O.y, target.x - DOMAIN_CENTERS.O.x);
+                    const fan = groupItems.length > 1 ? (index / (groupItems.length - 1) - .5) * Math.min(1.35, .38 + groupItems.length * .2) : 0;
+                    const angle = angleToFields + fan + (random() - .5) * .16;
+                    const radius = 125 + random() * 78;
+                    item.x = DOMAIN_CENTERS.O.x + Math.cos(angle) * radius;
+                    item.y = DOMAIN_CENTERS.O.y + Math.sin(angle) * radius;
+                });
+            });
+        }
+        placeOffClockBubbles();
+
+        function hexBlend(key) {
+            if (key === 'C') return 'color-mix(in srgb, color-mix(in srgb, var(--vE) 50%, var(--vD)) 50%, var(--vM))';
+            if (key && key.length === 2) return 'color-mix(in srgb, var(--v' + key[0] + ') 50%, var(--v' + key[1] + '))';
+            return dcol[key] || 'var(--accent)';
+        }
+        function itemColor(item) {
+            return paletteColor(item.palette);
+        }
+        const workNodes = items.filter(item => item.kind === 'work');
+        const crossGroups = ['ED', 'EM', 'DM', 'C'].map(key => ({
+            key,
+            name: key === 'C' ? 'Engineering × Design × Management' : domainNames[key[0]] + ' × ' + domainNames[key[1]],
+            color: hexBlend(key),
+            items: workNodes.filter(item => item.z === key)
+        }));
+        function htmlNode(tag, className, text, parent) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            if (text !== undefined && text !== null) element.textContent = text;
+            if (parent) parent.appendChild(element);
+            return element;
+        }
+        function addBubbleCloud(parent, list, listMode) {
+            const cloud = htmlNode('div', listMode ? 'ff-list-chips' : 'ff-bubble-cloud', null, parent);
+            list.forEach(item => {
+                const chip = htmlNode('span', listMode ? 'ff-list-chip' : 'ff-mobile-bubble', null, cloud);
+                chip.style.setProperty('--tag-color', itemColor(item));
+                chip.classList.add(item.kind === 'tool' ? 'tool' : 'work');
+                htmlNode('span', '', item.label, chip);
+                if (item.detail) { chip.classList.add('with-detail'); htmlNode('small', '', item.detail, chip); }
+            });
+        }
+        function addSubgroups(parent, groupEntries, listMode) {
+            groupEntries.filter(entry => entry.items.length).forEach(entry => {
+                const group = htmlNode('div', listMode ? 'ff-list-subgroup' : 'ff-mobile-subgroup', null, parent);
+                if (entry.color) group.style.setProperty('--domain-color', entry.color);
+                htmlNode('h4', '', entry.name, group);
+                addBubbleCloud(group, entry.items, listMode);
+            });
+        }
+        function toolGroupsFor(key) {
+            return GROUPS.filter(group => group.domain === key).map(group => ({ name: group.name, items: items.filter(item => item.kind === 'tool' && item.group === group.name) }));
+        }
+        function workGroupsFor(key) {
+            const result = [];
+            const domainWork = workNodes.filter(item => item.z === key);
+            const byGroup = new Map();
+            domainWork.forEach(item => {
+                if (!byGroup.has(item.group)) byGroup.set(item.group, []);
+                byGroup.get(item.group).push(item);
+            });
+            byGroup.forEach((list, name) => result.push({ name, items: list }));
+            return result;
+        }
+        function renderTextAlternatives() {
+            const mobile = document.getElementById('ff-mobile-map');
+            const listDomains = document.getElementById('ff-list-domains');
+            ['E', 'D', 'M'].forEach(key => {
+                const mapCard = htmlNode('section', 'ff-map-card domain-' + key.toLowerCase(), null, mobile);
+                htmlNode('h3', '', domainNames[key], mapCard);
+                addSubgroups(mapCard, toolGroupsFor(key).concat(workGroupsFor(key)), false);
+
+                const listCard = htmlNode('article', 'ff-list-domain domain-' + key.toLowerCase(), null, listDomains);
+                htmlNode('h3', '', domainNames[key], listCard);
+                addSubgroups(listCard, toolGroupsFor(key).concat(workGroupsFor(key)), true);
+            });
+            const mapCross = htmlNode('section', 'ff-map-card cross', null, mobile);
+            htmlNode('h3', '', 'Work across fields', mapCross);
+            addSubgroups(mapCross, crossGroups.map(group => ({ name: group.name, items: group.items })), false);
+            const listCross = document.getElementById('ff-list-cross');
+            htmlNode('h3', '', 'Work across fields', listCross);
+            const crossGrid = htmlNode('div', 'ff-list-cross-groups', null, listCross);
+            addSubgroups(crossGrid, crossGroups.map(group => ({ name: group.name, items: group.items })), true);
+
+            const hobbies = items.filter(item => item.kind === 'hobby');
+            const mapOffclock = htmlNode('section', 'ff-map-card offclock', null, mobile);
+            htmlNode('h3', '', 'Off the Clock', mapOffclock);
+            addBubbleCloud(mapOffclock, hobbies, false);
+            const listOffclock = document.getElementById('ff-list-offclock');
+            htmlNode('h3', '', 'Off the Clock', listOffclock);
+            addBubbleCloud(listOffclock, hobbies, true);
+        }
+        renderTextAlternatives();
+
+        function mk(tag, attrs, parent) {
+            const element = document.createElementNS(NS, tag);
+            Object.keys(attrs || {}).forEach(key => element.setAttribute(key, attrs[key]));
+            (parent || svg).appendChild(element);
+            return element;
+        }
+        const defs = mk('defs');
+        [['ED','E','D'], ['EM','E','M'], ['DM','D','M']].forEach(([id, a, b]) => {
+            const gradient = mk('linearGradient', { id: 'ff-gg-' + id, x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
+            const first = mk('stop', { offset: '0%' }, gradient); first.style.stopColor = dcol[a];
+            const second = mk('stop', { offset: '100%' }, gradient); second.style.stopColor = dcol[b];
+        });
+        const tri = mk('linearGradient', { id: 'ff-gg-EDM', x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
+        [['0%','E'], ['50%','D'], ['100%','M']].forEach(([offset, key]) => {
+            const stop = mk('stop', { offset }, tri); stop.style.stopColor = dcol[key];
+        });
+        Object.entries(paletteVars).forEach(([key, cssVar]) => {
+            const gradient = mk('radialGradient', { id: 'ff-node-' + key, cx: '32%', cy: '25%', r: '78%' }, defs);
+            const highlight = mk('stop', { offset: '0%', 'stop-opacity': '.98' }, gradient);
+            highlight.style.stopColor = 'color-mix(in srgb, var(' + cssVar + ') 48%, white)';
+            const middle = mk('stop', { offset: '48%', 'stop-opacity': '.98' }, gradient);
+            middle.style.stopColor = 'var(' + cssVar + ')';
+            const edge = mk('stop', { offset: '100%', 'stop-opacity': '.96' }, gradient);
+            edge.style.stopColor = 'color-mix(in srgb, var(' + cssVar + ') 72%, var(--bg))';
+        });
+        const blur = mk('filter', { id: 'ff-soft', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+        mk('feGaussianBlur', { stdDeviation: '5' }, blur);
+
+        const rings = mk('g', { 'aria-hidden': 'true' });
+        const fields = mk('g', { filter: 'url(#ff-soft)', 'aria-hidden': 'true' });
+        const edgesLayer = mk('g', { 'aria-hidden': 'true' });
+        const headings = mk('g', { 'aria-hidden': 'true' });
+        const headingObstacles = [];
+        const headingAnchors = new Map();
+        const headingLabels = new Map();
+        const nodesLayer = mk('g');
+        [150, 260, 370, 480].forEach(radius => mk('circle', { class: 'ff-ring', cx: 850, cy: 770, r: radius }, rings));
+        function addGlow(id, x, y, rx, ry, color, centerOpacity, middleOpacity) {
+            const gradient = mk('radialGradient', {
+                id: 'ff-glow-' + id, gradientUnits: 'userSpaceOnUse',
+                cx: x, cy: y, r: Math.max(rx, ry)
+            }, defs);
+            [[0, centerOpacity], [62, middleOpacity], [100, '0']].forEach(([offset, opacity]) => {
+                const stop = mk('stop', { offset: offset + '%', 'stop-opacity': opacity }, gradient);
+                stop.style.stopColor = color;
+            });
+            mk('ellipse', { cx: x, cy: y, rx, ry, fill: 'url(#ff-glow-' + id + ')' }, fields);
+        }
+        [
+            { key: 'E', id: 'engineering', x: 390, y: 205, rx: 625, ry: 735 },
+            { key: 'D', id: 'design', x: 1240, y: 205, rx: 625, ry: 735 },
+            { key: 'M', id: 'management', x: 850, y: 1640, rx: 700, ry: 850 },
+            { key: 'O', id: 'off-clock', x: 1645, y: 1080, rx: 315, ry: 365 }
+        ].forEach(field => addGlow(field.id, field.x, field.y, field.rx, field.ry, dcol[field.key], '.18', '.055'));
+        GROUPS.forEach(group => {
+            const rx = Math.max(145, (group.bounds.right - group.bounds.left) * .49);
+            const ry = Math.max(125, (group.bounds.bottom - group.bounds.top) * .53);
+            addGlow('practice-' + group.id, group.x, group.y, rx, ry, paletteColor(group.palette), '.115', '.035');
+        });
+        Object.entries(WORK_HUB_LAYOUT).forEach(([groupName, layout]) => {
+            const hubId = WORK_HUB_IDS[groupName];
+            const center = workHubCenter(groupName);
+            addGlow('intersection-' + hubId, center.x, center.y, layout.glowRx, layout.glowRy, paletteColor(WORK_HUB_PALETTES[groupName]), '.135', '.04');
+        });
+        function addHub(id, x, y, color, scope) {
+            const isDomain = scope === 'domain';
+            const radius = isDomain ? 18 : 11;
+            const haloRadius = isDomain ? 34 : 21;
+            const hub = mk('g', { class: 'ff-hub ' + (isDomain ? 'domain-hub' : 'group-hub'), 'data-id': id }, headings);
+            hub.style.setProperty('--node-color', color);
+            mk('circle', { class: 'ff-hub-halo', cx: x, cy: y, r: haloRadius }, hub);
+            mk('circle', { class: 'ff-hub-dot', cx: x, cy: y, r: radius }, hub);
+            mk('circle', { cx: x - radius * .25, cy: y - radius * .25, r: radius * .28, fill: 'white', 'fill-opacity': '.4' }, hub);
+            headingAnchors.set(id, { id, x, y, dotOffsetX: 0, dotOffsetY: 0, kind: 'hub', scope, color, el: hub });
+            headingObstacles.push({ x, y, w: haloRadius * 2, h: haloRadius * 2 });
+        }
+        function heading(text, x, y, key, size, className, anchorId, hubPosition) {
+            const fill = paletteVars[key] ? paletteColor(key) : (dcol[key] || 'var(--accent)');
+            const label = mk('text', { x, y, 'text-anchor': 'middle', class: className || 'ff-dlabel', 'font-size': size, fill }, headings);
+            label.textContent = text;
+            if (anchorId) headingLabels.set('hub-' + anchorId, label);
+            if (className === 'ff-subtitle') {
+                const textWidth = text.length * size * .62;
+                const hubId = 'hub-' + anchorId;
+                if (hubPosition) addHub(hubId, hubPosition.x, hubPosition.y, fill, 'group');
+                else addHub(hubId, x - textWidth / 2 - 13, y - size * .34, fill, 'group');
+                headingObstacles.push({ x, y: y - size * .34, w: textWidth + 56, h: size * 2.3 });
+            } else if (anchorId) {
+                const point = hubPosition || { x: x - text.length * size * .31 - 13, y: y - size * .34 };
+                addHub('hub-' + anchorId, point.x, point.y, fill, point.scope || 'domain');
+            }
+        }
+        heading('Engineering', DOMAIN_CENTERS.E.x, DOMAIN_CENTERS.E.y - 56, 'E', 100, 'ff-domain-label', 'engineering', { ...DOMAIN_CENTERS.E, scope: 'domain' });
+        heading('Design', DOMAIN_CENTERS.D.x, DOMAIN_CENTERS.D.y - 56, 'D', 100, 'ff-domain-label', 'design', { ...DOMAIN_CENTERS.D, scope: 'domain' });
+        heading('Management', DOMAIN_CENTERS.M.x, DOMAIN_CENTERS.M.y - 51, 'M', 92, 'ff-domain-label', 'management', { ...DOMAIN_CENTERS.M, scope: 'domain' });
+        heading('Off the Clock', DOMAIN_CENTERS.O.x, DOMAIN_CENTERS.O.y - 42, 'O', 76, 'ff-domain-label', 'off-clock', { ...DOMAIN_CENTERS.O, scope: 'domain' });
+        GROUPS.forEach(group => heading(group.name, group.x, group.headingY, group.palette, 19, 'ff-subtitle', group.id, { x: group.x, y: group.y }));
+        Object.entries(WORK_HUB_IDS).forEach(([groupName, hubId]) => {
+            const center = workHubCenter(groupName);
+            heading(groupName, center.x, center.y + 38, WORK_HUB_PALETTES[groupName], 19, 'ff-subtitle', hubId, center);
+        });
+        mk('circle', { cx: DOMAIN_CENTERS.O.x, cy: DOMAIN_CENTERS.O.y, r: 250, fill: 'none', stroke: dcol.O, 'stroke-opacity': '.28', 'stroke-width': 1.5, 'stroke-dasharray': '3 8' }, headings);
+
+        const nodeEls = new Map();
+        const edges = [];
+        const workHubIds = WORK_HUB_IDS;
+        const workHubDomains = Object.fromEntries(Object.entries(WORK_HUB_LAYOUT).map(([groupName, layout]) => [WORK_HUB_IDS[groupName], layout.domains]));
+        const domainHubIds = { E: 'hub-engineering', D: 'hub-design', M: 'hub-management' };
+        const domainHubs = Object.fromEntries(Object.entries(domainHubIds).map(([key, id]) => [key, headingAnchors.get(id)]));
+        function dotPosition(mark) {
+            return { x: mark.x + (mark.dotOffsetX || 0), y: mark.y + (mark.dotOffsetY || 0) };
+        }
+        function addConnection(source, target, color, type, item, sourceHubId) {
+            const start = dotPosition(source), end = dotPosition(target);
+            const line = mk('line', {
+                class: 'ff-edge ' + type, x1: start.x, y1: start.y, x2: end.x, y2: end.y
+            }, edgesLayer);
+            line.style.stroke = color; line.style.color = color;
+            const edge = { source, target, item: item || null, type, sourceHubId: sourceHubId || '', el: line };
+            edges.push(edge);
+            return edge;
+        }
+        GROUPS.forEach(group => {
+            const hub = headingAnchors.get('hub-' + group.id);
+            addConnection(hub, domainHubs[group.domain], paletteColor(group.palette), 'hierarchy', null, hub.id);
+        });
+        Object.entries(workHubDomains).forEach(([hubName, domainKeys]) => {
+            const hub = headingAnchors.get('hub-' + hubName);
+            domainKeys.forEach(key => addConnection(hub, domainHubs[key], hub.color, 'hierarchy', null, hub.id));
+        });
+        function hubFor(item) {
+            if (item.kind === 'hobby') return headingAnchors.get('hub-off-clock');
+            if (item.kind === 'tool') return headingAnchors.get('hub-' + item.groupId);
+            return headingAnchors.get('hub-' + workHubIds[item.group]);
+        }
+        items.forEach((item, index) => {
+            item.radius = item.core ? 17 : item.kind === 'work' ? 14 : item.kind === 'hobby' ? 13 : 12;
+            item.dotOffsetX = 0; item.dotOffsetY = -14; item.h = 76;
+            item.homeX = item.x; item.homeY = item.y; item.vx = 0; item.vy = 0;
+            const hub = hubFor(item);
+            if (!hub) { console.warn('Focus Field item has no group hub:', item.id, item.group); return; }
+            addConnection(item, hub, paletteColor(item.palette), 'item-edge', item);
+            if (item.kind === 'hobby') (item.links || []).forEach(key => {
+                if (domainHubs[key]) addConnection(item, domainHubs[key], paletteColor(item.palette), 'interest-edge', item);
+            });
+
+            const category = item.kind === 'hobby' ? 'Off the Clock' : item.group;
+            const context = item.detail || category;
+            const group = mk('g', {
+                class: 'ff-node ' + item.kind + (item.core ? ' core' : '') + (item.kind === 'hobby' ? ' offclock' : ''),
+                'data-id': item.id, role: 'button', tabindex: '0',
+                'aria-label': item.label + (context ? ' — ' + context : ''),
+                transform: 'translate(' + item.x + ' ' + item.y + ')'
+            }, nodesLayer);
+            group.style.setProperty('--node-color', paletteColor(item.palette));
+            const bubble = mk('g', { class: 'ff-bubble' }, group);
+            bubble.style.animationDelay = ((index % 17) * -.31) + 's';
+            bubble.style.animationDuration = (8 + index % 7) + 's';
+            const title = mk('title', {}, bubble); title.textContent = item.label + ' · ' + category + (item.detail ? ' — ' + item.detail : '');
+            mk('rect', { x: -item.w / 2 - 9, y: -item.h / 2 - 5, width: item.w + 18, height: item.h + 10, fill: 'transparent', 'pointer-events': 'all' }, bubble);
+            mk('circle', { class: 'ff-halo', cx: item.dotOffsetX, cy: item.dotOffsetY, r: item.radius + 6 }, bubble);
+            let fill, stroke;
+            if (item.kind === 'hobby') {
+                const links = ['E','D','M'].filter(key => (item.links || []).includes(key));
+                fill = 'url(#ff-node-' + item.palette + ')';
+                stroke = links.length > 1 ? 'url(#ff-gg-' + (links.length === 3 ? 'EDM' : links.join('')) + ')' : paletteColor(item.palette);
+            } else if (item.z === 'C') {
+                fill = 'url(#ff-gg-EDM)'; stroke = fill;
+            } else if (item.z && item.z.length === 2) {
+                fill = 'url(#ff-gg-' + item.z + ')'; stroke = fill;
+            } else {
+                fill = 'url(#ff-node-' + item.palette + ')'; stroke = paletteColor(item.palette);
+            }
+            const dot = mk('circle', { class: 'ff-dot', cx: item.dotOffsetX, cy: item.dotOffsetY, r: item.radius, fill, stroke, 'stroke-width': item.core ? 2 : 1.7 }, bubble);
+            dot.style.fill = fill; dot.style.stroke = stroke;
+            mk('circle', { cx: item.dotOffsetX - item.radius * .28, cy: item.dotOffsetY - item.radius * .28, r: item.radius * .31, fill: 'white', 'fill-opacity': '.48', 'pointer-events': 'none' }, bubble);
+            const label = mk('text', { x: 0, y: 22, 'text-anchor': 'middle', class: 'ff-label' }, bubble);
+            label.textContent = item.label;
+            group._item = item; nodeEls.set(item.id, group);
+        });
+
+        let dragItem = null, dragPoint = null, dragPointerType = '', suppressHover = new Set();
+        let animationFrame = null, inView = false, mapActive = true;
+        function focusItem(id) {
+            const item = items.find(entry => entry.id === id); if (!item) return;
             wrap.classList.add('has-focus');
-            nodeEls.forEach(g => g.classList.toggle('dim', g._n.id !== id));
-            edges.forEach(e => { const lit = e.n.id === id; e.el.classList.toggle('lit', lit); e.el.classList.toggle('dim', !lit); });
+            nodeEls.forEach((element, nodeId) => { element.classList.toggle('dim', nodeId !== id); element.classList.toggle('active', nodeId === id); });
+            const categoryHub = hubFor(item);
+            const relatedDomains = item.kind === 'tool' ? [item.domain] : item.kind === 'work' ? workHubDomains[workHubIds[item.group]] : (item.links || []);
+            const relatedHubIds = new Set([categoryHub.id, ...relatedDomains.map(key => domainHubIds[key])]);
+            headingAnchors.forEach(hub => hub.el.classList.toggle('related', relatedHubIds.has(hub.id)));
+            headingLabels.forEach((label, hubId) => label.classList.toggle('related', relatedHubIds.has(hubId)));
+            edges.forEach(edge => {
+                const lit = (edge.type === 'item-edge' && edge.item.id === id) ||
+                    (edge.type === 'hierarchy' && edge.sourceHubId === categoryHub.id) ||
+                    (edge.type === 'interest-edge' && edge.item.id === id);
+                edge.el.classList.toggle('lit', lit); edge.el.classList.toggle('dim', !lit);
+                edge.el.setAttribute('stroke-opacity', lit ? '1' : '0');
+            });
         }
-        function unfocus() { wrap.classList.remove('has-focus'); nodeEls.forEach(g => g.classList.remove('dim')); edges.forEach(e => e.el.classList.remove('lit', 'dim')); }
-        nodeEls.forEach(g => {
-            g.addEventListener('mouseenter', () => { if (!dragging) focus(g._n.id); });
-            g.addEventListener('mouseleave', () => { if (!dragging) unfocus(); });
+        function clearFocus() {
+            wrap.classList.remove('has-focus'); nodeEls.forEach(element => element.classList.remove('dim', 'active'));
+            headingAnchors.forEach(hub => hub.el.classList.remove('related'));
+            headingLabels.forEach(label => label.classList.remove('related'));
+            edges.forEach(edge => { edge.el.classList.remove('lit', 'dim'); edge.el.removeAttribute('stroke-opacity'); });
+        }
+        function renderPositions() {
+            nodeEls.forEach(element => element.setAttribute('transform', 'translate(' + element._item.x.toFixed(1) + ' ' + element._item.y.toFixed(1) + ')'));
+            edges.forEach(edge => {
+                const start = dotPosition(edge.source), end = dotPosition(edge.target);
+                edge.el.setAttribute('x1', start.x.toFixed(1)); edge.el.setAttribute('y1', start.y.toFixed(1));
+                edge.el.setAttribute('x2', end.x.toFixed(1)); edge.el.setAttribute('y2', end.y.toFixed(1));
+            });
+        }
+        function physics(phase, drift) {
+            // Repel overlapping labeled bubbles in both axes, so wider names get room too.
+            for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+                const a = items[i], b = items[j], dx = b.x - a.x, dy = b.y - a.y;
+                const overlapX = (a.w + b.w) / 2 + 12 - Math.abs(dx);
+                const overlapY = (a.h + b.h) / 2 + 10 - Math.abs(dy);
+                if (overlapX <= 0 || overlapY <= 0) continue;
+                const sx = dx === 0 ? ((i + j) % 2 ? 1 : -1) : Math.sign(dx);
+                const sy = dy === 0 ? ((i + j) % 2 ? 1 : -1) : Math.sign(dy);
+                if (overlapX < overlapY) {
+                    const force = Math.min(2.4, overlapX * .075);
+                    if (a !== dragItem && !a.returning) a.vx -= sx * force;
+                    if (b !== dragItem && !b.returning) b.vx += sx * force;
+                } else {
+                    const force = Math.min(2.4, overlapY * .095);
+                    if (a !== dragItem && !a.returning) a.vy -= sy * force;
+                    if (b !== dragItem && !b.returning) b.vy += sy * force;
+                }
+            }
+            items.forEach(item => {
+                if (item === dragItem) { item.vx = item.vy = 0; return; }
+                const pull = item.returning ? .022 : item.kind === 'hobby' ? .0019 : .0022;
+                item.vx += (item.homeX - item.x) * pull; item.vy += (item.homeY - item.y) * pull;
+                if (drift && !item.returning) {
+                    item.vx += Math.sin(phase / 1400 + item.seed) * .012;
+                    item.vy += Math.cos(phase / 1700 + item.seed * 1.31) * .012;
+                }
+                const damping = item.returning ? .72 : .84;
+                item.vx *= damping; item.vy *= damping; item.x += item.vx; item.y += item.vy;
+                item.x = Math.max(item.w / 2 + 12, Math.min(W - item.w / 2 - 12, item.x));
+                item.y = Math.max(item.h / 2 + 18, Math.min(H - item.h / 2 - 16, item.y));
+                if (item.returning && Math.hypot(item.homeX - item.x, item.homeY - item.y) < 2.5 && Math.hypot(item.vx, item.vy) < .5) {
+                    item.x = item.homeX; item.y = item.homeY; item.vx = item.vy = 0; item.returning = false;
+                }
+            });
+        }
+        function clampItem(item) {
+            item.x = Math.max(item.w / 2 + 12, Math.min(W - item.w / 2 - 12, item.x));
+            item.y = Math.max(item.h / 2 + 18, Math.min(H - item.h / 2 - 16, item.y));
+        }
+        function settleStatic() {
+            // Position-based settling gives long labels real room before the subtle drift starts.
+            for (let step = 0; step < 420; step++) {
+                let moved = false;
+                items.forEach((item, index) => {
+                    headingObstacles.forEach(obstacle => {
+                        const dx = item.x - obstacle.x, dy = item.y - obstacle.y;
+                        const overlapX = (item.w + obstacle.w) / 2 + 14 - Math.abs(dx);
+                        const overlapY = (item.h + obstacle.h) / 2 + 12 - Math.abs(dy);
+                        if (overlapX <= 0 || overlapY <= 0) return;
+                        const oldX = item.x, oldY = item.y;
+                        const direction = overlapX < overlapY ? (dx === 0 ? (index % 2 ? 1 : -1) : Math.sign(dx)) : (dy === 0 ? (index % 2 ? 1 : -1) : Math.sign(dy));
+                        if (overlapX < overlapY) item.x += direction * (overlapX + 1);
+                        else item.y += direction * (overlapY + 1);
+                        clampItem(item);
+                        if (Math.abs(item.x - oldX) > .05 || Math.abs(item.y - oldY) > .05) moved = true;
+                    });
+                    for (let otherIndex = index + 1; otherIndex < items.length; otherIndex++) {
+                        const other = items[otherIndex], dx = other.x - item.x, dy = other.y - item.y;
+                        const overlapX = (item.w + other.w) / 2 + 18 - Math.abs(dx);
+                        const overlapY = (item.h + other.h) / 2 + 16 - Math.abs(dy);
+                        if (overlapX <= 0 || overlapY <= 0) continue;
+                        const oldItemX = item.x, oldItemY = item.y, oldOtherX = other.x, oldOtherY = other.y;
+                        if (overlapX < overlapY) {
+                            const direction = dx === 0 ? (index + otherIndex) % 2 ? 1 : -1 : Math.sign(dx);
+                            item.x -= direction * (overlapX + 1) / 2;
+                            other.x += direction * (overlapX + 1) / 2;
+                        } else {
+                            const direction = dy === 0 ? (index + otherIndex) % 2 ? 1 : -1 : Math.sign(dy);
+                            item.y -= direction * (overlapY + 1) / 2;
+                            other.y += direction * (overlapY + 1) / 2;
+                        }
+                        clampItem(item); clampItem(other);
+                        if (Math.abs(item.x - oldItemX) > .05 || Math.abs(item.y - oldItemY) > .05 || Math.abs(other.x - oldOtherX) > .05 || Math.abs(other.y - oldOtherY) > .05) moved = true;
+                    }
+                });
+                if (!moved) break;
+            }
+            items.forEach(item => { item.homeX = item.x; item.homeY = item.y; item.vx = 0; item.vy = 0; });
+            renderPositions();
+        }
+        function stop() { if (animationFrame !== null) cancelAnimationFrame(animationFrame); animationFrame = null; }
+        function animate(timestamp) {
+            animationFrame = null;
+            if (!mapActive || !inView || reduceMotion) return;
+            physics(timestamp, !wrap.classList.contains('has-focus')); renderPositions(); animationFrame = requestAnimationFrame(animate);
+        }
+        function wake() { if (!reduceMotion && mapActive && inView && animationFrame === null) animationFrame = requestAnimationFrame(animate); }
+        function pointInSvg(event) {
+            const rect = svg.getBoundingClientRect();
+            return [(event.clientX - rect.left) * W / rect.width, (event.clientY - rect.top) * H / rect.height];
+        }
+        nodeEls.forEach((element, id) => {
+            element.addEventListener('pointerenter', () => { if (!dragItem && !suppressHover.has(id)) focusItem(id); });
+            element.addEventListener('pointerleave', () => { suppressHover.delete(id); if (!dragItem) clearFocus(); });
+            element.addEventListener('focus', () => focusItem(id));
+            element.addEventListener('blur', () => { if (!dragItem) clearFocus(); });
+            element.addEventListener('keydown', event => {
+                if (event.key === 'Escape') { event.preventDefault(); element.blur(); clearFocus(); }
+                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); focusItem(id); }
+            });
+            element.addEventListener('pointerdown', event => {
+                if (event.button !== 0) return;
+                event.preventDefault(); focusItem(id); dragItem = element._item; dragPointerType = event.pointerType; dragItem.returning = false; dragPoint = pointInSvg(event);
+                element.classList.add('dragging'); element.setPointerCapture(event.pointerId); wake();
+            });
+            element.addEventListener('pointermove', event => {
+                if (dragItem !== element._item) return;
+                const point = pointInSvg(event), dx = point[0] - dragPoint[0], dy = point[1] - dragPoint[1];
+                dragItem.x += dx; dragItem.y += dy;
+                dragPoint = point; dragItem.vx = dx * .2; dragItem.vy = dy * .2; renderPositions();
+            });
+            const release = event => {
+                if (dragItem !== element._item) return;
+                const released = dragItem; released.vx = released.vy = 0;
+                element.classList.remove('dragging'); dragItem = null; dragPoint = null;
+                clearFocus();
+                if ((event && event.pointerType || dragPointerType) === 'mouse') suppressHover.add(id);
+                else suppressHover.delete(id);
+                if (reduceMotion || !inView || !mapActive) {
+                    released.x = released.homeX; released.y = released.homeY; released.returning = false; renderPositions();
+                } else released.returning = true;
+                dragPointerType = '';
+                wake();
+            };
+            element.addEventListener('pointerup', release); element.addEventListener('pointercancel', release);
         });
 
-        // ---- drag ----
-        const toSvg = ev => { const r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) * (W / r.width), (ev.clientY - r.top) * (H / r.height)]; };
-        nodeEls.forEach(g => {
-            g.addEventListener('pointerdown', ev => { ev.preventDefault(); dragging = g._n; g.classList.add('dragging'); running = true; alpha = Math.max(alpha, .4); g.setPointerCapture(ev.pointerId); unfocus(); });
-            g.addEventListener('pointermove', ev => { if (dragging !== g._n) return; const [x, y] = toSvg(ev); g._n.x = x; g._n.y = y; });
-            const end = () => { if (dragging === g._n) { dragging = null; g.classList.remove('dragging'); alpha = Math.max(alpha, .25); running = true; } };
-            g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
-        });
-    })();
+        settleStatic();
+        if (!reduceMotion) {
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => { inView = entry.isIntersecting; if (inView) wake(); else stop(); });
+                }, { threshold: .02 });
+                observer.observe(wrap);
+            } else { inView = true; wake(); }
+        }
+        const mapButton = document.getElementById('ff-map-button');
+        const listButton = document.getElementById('ff-list-button');
+        const mapPanel = document.getElementById('ff-map-panel');
+        const listPanel = document.getElementById('ff-list-panel');
+        function setView(view) {
+            const isMap = view === 'map'; mapPanel.hidden = !isMap; listPanel.hidden = isMap;
+            mapButton.setAttribute('aria-pressed', String(isMap)); listButton.setAttribute('aria-pressed', String(!isMap));
+            mapActive = isMap; if (isMap) wake(); else { clearFocus(); stop(); }
+        }
+        mapButton.addEventListener('click', () => setView('map'));
+        listButton.addEventListener('click', () => setView('list'));    })();
     </script>
 </body>
 

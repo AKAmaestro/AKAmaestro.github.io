@@ -116,8 +116,9 @@ See §2.
 
 ### About — `about.html`
 - **Bio:** the `.bio-grid` prose (Fraunces editorial voice) + the cut-out photo.
-- **Focus Field** (the big skills chart): **fully documented by a `HOW TO CUSTOMISE` comment block right above the `<div id="focusfield">`** and inline comments on the data. In short — it's one unified visual (gradient E/D/M domain fields + radar rings + force-directed skill nodes). **To add a skill, append one line to the `NODES` array** in the script at the bottom: `{ id:'unique', z:'ED', label:'New Skill' }`. Zones: `E`/`D`/`M` (single), `ED`/`EM`/`DM` (overlaps), `C` (core, add `core:1`). Domain colours are the `--vE/--vD/--vM` vars in the page `<style>`. Phones show the `.venn-cards` region cards instead (edit those too if you change the data, so mobile matches).
-- **Off the clock / Toolbelt / Coordinates:** plain HTML chip lists — edit inline.
+- **Focus Field:** one data set in the final script block of `about.html` feeds the interactive map, phone-sized cards, and grouped list. Add tools, work examples, and interests there; follow [ABOUT-FOCUS-FIELD.md](ABOUT-FOCUS-FIELD.md) for the data shape, category hubs, and adding a new domain.
+- **Visual / Grouped list switch:** `GROUPS` defines the colored tool subsections and their parent fields. Each subsection hub is positioned from its parent field plus a layout offset; its bubbles fan around the hub. `WORK_HUB_LAYOUT` places work hubs at the weighted midpoint of their parent fields, with optional offsets to keep clusters apart. Off the Clock interests link to fields in their `links` array and fan toward their weighted center. Weights affect visual placement only; they do not represent proficiency and do not remove connection lines. Bubbles connect to their named group; dashed web lines join groups to Engineering, Design, or Management. Drag and release to send a bubble back to its home position. The phone cards and grouped list use the same data, so don't duplicate their content in HTML. See [ABOUT-FOCUS-FIELD.md](ABOUT-FOCUS-FIELD.md) for the data shape and examples.
+- **Downloads and contact:** CV/portfolio download links are in the shared navigation and About hero; contact routes remain in the hero and footer.
 
 ### Journey — `journey.html` (vertical) and `journey-h.html` (horizontal)
 Two views of the **same career**; keep them in sync when you add an entry.
